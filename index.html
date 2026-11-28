@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11290008">
+<meta name="build" content="lm11290033">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1336,7 +1336,9 @@ body[data-r=dictwin] #mini .mgrip{display:none}
  .is-book .bk-bar .bk-mode button{padding:7px 10px;font-size:14px;white-space:nowrap}
 }</style>
 <style>.pjt{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;color:var(--ink2);white-space:nowrap;vertical-align:1px}.pjt b{font-weight:600;margin-right:5px;font-size:11px;letter-spacing:.06em;color:var(--accent,#e24403)}</style>
-<style>@media(max-width:899px){.bk-rd.ah{position:relative;left:50%;width:100vw;max-width:none;margin-left:-50vw}.bk-rd.ah .bk-stage{padding:0}.bk-rd.ah .bkb,.bk-rd.ah .bkb *{border-radius:0}}/* 本月新 標籤 */
+<style>@media(max-width:899px){.bk-rd.ah{position:relative;left:50%;width:100vw;max-width:none;margin-left:-50vw}.bk-rd.ah .bk-stage{padding:0}.bk-rd.ah .bkb,.bk-rd.ah .bkb *{border-radius:0}}/* 例句播放鈕 */
+.mr .ex.hasau{position:relative;padding-right:56px}.mr .ex .au{position:absolute;right:10px;top:10px;width:36px;height:36px}
+/* 本月新 標籤 */
 .newtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--accent,#e24403);color:#fff;font:700 10px/1.6 system-ui,sans-serif;letter-spacing:.08em;font-style:normal;vertical-align:middle}
 </style>
 </head>
@@ -2636,7 +2638,7 @@ document.addEventListener('click',e=>{
 // ---- 浮動小辭典：查教育部臺灣台語常用詞辭典全部詞目（資料由 GitHub Actions 每週下載），不離開目前頁面 ----
 const fab=$('#fab'),mini=$('#mini'),mq=$('#mq'),mb=$('#mb');
 const SU='https://sutian.moe.edu.tw/';
-let DX=null,DXS='idle',EXD=null,mlim=30;
+let DX=null,DXS='idle',EXD=null,EXAD={},mlim=30;
 const hasHan=s=>/\p{Script=Han}/u.test(s), clean=s=>s.replace(/【[^】]*】/g,'');
 // 漢羅混寫搜尋：「niáu鼠」「tsiah飯」這種一半漢字一半拼音也找得到
 // 做法：把詞條的漢字與拼音一音節對一字排好（字數對得上才用），查詢也拆成「字／音節」逐一比對，拼音不分聲調、白話字台羅都可
@@ -2664,7 +2666,7 @@ function dxLoad(){
 }
 function exLoad(cb){
   if(EXD){cb();return}
-  fetch('ex.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{const k=Object.keys(x)[0];return (k&&x[k][0]&&x[k][0][3]===undefined)?fetch('ex.json',{cache:'reload'}).then(r=>r.json()):x}).then(x=>{EXD=x;cb()}).catch(()=>{EXD={};cb()});
+  fetch('ex.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{const k=Object.keys(x)[0];return (k&&x[k][0]&&x[k][0][3]===undefined)?fetch('ex.json',{cache:'reload'}).then(r=>r.json()):x}).then(x=>{EXD=x;return fetch('ex_audio.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(a=>{EXAD=a||{};cb()})}).catch(()=>{EXD={};cb()});
 }
 // 華語查詢：解釋裡整段剛好等於查詢字（如「知道、懂得。」的「知道」）排最前，越前面的義項、義項越少越優先
 function gl(e,raw){
@@ -2737,9 +2739,9 @@ function miniDraw(){
     +`<div class="acts"><a class="btn" href="${dictUrl(raw)}" target="_blank" rel="noopener" data-act="dict">到教育部辭典查「${esc(raw)}」</a></div>`;
 }
 let curAu=null;
-function playAu(id,ap){
+function playAu(id,ap,eu){
   if(curAu){curAu.pause()}
-  const src=SU+'media/senn/mp3/imtong/'+(ap?ap+'/'+id+'1.mp3':'subak/'+Math.floor(id/1000)+'/'+id+'.mp3');
+  const src=SU+'media/senn/mp3/imtong/'+(eu?'leku/'+Math.floor(eu/1000)+'/'+eu+'.mp3':ap?ap+'/'+id+'1.mp3':'subak/'+Math.floor(id/1000)+'/'+id+'.mp3');
   let tries=0;
   const attempt=u=>{const me=curAu=new Audio(u);me.preload='auto';
     me.play().catch(err=>{if(err&&err.name==='AbortError')return;if(curAu!==me)return;
@@ -2763,13 +2765,14 @@ function sayWord(n){
 }
 mb.addEventListener('click',e=>{
   const au=e.target.closest('[data-au]');
-  if(au){playAu(+au.dataset.au,au.dataset.ap);return}
+  if(au){playAu(+au.dataset.au,au.dataset.ap,+au.dataset.eu||0);return}
   const tg=e.target.closest('[data-tg]');
   if(tg){const row=tg.closest('.mr'),id=row.dataset.id;
     const open=!row.classList.contains('open');
     const fill=()=>{
       if(!row.dataset.done){row.dataset.done=1;const L=(EXD&&EXD[id])||[];
-        const html=x=>`<div class="ex"><div class="hd">${esc(x[0])}</div><div class="tl">${esc(x[1])}</div><div class="h">${esc(x[2])}</div></div>`;
+        const AU=EXAD[id]||[];
+        const html=x=>{const eu=AU[L.indexOf(x)]||0;return `<div class="ex${eu?' hasau':''}"><div class="hd">${esc(x[0])}</div><div class="tl">${esc(x[1])}</div><div class="h">${esc(x[2])}</div>${eu?`<button class="au" data-au="0" data-eu="${eu}" aria-label="聽例句"><svg viewBox="1.5 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</div>`};
         const left=[];
         L.forEach(x=>{const li=x[3]!=null?row.querySelector(`li[data-sid="${x[3]}"] .sxi`):null;if(li)li.insertAdjacentHTML('beforeend',html(x));else left.push(x)});
         const o=row.querySelector('.oth .sxi');
