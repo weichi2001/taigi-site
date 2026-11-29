@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292224">
+<meta name="build" content="lm11292231">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -749,6 +749,7 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .w8s::before{content:"";position:absolute;left:19px;top:46px;bottom:6px;width:1px;background:var(--line)}
 .w8s:last-of-type::before{display:none}
 .w8n{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;border:1px solid var(--gd);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--gd);background:var(--paper)}
+.w8n.star svg{width:20px;height:20px;fill:var(--gd);stroke:var(--gd);stroke-width:1;stroke-linejoin:round}
 .w8h{display:flex;align-items:center;height:38px}
 .w8h h3{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.8vw,34px);letter-spacing:.08em;line-height:1}
 .w8rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
@@ -1634,7 +1635,7 @@ function pHome(){
    </div>
    <div class="hsec g2 grid g2d">
     <a class="pst a" href="#anime"><div class="pv">${prv}</div><small>Tâi-gí Hì-tâi</small><b>台語戲台</b><span><u>動畫、電影、戲劇、節目，</u><u>邊看影片邊學習！</u></span></a>
-    <a class="pst b" href="#ktv"><div class="kv"><i class="on">${esc(pv1[0])}</i><em>${esc(pv1[1])}</em></div><small>Tâi-gí Ko-thiann</small><b>台語歌廳</b><span>正港台文正字的卡啦OK</span></a>
+    <a class="pst b" href="#ktv"><div class="kv"><i class="on">${esc(pv1[0])}</i><em>${esc(pv1[1])}</em></div><small>Tâi-gí Kua-thiann</small><b>台語歌廳</b><span>正港台文正字的卡啦OK</span></a>
     <a class="pst c" href="#books"><div class="bkp" id="bkp"><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i><i><em></em></i></div><small>Tâi-gí Tsheh-pâng</small><b>台語冊房</b><span>繪本、小說、漫畫、雜誌等應有盡有</span></a>
    </div>
    <div class="hsec"><a class="hmore" href="#links"><span>其他推薦網站</span><i>→</i></a></div>`;
@@ -1660,7 +1661,7 @@ function pAbout(){
     <li><span>學會基礎 700 字</span>教育部《臺灣台語推薦用字 700 字表》、《臺灣台語常用詞辭典》（辭典、例句、發音）</li>
     <li><span>持續練習</span>教育部臺灣台語羅馬拼音教學網；Tân Kiàn-tiong 設計的練台羅、台語寫字學習單編輯器</li>
     <li><span>沉浸式學習環境</span>臺語歌真正正字歌詞網、臺灣雲端書庫、台文通訊 BONG 報（李江却台語文教基金會）、國立教育廣播電臺、公視台語台、公視⁠+、教育部臺灣台語動畫網、TaigiTube 台語水管</li>
-    <li><span>台語檢定</span>教育部臺灣台語能力認證範例試題、音檔與參考答案（ttg.moe.edu.tw）</li>
+    <li><span>台語檢定範例試題練習</span>教育部臺灣台語能力認證範例試題、音檔與參考答案（ttg.moe.edu.tw）</li>
     <li><span>推薦工具</span>教育部臺灣台語輸入法、揣台語 ChhoeTaigi、iTaigi 愛台語、芋圓字典 Oo Inn、台語嘛會通</li>
     <li><span>字體</span>源流明體 GenRyu Serif、粉圓體 Huninn（皆為 Open Font License）</li>
    </ul><p class="abx-pv">進度只存在你自己的瀏覽器裡，不用註冊，也不會被收集</p><p class="abx-pv"><a href="#home" class="abx-tour" data-tour>再看一次網站導覽</a></p></section></div>`;
@@ -1669,7 +1670,8 @@ const w8row=(t,d,href,o)=>{o=o||{};const ext=o.ext;return `<a class="w8r" href="
 function pStart(){
   const known=D.filter(o=>get(o.n)==1).length,tailo=RES.find(r=>r.t==='練台羅');
   const row=w8row;
-  const step=(n,t,rows)=>`<section class="w8s" style="--i:${n}"><div class="w8n">${String(n).padStart(2,'0')}</div><div class="w8c"><div class="w8h"><h3>${t}</h3></div><div class="w8rows">${rows}</div></div></section>`;
+  const STAR='<svg viewBox="0 0 24 24" aria-label="第五步" role="img"><path d="M12 2.8l2.75 5.9 6.45.8-4.75 4.4 1.25 6.4L12 17.1l-5.7 3.2 1.25-6.4L2.8 9.5l6.45-.8z"/></svg>';
+  const step=(n,t,rows)=>`<section class="w8s" style="--i:${n}"><div class="w8n${n===5?' star':''}">${n===5?STAR:String(n).padStart(2,'0')}</div><div class="w8c"><div class="w8h"><h3>${t}</h3></div><div class="w8rows">${rows}</div></div></section>`;
   return `<div class="w7"><a class="w7bk" href="#home">← 首頁</a>
    <header class="w7sh"><div><h2 class="hd w8ti">系統性學習</h2><p class="w8note">五個步驟依照基礎至進階排序，因此不必嚴格照順序進行，前四者並行效果會更好<br>不過，當你學得越久，建議可以嘗試將更多時間放在後面的步驟，準備好了，就用台語檢定來驗收</p></div></header>
    <div class="w8">
@@ -1682,10 +1684,10 @@ function pStart(){
       row('練習資源','把學過的內容反覆練習，練到熟悉為止','#learn'))}
     ${step(4,'創造沉浸式學習環境',
       row('台語戲台','動畫、電影、戲劇、節目，邊看影片邊學習！','#anime',{kick:'Tâi-gí Hì-tâi'})+
-      row('台語歌廳','正港台文正字的卡啦OK','#ktv',{kick:'Tâi-gí Ko-thiann'})+
+      row('台語歌廳','正港台文正字的卡啦OK','#ktv',{kick:'Tâi-gí Kua-thiann'})+
       row('台語冊房','繪本、小說、漫畫、雜誌等應有盡有','#books',{kick:'Tâi-gí Tsheh-pâng'}))}
        ${step(5,'挑戰台語檢定',
-      row('台語檢定','教育部認證的範例試題，A、B、C 三種試卷，聽力、口語、閱讀、書寫都能在這裡練','#exam',{kick:'Tâi-gí Kiám-tīng'}))}
+      row('台語檢定範例試題練習','教育部認證的範例試題，A、B、C 三種試卷，聽力、口語、閱讀、書寫都能在這裡練','#exam',{kick:'Tâi-gí Kiám-tīng'}))}
    </div>
    <a class="w8ft" href="#apps"><span>需要工具嗎？來看看老師的「推薦工具」</span><i>→</i></a></div>`;
 }
@@ -1707,17 +1709,17 @@ const TXD={
  B:{hearing:{q:3,a:40,m:5,min:18},speak:{q:12,a:43,m:102,min:14},read:{q:33,a:46},write:{q:36,a:49,m:105,min:4}},
  C:{hearing:{q:38,a:41,m:29,min:11},speak:{q:31,a:44,m:103,min:11},read:{q:34,a:47},write:{q:37,a:50}}
 };
-const TXN={hearing:['聽力','Thiann-le̍k','先聽音檔，再對照題本作答'],speak:['口語','Kháu-gí','看題本、聽音檔，練習口說題型'],read:['閱讀','Tha̍k-tsheh','閱讀題本作答，再對答案'],write:['書寫','Siá-tsù','聽音檔、寫答案，再對照參考答案']};
+const TXN={hearing:['聽力','Thiann-li̍k','先聽音檔，再對照題本作答'],speak:['口語','Kháu-gí','看題本、聽音檔，練習口說題型'],read:['閱讀','Ua̍t-tho̍k','閱讀題本作答，再對答案'],write:['書寫','Su-siá','聽音檔、寫答案，再對照參考答案']};
 function txViewer(n,r){return 'https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(TXB+'file_'+n+'.pdf'+(r?'?r='+r:''))}
 function pExam(){
   const P=TXM.paper,D=TXD[P];
   const card=k=>{const d=D[k],n=TXN[k];return `<div class="exc" data-k="${P}-${k}">
     <div class="exh"><div><em class="kk">${n[1]}</em><b>${n[0]}</b></div><small>${n[2]}</small></div>
-    ${d.m?`<div class="exa"><audio controls preload="none" src="${TXB}file_${d.m}.mp3"></audio><span>音檔約 ${d.min} 分鐘</span></div>`:''}
+    ${d.m?`<div class="exa"><audio controls preload="none" src="${TXB}file_${d.m}.mp3"></audio></div>`:''}
     <div class="exb"><button type="button" data-ex="q" data-f="${d.q}">看題本</button><button type="button" data-ex="a" data-f="${d.a}">看參考答案</button></div>
     <div class="exv" hidden></div></div>`};
   return `<div class="w7"><a class="w7bk" href="#start">← 系統性學習</a>
-   <header class="w7sh"><div><h2 class="hd w8ti">台語檢定</h2><p class="w8note">教育部「臺灣台語能力認證」的範例試題，分成 A、B、C 三種試卷，各有聽力、口語、閱讀、書寫四項<br>題本、音檔和參考答案都能直接在這裡看、直接在這裡聽，不必下載</p></div></header>
+   <header class="w7sh"><div><h2 class="hd w8ti">台語檢定範例試題練習</h2><p class="w8note">教育部「臺灣台語能力認證」的範例試題，分成 A、B、C 三種試卷，各有聽力、口語、閱讀、書寫四項<br>題本、音檔和參考答案都能直接在這裡看、直接在這裡聽，不必下載</p></div></header>
    <div class="w8">
     <div class="w8rows w8l">
      ${w8row('電腦化施測模擬平台','實際體驗電腦化測驗的操作介面（目前只有 A 卷）','http://ttg.sce.ntnu.edu.tw/tmt_demo/',{ext:1,kick:'教育部'})}
@@ -1746,7 +1748,7 @@ function pPlay(){
    <header class="w7sh"><div><h2 class="hd">娛樂學習</h2></div></header>
    <div class="w8"><div class="w8rows">
     ${w8row('台語戲台','動畫、電影、戲劇、節目，邊看影片邊學習！','#anime',{kick:'Tâi-gí Hì-tâi'})}
-    ${w8row('台語歌廳','正港台文正字的卡啦OK','#ktv',{kick:'Tâi-gí Ko-thiann'})}
+    ${w8row('台語歌廳','正港台文正字的卡啦OK','#ktv',{kick:'Tâi-gí Kua-thiann'})}
     ${w8row('台語冊房','繪本、小說、漫畫、雜誌等應有盡有','#books',{kick:'Tâi-gí Tsheh-pâng'})}
    </div></div></div>`;
 }
