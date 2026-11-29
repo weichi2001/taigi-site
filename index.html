@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291114">
+<meta name="build" content="lm11291115">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2876,10 +2876,10 @@ const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)r
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=false;
   SV.up=0;try{v.seek(0);if(SV.snd){v.unmute();v.setVolume(1)}else v.mute();v.play()}catch(e){}
-  [250,700,1400].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(SV.snd&&v.isMuted())v.unmute();if(!SV.pl&&!SV.up)v.play()}catch(e){}svHint(v.isMuted())},t));
+  [250,700,1400,2600].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(SV.snd&&v.isMuted())v.unmute();if(!SV.pl&&!SV.up)v.play()}catch(e){}svHint(v.isMuted())},t));
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
-  try{v.subscribe('startedPlaying',()=>{if(id!==SV.id){try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true});
+  try{v.subscribe('startedPlaying',()=>{if(id!==SV.id){try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true;if(SV.snd)try{if(v.isMuted())v.unmute();setTimeout(()=>{try{if(SV.snd&&SV.id===id&&v.isMuted())v.unmute();svHint(v.isMuted())}catch(e){}},300)}catch(e){}});
     v.subscribe('paused',()=>{if(id!==SV.id)return;SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});
     v.subscribe('finishedPlaying',()=>{if(id!==SV.id)return;try{v.seek(0);v.play()}catch(e){}})}catch(e){}
   if(id===SV.id)svFbAct(id);else{try{v.mute();v.pause()}catch(e){}}}
