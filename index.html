@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291014">
+<meta name="build" content="lm11291016">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1349,7 +1349,7 @@ html[data-theme=dark] #svBtn{color:#241a07}
 body[data-r=anime] #svBtn.ok{display:grid}
 #svBtn:hover{transform:scale(1.07)}#svBtn:active{transform:scale(.94)}
 body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity:0;pointer-events:none}
-#svw{--svh:100dvh;position:fixed;inset:0;z-index:39;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:right .55s cubic-bezier(.45,.05,.2,1),bottom .55s cubic-bezier(.45,.05,.2,1)}
+#svw{--svh:100dvh;box-sizing:border-box;position:fixed;inset:0;z-index:39;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:padding .55s cubic-bezier(.45,.05,.2,1)}
 #svw .svm{position:relative;height:var(--svh);width:min(100%,calc(var(--svh)*9/16));max-height:100%;background:#000;overflow:hidden;transition:height .55s cubic-bezier(.45,.05,.2,1),width .55s cubic-bezier(.45,.05,.2,1)}
 #svw .svm iframe,#svw .svm #svp{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}
 #svw .svtap{position:absolute;inset:0;z-index:2;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1362,7 +1362,7 @@ body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity
 #svw .svx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 body.mini-on #svw .svx{display:none}
 @media(max-width:799px){body.mini-on #svw{--svh:calc(100dvh - 52vh);bottom:52vh;align-items:flex-start}body.mini-on:has(#svw) #mini{height:52vh}}
-@media(min-width:800px){body.mini-on #svw{right:440px}}
+@media(min-width:800px){body.mini-on #svw{padding-right:440px}}
 @media(prefers-reduced-motion:reduce){#svBtn,#svw,#svw .svm{transition:none}}
 </style>
 </head>
