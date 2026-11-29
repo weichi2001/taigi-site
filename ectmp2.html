@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><body style="margin:0;background:#222;color:#fff;font:14px sans-serif">
 <button id=b style="font-size:20px;padding:12px;margin:8px">1 點我（使用者操作）建立第一個播放器</button><button id=c style="font-size:20px;padding:12px;margin:8px">(自動) 8 秒後建立第二個</button><div id=g style="display:flex;gap:8px"></div>
 <script>
-const ids=['1457986652110235','1199647375728346'];
+const ids=["1199647375728346", "40181143578167647", "3317713608412401"];
 function mk(id,tag){const d=document.createElement('div');d.innerHTML='<div>'+tag+'</div>';const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen';f.style.cssText='width:260px;height:462px;border:0';f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+id)+'&show_text=false&autoplay=true&width=260';d.appendChild(f);g.appendChild(d)}
-b.onclick=()=>{mk(ids[0],'A：在點擊當下建立');setTimeout(()=>mk(ids[1],'B：點擊後 8 秒、非操作時建立'),8000)};
+b.onclick=()=>{mk(ids[0],'A：在點擊當下建立');setTimeout(()=>mk(ids[1],'B：點擊後 8 秒、非操作時建立'),8000);setTimeout(()=>mk(ids[2],'C：點擊後 3 秒建立'),3000)};
 </script>
