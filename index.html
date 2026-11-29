@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291016">
+<meta name="build" content="lm11291023">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1359,6 +1359,8 @@ body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity
 #svw .svbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:3}#svw .svbar i{display:block;height:100%;width:0;background:var(--gd)}
 #svw .svmsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:rgba(0,0,0,.8);color:#f1e9dd;font-size:14px;line-height:1.6}
 #svw .svmsg a{color:#f1e9dd;text-decoration:underline}
+#svw .svfr{position:absolute;inset:0;overflow:hidden}#svw .svfr iframe{position:absolute;left:0;top:-56px;width:100%;height:calc(100% + 196px);border:0;background:#000}
+#svw .svedge{width:24%;top:0;bottom:0;right:auto;left:0}#svw .svedge.r{left:auto;right:0}#svw .svcr{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;color:#fff;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 #svw .svx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 body.mini-on #svw .svx{display:none}
 @media(max-width:799px){body.mini-on #svw{--svh:calc(100dvh - 52vh);bottom:52vh;align-items:flex-start}body.mini-on:has(#svw) #mini{height:52vh}}
@@ -2846,18 +2848,20 @@ function miniOpen(open){
 
 
 // ---- 台語短影音（戲台）：直式播放；沒看過的先推，全部看完後隨機輪播（一輪內不重複） ----
-const SVP='PLBV_Ig-jFVO4',SVK='tgsv',SVSEC=3,SV={on:false,p:null,ready:false,id:'',cur:'',acc:0,marked:false,muted:false,wheel:0,ft:0,iv:0};
+const SVSRC='ig',SVP='PLBV_Ig-jFVO4',SVK=SVSRC==='ig'?'tgsv_ig':'tgsv',IGA='suika_foodie',SVSEC=3,SV={on:false,p:null,ready:false,id:'',cur:'',acc:0,marked:false,muted:false,wheel:0,ft:0,iv:0};
 const svSt=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(SVK)||'{}')||{}}catch(e){}o.seen=o.seen||{};o.bad=o.bad||{};o.q=Array.isArray(o.q)?o.q:[];o.i=+o.i||0;return o})();
 const svSave=()=>{try{localStorage.setItem(SVK,JSON.stringify(svSt))}catch(e){}};
-const svAll=()=>(YTE[SVP]||[]).filter(v=>v&&v[0]);
+let IGE=[];fetch('ig_reels.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{IGE=(d&&d.reels)||[]}).catch(()=>{});
+const svAll=()=>SVSRC==='ig'?IGE.map(c=>[c,'',0]):(YTE[SVP]||[]).filter(v=>v&&v[0]);
+const svRv=a=>SVSRC==='ig'?a:a.reverse();
 const svIds=()=>svAll().map(v=>v[0]).filter(id=>!svSt.bad[id]);
 const svTitle=id=>{const v=svAll().find(x=>x[0]===id);return v?v[1]:''};
 const svShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 新一輪：沒看過的（最新加入的在前）→ 看過的洗牌；全部都看過時就是整份洗牌，且第一支不會跟上一輪最後一支相同
-function svBuild(last){const ids=svIds(),un=ids.filter(id=>!svSt.seen[id]).reverse(),rest=svShuf(ids.filter(id=>svSt.seen[id]));
+function svBuild(last){const ids=svIds(),un=svRv(ids.filter(id=>!svSt.seen[id])),rest=svShuf(ids.filter(id=>svSt.seen[id]));
   if(!un.length&&rest.length>1&&rest[0]===last)[rest[0],rest[1]]=[rest[1],rest[0]];return un.concat(rest)}
 function svSync(){const ids=svIds(),has=new Set(ids);svSt.q=svSt.q.filter(id=>has.has(id));if(svSt.i>svSt.q.length)svSt.i=svSt.q.length;
-  const inq=new Set(svSt.q),fresh=ids.filter(id=>!inq.has(id)&&!svSt.seen[id]).reverse(),miss=ids.filter(id=>!inq.has(id)&&svSt.seen[id]);
+  const inq=new Set(svSt.q),fresh=svRv(ids.filter(id=>!inq.has(id)&&!svSt.seen[id])),miss=ids.filter(id=>!inq.has(id)&&svSt.seen[id]);
   svSt.q.splice(svSt.i,0,...fresh);svSt.q.push(...svShuf(miss));
   if(!svSt.q.length||svSt.i>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);svSt.i=0}
   svSave()}
@@ -2870,6 +2874,7 @@ function svUI(){const n=svIds().filter(id=>!svSt.seen[id]).length,a=svQ('#svst')
 function svHint(on){const h=svQ('.svhint');if(h)h.hidden=!on}
 function svPlay(){const id=svSt.q[svSt.i];if(!id)return;SV.id=id;SV.acc=0;SV.marked=!!svSt.seen[id];svUI();const m=svQ('.svmsg');if(m)m.hidden=true;
   const z=svQ('.svpz');if(z)z.hidden=true;
+  if(SVSRC==='ig'){const f=svQ('#svig');if(f)f.src='https://www.instagram.com/reel/'+id+'/embed/';return}
   if(SV.p&&SV.ready){SV.cur=id;try{SV.p.loadVideoById(id)}catch(e){}return}
   if(SV.p)return;
   svApi().then(Y=>{if(!SV.on||SV.p)return;SV.cur=SV.id;
@@ -2895,13 +2900,14 @@ function svGo(d){if(!SV.on)return;let n=svSt.i+d;if(n<0)n=0;
 function svTap(){if(!SV.p||!SV.ready)return;
   if(SV.muted){try{SV.p.unMute();SV.p.setVolume(100);SV.muted=false;svHint(false)}catch(e){}return}
   try{SV.p.getPlayerState()===1?SV.p.pauseVideo():SV.p.playVideo()}catch(e){}}
-function svTick(){if(!SV.on||!SV.p||!SV.ready)return;let st=-1;try{st=SV.p.getPlayerState()}catch(e){}
+function svTick(){if(SVSRC==='ig'){if(!SV.on||SV.marked)return;SV.acc+=.4;if(SV.acc>=SVSEC){SV.marked=true;svSt.seen[SV.id]=Date.now();svSave()}return}
+  if(!SV.on||!SV.p||!SV.ready)return;let st=-1;try{st=SV.p.getPlayerState()}catch(e){}
   if(st!==1)return;SV.acc+=.4;
   try{const d=SV.p.getDuration()||0,b=svQ('.svbar i');if(b&&d)b.style.width=Math.min(100,SV.p.getCurrentTime()/d*100)+'%'}catch(e){}
   if(!SV.marked&&SV.acc>=SVSEC){SV.marked=true;svSt.seen[SV.id]=Date.now();svSave();svUI()}}
 function svOpen(){if(SV.on||!svAll().length)return;svSync();SV.on=true;SV.muted=false;document.body.classList.add('sv-on');
   const w=document.createElement('div');w.className='sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
-  w.innerHTML=`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
+  w.innerHTML=SVSRC==='ig'?`<div class="svm ig"><div class="svfr"><iframe id="svig" title="台語短影音" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" referrerpolicy="origin"></iframe></div><div class="svtap svedge l" data-sv="tap"></div><div class="svtap svedge r" data-sv="tap"></div><div class="svcr">@${IGA}</div></div>`:`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
   document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
 function svClose(){if(!SV.on)return;SV.on=false;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
   const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
