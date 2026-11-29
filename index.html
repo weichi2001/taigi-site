@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291619">
+<meta name="build" content="lm11291622">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1347,6 +1347,8 @@ html[data-theme=dark] .mr .ex .au{background:none;box-shadow:none;color:#ff9a78}
 html[data-theme=dark] #svBtn{color:#241a07}
 #svBtn{position:fixed}#svBtn .si{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;display:block}
 body[data-r=anime] #svBtn.ok{display:grid}
+/* 戲台頁本身是深色底，不論網站淺色或深色模式，按鈕都用深色模式的亮金 */
+body[data-r=anime] #svBtn{background:#e8c872;color:#241a07;box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,236,170,.25)}
 #svBtn:hover{transform:scale(1.07)}#svBtn:active{transform:scale(.94)}
 body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity:0;pointer-events:none}
 #svw{--svh:100dvh;box-sizing:border-box;position:fixed;inset:0;z-index:39;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:padding .55s cubic-bezier(.45,.05,.2,1)}
