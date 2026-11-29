@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291229">
+<meta name="build" content="lm11291235">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1363,6 +1363,8 @@ body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity
 #svw .svmsg a{color:#f1e9dd;text-decoration:underline}
 #svw .svfr{position:absolute;inset:0;overflow:hidden}#svw .svfr iframe{max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%);aspect-ratio:9/16;width:auto;min-width:100%;height:100%;border:0;background:#000}
 #svw .svedge{width:24%;top:72px;bottom:96px;right:auto;left:0}@media(hover:hover) and (pointer:fine){#svw .svedge{width:30%}}
+/* 手機（iOS）：整支影片完整放進畫面（9:16 置中、上下留黑），不再放大裁切，字幕不會被切到邊邊 */
+#svw.svfit .svfr iframe{left:0;top:50%;transform:translateY(-50%);width:100%!important;min-width:0;height:auto!important;aspect-ratio:9/16}
 #svw #svfb{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;min-width:100%;overflow:hidden}#svw #svfb .fb-video,#svw #svfb span,#svw #svfb iframe{width:100%!important;height:100%!important;display:block}
 
 #svw.mp .mpv{position:absolute;inset:0;overflow:hidden;touch-action:none}#svw.mp .mps{position:absolute;inset:0;transition:transform .32s cubic-bezier(.3,.8,.3,1);will-change:transform;background:#000}
@@ -2927,7 +2929,7 @@ function svUI(){const n=svIds().filter(id=>!svSt.seen[id]).length,a=svQ('#svst')
 function svHint(on){const h=svQ('.svhint');if(h)h.hidden=!on}
 function svPlay(){const id=svSt.q[svSt.i];if(!id)return;SV.id=id;SV.acc=0;SV.marked=!!svSt.seen[id];svUI();const m=svQ('.svmsg');if(m)m.hidden=true;
   const z=svQ('.svpz');if(z)z.hidden=true;
-  if(SVSRC!=='yt'){const r=svQ('.svm').getBoundingClientRect(),w=Math.max(Math.round(r.width),Math.round(r.height*9/16))||360;
+  if(SVSRC!=='yt'){const r=svQ('.svm').getBoundingClientRect(),fit=svQ('#svw.svfit'),w=(fit?Math.min(Math.round(r.width),Math.round(r.height*9/16)):Math.max(Math.round(r.width),Math.round(r.height*9/16)))||360;
     if(SVSRC==='fb'&&!SV.nosdk){svFbLoad(id,w);return}
     const f=svQ('#svig');if(f){f.hidden=false;f.style.setProperty('width',w+'px','important');f.src=SVSRC==='fb'?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+id)+'&show_text=false&autoplay=true&allowfullscreen=true&width='+w:'https://www.instagram.com/reel/'+id+'/embed/'}return}
   if(SV.p&&SV.ready){SV.cur=id;try{SV.p.loadVideoById(id)}catch(e){}return}
@@ -2968,7 +2970,7 @@ function svTick(){if(SVSRC!=='yt'){if(SV.fv){try{const d=SV.fv.getDuration(),c=S
 function svOpen(){if(SV.on||!svAll().length)return;if(SVSRC==='mp4')return svmOpen();svSync();SV.on=true;SV.muted=false;document.body.classList.add('sv-on');
   const w=document.createElement('div');w.className='sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
   w.innerHTML=SVSRC!=='yt'?`<div class="svm ig"><div class="svfr"><div id="svfb"></div><iframe id="svig" hidden title="台語短影音" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" referrerpolicy="origin"></iframe></div><div class="svtap svfull" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svtap svedge l" data-sv="tap"></div><div class="svtap svedge r" data-sv="tap"></div></div>`:`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
-  if(SVSRC==='fb'&&matchMedia('(pointer:coarse)').matches)SV.nosdk=1;if(SVSRC==='ig'||SV.nosdk)w.classList.add('svfbk');document.body.appendChild(w);svMixChip(w);SV.iv=setInterval(svTick,400);svPlay()}
+  if(SVSRC==='fb'&&matchMedia('(pointer:coarse)').matches)SV.nosdk=1;if(SVSRC==='ig'||SV.nosdk)w.classList.add('svfbk');if(SVSRC==='fb'&&SV.nosdk)w.classList.add('svfit');document.body.appendChild(w);svMixChip(w);SV.iv=setInterval(svTick,400);svPlay()}
 function svMixChip(w){if(SVSRC!=='fb'||new Set(Object.values(SVA)).size<2)return;const b=document.createElement('button');b.type='button';b.className='svmix';
   const lab=()=>{b.textContent=SVMIX==='even'?'創作者輪流':'全部隨機';b.setAttribute('aria-label','切換播放順序：'+b.textContent)};lab();
   ['pointerdown','pointerup','touchstart','touchend','wheel','mousedown'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
