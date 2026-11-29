@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292333">
+<meta name="build" content="lm11292340">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -309,6 +309,7 @@ body.anime .top .tool:hover{background:rgba(255,255,255,.12)}
 .pt>*:not(img){position:relative;z-index:2}.pt .bd,.pt .st{position:absolute!important}
 .hero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1}
 
+.rowt{cursor:pointer}.rowt::after,.lib-h h3 a.lnk::after{content:'›';display:inline-block;margin-left:7px;color:var(--gd,#a9791a);font-weight:400;transition:transform .25s}.rowt:hover::after,.lib-h h3 a.lnk:hover::after{transform:translateX(3px)}.lib-h h3 a.lnk{color:inherit;font-size:inherit;text-decoration:none}
 /* ===== 液態玻璃 + 漸層（覆蓋層） ===== */
 :root{--card:rgba(255,255,255,.46);--line:rgba(255,255,255,.65);--gl:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.26));--gsh:0 8px 28px rgba(97,80,69,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
 html{background:#f4e8d6}
@@ -2074,7 +2075,7 @@ function mvOpen(aid,eid,keepK){
     const el=document.getElementById('mvv');if(el)el.onended=()=>{const L=MOEEP[aid]||[],i=L.findIndex(x=>x.contentId===eid);if(L[i+1])mvOpen(aid,L[i+1].contentId,S.an.mv.k)};
   }).catch(()=>{if(S.an.mv&&S.an.mv.e===eid){S.an.mv.err=1;render(true)}});
 }
-const aniRow=(title,sub,list)=>list.length?`<div class="rowh"><h3>${title}</h3><small>${sub}</small><div class="arr"><button data-act="ascroll" data-d="-1" aria-label="往左">‹</button><button data-act="ascroll" data-d="1" aria-label="往右">›</button></div></div>
+const aniRow=(title,sub,list,f)=>list.length?`<div class="rowh"><h3${f?` class="rowt" role="link" tabindex="0" data-act="asrc" data-top="1" data-f="${esc(f)}"`:''}>${title}</h3><small>${sub}</small></div>
   <div class="rowx">${list.map(a=>aniTile(a,ANI.indexOf(a))).join('')}</div>`:'';
 // 分類（不依片源）：動畫／電影／戲劇／短片／紀錄片／節目
 const CATS=['動畫','電影','戲劇','短片','紀錄片','節目'];
@@ -2094,7 +2095,7 @@ function aniBody(){
   const fil=a=>f==='all'||(f==='mine'?aniSt[a.t]:cat(a)===f);
   const nt=new Set(updNew('video').map(u=>u.title.replace(/（雙語版）$/,'')));
   const nl=nt.size?v.filter(a=>nt.has(a.t)):[];
-  if(f==='all')return aniRow('本月新片<em class="newtag">NEW</em>','',nl)+aniRow('我的片單',`${SI.heart} 想看　${SI.check} 看過了`,mine)+CATS.map(c=>aniRow(c,'',v.filter(a=>cat(a)===c))).join('');
+  if(f==='all')return aniRow('本月新片<em class="newtag">NEW</em>','',nl)+aniRow('我的片單',`${SI.heart} 想看　${SI.check} 看過了`,mine,'mine')+CATS.map(c=>aniRow(c,'',v.filter(a=>cat(a)===c),c)).join('');
   const l=v.filter(fil);
   return l.length?grid(l):'<p class="sub" style="margin-top:18px">還沒有。打開一部作品，按「想看」就會放進來。</p>';
 }
@@ -2530,10 +2531,10 @@ function pBooks(r){
    <section class="bkf" id="bkh-r"></section>
    <section class="lib" id="bk-new" hidden></section>
    <div id="bk-res"></div>
-   <section class="lib"><div class="lib-h"><h3 class="hd">台灣雲端書庫</h3><span class="eb-hr"><button class="btn eb-lbtn" data-ebl="t" aria-expanded="false">登入帳號</button><a href="#books/ebs">全部 →</a></span></div>
+   <section class="lib"><div class="lib-h"><h3 class="hd"><a class="lnk" href="#books/ebs">台灣雲端書庫</a></h3><span class="eb-hr"><button class="btn eb-lbtn" data-ebl="t" aria-expanded="false">登入帳號</button></span></div>
     <p class="lib-s">結合各縣市圖書館的電子書資源，需註冊借閱證並登入，但書籍種類多樣，非常值得一試！</p>
     ${EBLP}<div class="shelf" id="eb-shelf"></div></section>
-   <section class="lib"><div class="lib-h"><span class="lib-t"><h3 class="hd">台文通訊 BONG 報</h3><em class="lib-tag">提供站內閱讀</em></span><a href="#books/bong">全部期數 →</a></div>
+   <section class="lib"><div class="lib-h"><span class="lib-t"><h3 class="hd"><a class="lnk" href="#books/bong">台文通訊 BONG 報</a></h3><em class="lib-tag">提供站內閱讀</em></span></div>
     <p class="lib-s">由李江却台語文教基金會發行的全台文月刊，閱讀難度較高，但相對文藝性質也高，適合想嘗試寫作的人。</p>
     <div class="shelf" id="bk-lib"></div></section>
    <section class="lib"><div class="lib-h"><span class="lib-t"><h3 class="hd">讀文章蓋趣味</h3><em class="lib-tag">提供站內閱讀</em></span></div>
@@ -2673,6 +2674,7 @@ function render(keep){
   if(r==='home')bkCovers();
   if(r==='dictwin'){mini.hidden=false;mini.classList.add('show');dxLoad();miniDraw();setTimeout(()=>mq.focus({preventScroll:true}),200);document.title='查辭典・街仔路';if(window.name==='taigidict'&&window.opener){const sw=screen.availWidth,sh=screen.availHeight,ox=screen.availLeft||0,oy=screen.availTop||0,dw=Math.min(440,Math.round(sw*.3));const pl=()=>{try{window.resizeTo(dw,sh);window.moveTo(ox+sw-dw,oy)}catch(e){}};pl();setTimeout(pl,400)}}
 }
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('rowt')){e.preventDefault();e.target.click()}});
 let pgT=0;
 const pageGo=fn=>{
   let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
@@ -2741,9 +2743,8 @@ $('#app').addEventListener('click',e=>{
   if(a==='mvgo'){const m=S.an.mv,L=MOEEP[m.a]||[],i=L.findIndex(x=>x.contentId===m.e),n=L[i+ +el.dataset.d];if(n)mvOpen(m.a,n.contentId,m.k);return}
   if(a==='avclose'){S.an.view=null;render(true);return}
   if(a==='aclose'){if(el.classList.contains('sheetbg')&&e.target!==el)return;if(S.an.mv){S.an.mv=null;render(true);return}if(S.an.view){S.an.view=null;render(true);return}S.an.sheet=null;render(true);return}
-  if(a==='asrc'){S.an.src=el.dataset.f;render(true);return}
+  if(a==='asrc'){const f=el.dataset.f;if(el.dataset.top){pageGo(()=>{S.an.src=f;render(false)})}else{S.an.src=f;render(true)}return}
   if(a==='aset'){const k=ANI[S.an.sheet].t,v=+el.dataset.v;if(aniSt[k]===v)delete aniSt[k];else aniSt[k]=v;saveAni();render(true);return}
-  if(a==='ascroll'){const r=el.closest('.rowh').nextElementSibling;r.scrollBy({left:+el.dataset.d*r.clientWidth*.8,behavior:'smooth'});return}
   if(a==='tog'){const n=+el.dataset.n;S.open.has(n)?S.open.delete(n):S.open.add(n);render(true)}
   else if(a==='mark'){setSt(+el.dataset.n,+el.dataset.v);render(true)}
   else if(a==='filt'){S.f=el.dataset.f;S.more=60;render(true)}
