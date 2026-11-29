@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11290937">
+<meta name="build" content="lm11291004">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1341,6 +1341,28 @@ body[data-r=dictwin] #mini .mgrip{display:none}
 html[data-theme=dark] .mr .ex .au{background:none;box-shadow:none;color:#ff9a78}
 /* 本月新 標籤 */
 .newtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--accent,#e24403);color:#fff;font:700 10px/1.6 system-ui,sans-serif;letter-spacing:.08em;font-style:normal;vertical-align:middle}
+
+/* 台語短影音（戲台）：另一顆圓鈕 + 直式播放器；放大鏡開啟時沿用影片視窗的位置語彙 */
+#svBtn{position:fixed;right:82px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:#2d6a6f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;place-items:center;padding:0;line-height:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,box-shadow .2s}
+#svBtn .si{width:25px;height:25px}
+body[data-r=anime] #svBtn.ok{display:grid}
+body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity:0;pointer-events:none}
+#svBtn:active{transform:scale(.94)}
+.sv .svb{width:min(calc(72vh*9/16),92vw);flex:none}
+.sv .svm{position:relative;width:100%;aspect-ratio:9/16;background:#000;overflow:hidden}
+.sv .svm iframe,.sv .svm #svp{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}
+.sv .svtap{position:absolute;inset:0;z-index:2;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sv .svpz{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:3;pointer-events:none;color:#fff}
+.sv .svpz[hidden],.sv .svhint[hidden],.sv .svmsg[hidden]{display:none}
+.sv .svhint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;pointer-events:none;white-space:nowrap}
+.sv .svbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:3}.sv .svbar i{display:block;height:100%;width:0;background:var(--accent)}
+.sv .svmsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:rgba(0,0,0,.8);color:#f1e9dd;font-size:14px;line-height:1.6}
+.sv .svmsg a{color:#f1e9dd;text-decoration:underline}
+.sv .svti{flex:1;min-width:0;font-size:13px;color:#b9ab9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv .mvbar{padding-top:8px;flex-wrap:nowrap}
+.sv .vh b{white-space:nowrap}.sv #svst{font-size:12px;color:#b9ab9b;margin:0 8px;white-space:nowrap}
+@media(max-width:799px){body.mini-on:has(.sv) .svb{width:calc(33vh*9/16)}body.mini-on:has(.sv) .svb .mvbar,body.mini-on:has(.sv) #svst{display:none}body.mini-on:has(.sv) #mini{height:52vh}}
+@media(prefers-reduced-motion:reduce){#svBtn{transition:none}}
 </style>
 </head>
 <body>
@@ -2792,6 +2814,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act=minidi
 let mt=0;
 // 影片視窗跟著辭典移動：先量「前」「後」兩個位置，再用 FLIP 讓影片順順滑過去
 function flipVideo(change){
+  const sv=document.querySelector('#svw .svb');
+  if(sv){const f=sv.getBoundingClientRect();change();const l=sv.getBoundingClientRect();
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||(Math.abs(f.left-l.left)<1&&Math.abs(f.top-l.top)<1&&Math.abs(f.width-l.width)<1))return;
+    sv.style.transition='none';sv.style.transformOrigin='0 0';sv.style.transform=`translate(${f.left-l.left}px,${f.top-l.top}px) scale(${f.width/l.width},${f.height/l.height})`;void sv.offsetWidth;
+    sv.style.transition='transform .55s cubic-bezier(.45,.05,.2,1)';sv.style.transform='';setTimeout(()=>{sv.style.transition=sv.style.transformOrigin=sv.style.transform=''},620);return}
   const vb=document.querySelector('.vbox'),fr=vb&&vb.querySelector('iframe');
   if(!vb||!fr||matchMedia('(prefers-reduced-motion:reduce)').matches){change();return}
   const f=vb.getBoundingClientRect(),fh=fr.offsetHeight;
@@ -2821,6 +2848,89 @@ function miniOpen(open){
 }
 
 
+// ---- 台語短影音（戲台）：直式播放；沒看過的先推，全部看完後隨機輪播（一輪內不重複） ----
+const SVP='PLBV_Ig-jFVO4',SVK='tgsv',SVSEC=3,SV={on:false,p:null,ready:false,id:'',cur:'',acc:0,marked:false,muted:false,wheel:0,ft:0,iv:0};
+const svSt=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(SVK)||'{}')||{}}catch(e){}o.seen=o.seen||{};o.bad=o.bad||{};o.q=Array.isArray(o.q)?o.q:[];o.i=+o.i||0;return o})();
+const svSave=()=>{try{localStorage.setItem(SVK,JSON.stringify(svSt))}catch(e){}};
+const svAll=()=>(YTE[SVP]||[]).filter(v=>v&&v[0]);
+const svIds=()=>svAll().map(v=>v[0]).filter(id=>!svSt.bad[id]);
+const svTitle=id=>{const v=svAll().find(x=>x[0]===id);return v?v[1]:''};
+const svShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 新一輪：沒看過的（最新加入的在前）→ 看過的洗牌；全部都看過時就是整份洗牌，且第一支不會跟上一輪最後一支相同
+function svBuild(last){const ids=svIds(),un=ids.filter(id=>!svSt.seen[id]).reverse(),rest=svShuf(ids.filter(id=>svSt.seen[id]));
+  if(!un.length&&rest.length>1&&rest[0]===last)[rest[0],rest[1]]=[rest[1],rest[0]];return un.concat(rest)}
+function svSync(){const ids=svIds(),has=new Set(ids);svSt.q=svSt.q.filter(id=>has.has(id));if(svSt.i>svSt.q.length)svSt.i=svSt.q.length;
+  const inq=new Set(svSt.q),fresh=ids.filter(id=>!inq.has(id)&&!svSt.seen[id]).reverse(),miss=ids.filter(id=>!inq.has(id)&&svSt.seen[id]);
+  svSt.q.splice(svSt.i,0,...fresh);svSt.q.push(...svShuf(miss));
+  if(!svSt.q.length||svSt.i>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);svSt.i=0}
+  svSave()}
+let svApiP=null;
+const svApi=()=>svApiP||(svApiP=new Promise((res,rej)=>{if(window.YT&&window.YT.Player)return res(window.YT);const pr=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{pr&&pr()}catch(e){}res(window.YT)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{svApiP=null;rej()};document.head.appendChild(s)}));
+const svQ=s=>document.querySelector('#svw '+s);
+function svUI(){const n=svIds().filter(id=>!svSt.seen[id]).length,a=svQ('#svst'),t=svQ('#svti');
+  if(a)a.textContent=n?`還有 ${n} 支沒看過`:'已全部看完・隨機輪播';
+  if(t)t.textContent=svTitle(SV.id)}
+function svHint(on){const h=svQ('.svhint');if(h)h.hidden=!on}
+function svPlay(){const id=svSt.q[svSt.i];if(!id)return;SV.id=id;SV.acc=0;SV.marked=!!svSt.seen[id];svUI();const m=svQ('.svmsg');if(m)m.hidden=true;
+  const z=svQ('.svpz');if(z)z.hidden=true;
+  if(SV.p&&SV.ready){SV.cur=id;try{SV.p.loadVideoById(id)}catch(e){}return}
+  if(SV.p)return;
+  svApi().then(Y=>{if(!SV.on||SV.p)return;SV.cur=SV.id;
+    SV.p=new Y.Player('svp',{videoId:SV.id,width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
+      playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,enablejsapi:1,cc_load_policy:1,hl:'zh-TW',origin:location.origin},
+      events:{onReady:svReady,onStateChange:svState,onError:svErr}})}).catch(()=>{const m=svQ('.svmsg');if(m){m.hidden=false;m.innerHTML='影片載入失敗，請檢查網路後再開一次'}})}
+function svReady(){SV.ready=true;try{SV.p.setVolume(100);SV.p.unMute()}catch(e){}
+  if(SV.cur!==SV.id){SV.cur=SV.id;try{SV.p.loadVideoById(SV.id)}catch(e){}}
+  try{SV.p.playVideo()}catch(e){}
+  // 瀏覽器不讓有聲自動播放時，先靜音播，點一下畫面就開聲音（之後換片不用再點）
+  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&SV.p&&SV.p.getPlayerState&&SV.p.getPlayerState()!==1){try{SV.p.mute();SV.p.playVideo();SV.muted=true;svHint(true)}catch(e){}}},1600)}
+function svState(e){const z=svQ('.svpz');
+  if(e.data===1){if(z)z.hidden=true;if(SV.muted&&SV.p&&!SV.p.isMuted())SV.muted=false}
+  else if(e.data===2){if(z)z.hidden=false}
+  else if(e.data===0){try{SV.p.seekTo(0,true);SV.p.playVideo()}catch(x){}}}
+function svErr(e){const c=e&&e.data,m=svQ('.svmsg'),id=SV.id;if(!m)return;
+  const gone=c===100||c===101||c===150;m.hidden=false;
+  m.innerHTML=gone?`這支影片不能在這裡播放<br><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">到 YouTube 觀看</a>`:'這支影片暫時播不出來';
+  if(gone){svSt.bad[id]=1;svSave();setTimeout(()=>{if(!SV.on||SV.id!==id)return;svSt.q.splice(svSt.i,1);if(!svSt.q.length||svSt.i>=svSt.q.length){svSt.q=svBuild(id);svSt.i=0}svSave();svPlay()},2200)}}
+function svGo(d){if(!SV.on)return;let n=svSt.i+d;if(n<0)n=0;
+  if(n>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);n=0}
+  svSt.i=n;svSave();svPlay()}
+function svTap(){if(!SV.p||!SV.ready)return;
+  if(SV.muted){try{SV.p.unMute();SV.p.setVolume(100);SV.muted=false;svHint(false)}catch(e){}return}
+  try{SV.p.getPlayerState()===1?SV.p.pauseVideo():SV.p.playVideo()}catch(e){}}
+function svTick(){if(!SV.on||!SV.p||!SV.ready)return;let st=-1;try{st=SV.p.getPlayerState()}catch(e){}
+  if(st!==1)return;SV.acc+=.4;
+  try{const d=SV.p.getDuration()||0,b=svQ('.svbar i');if(b&&d)b.style.width=Math.min(100,SV.p.getCurrentTime()/d*100)+'%'}catch(e){}
+  if(!SV.marked&&SV.acc>=SVSEC){SV.marked=true;svSt.seen[SV.id]=Date.now();svSave();svUI()}}
+function svOpen(){if(SV.on||!svAll().length)return;svSync();SV.on=true;SV.muted=false;document.body.classList.add('sv-on');
+  const w=document.createElement('div');w.className='sheetbg vw sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
+  w.innerHTML=`<div class="vbox svb"><div class="vh"><b>台語短影音</b><span id="svst"></span><button class="x" data-sv="close" aria-label="關閉">×</button></div>
+   <div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>
+   <div class="mvbar"><span class="svti" id="svti"></span><div class="mvnav"><button class="ach" data-sv="prev">上一支</button><button class="ach" data-sv="next">下一支</button></div></div></div>`;
+  document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
+function svClose(){if(!SV.on)return;SV.on=false;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
+  const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
+// 圓鈕：戲台頁、播放清單抓到之後才出現
+(function(){const b=document.createElement('button');b.id='svBtn';b.type='button';b.title='看台語短影音';b.setAttribute('aria-label','看台語短影音');
+  b.innerHTML='<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 9.2v5.6l4.2-2.8z" fill="currentColor"/></svg>';
+  document.body.appendChild(b);let n=0;const t=setInterval(()=>{n++;if(svAll().length){b.classList.add('ok');clearInterval(t)}else if(n>40)clearInterval(t)},750)})();
+document.addEventListener('click',e=>{
+  if(e.target.closest&&e.target.closest('#svBtn')){svOpen();return}
+  const w=document.getElementById('svw');if(!w)return;
+  if(e.target===w){svClose();return}
+  const a=e.target.closest('[data-sv]');if(!a)return;const k=a.dataset.sv;
+  if(k==='close')svClose();else if(k==='next')svGo(1);else if(k==='prev')svGo(-1)});
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.svtap');if(!t)return;SV.px=e.clientX;SV.py=e.clientY;SV.pd=1});
+document.addEventListener('pointerup',e=>{if(!SV.pd)return;SV.pd=0;const dx=e.clientX-SV.px,dy=e.clientY-SV.py;
+  if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)*1.3)svGo(dy<0?1:-1);else if(Math.abs(dx)<12&&Math.abs(dy)<12)svTap()});
+document.addEventListener('pointercancel',()=>{SV.pd=0});
+document.addEventListener('wheel',e=>{if(!SV.on||!e.target.closest||!e.target.closest('.svm'))return;e.preventDefault();const n=Date.now();if(n-SV.wheel<700||Math.abs(e.deltaY)<8)return;SV.wheel=n;svGo(e.deltaY>0?1:-1)},{passive:false});
+document.addEventListener('keydown',e=>{if(!SV.on||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();svGo(1)}
+  else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();svGo(-1)}
+  else if(e.key===' '||e.code==='Space'){e.preventDefault();svTap()}
+  else if(e.key==='Escape'&&!document.body.classList.contains('mini-on'))svClose()});
+window.addEventListener('hashchange',svClose);
 // 選取網站上的文字 → 浮出「查詢」鈕，點擊以放大鏡查詢
 (function(){
   const q=document.createElement('button');q.id='selq';q.type='button';q.setAttribute('aria-label','用放大鏡查詢選取的字');
