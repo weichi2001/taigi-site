@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291110">
+<meta name="build" content="lm11291114">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1362,7 +1362,7 @@ body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity
 #svw .svfr{position:absolute;inset:0;overflow:hidden}#svw .svfr iframe{max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%);aspect-ratio:9/16;width:auto;min-width:100%;height:100%;border:0;background:#000}
 #svw .svedge{width:24%;top:72px;bottom:96px;right:auto;left:0}@media(hover:hover) and (pointer:fine){#svw .svedge{width:30%}}
 #svw #svfb{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;min-width:100%;overflow:hidden}#svw #svfb .fb-video,#svw #svfb span,#svw #svfb iframe{width:100%!important;height:100%!important;display:block}
-#svw .svlay{position:absolute;inset:0}#svw .svfull{position:absolute;left:0;right:0;top:0;bottom:64px;z-index:2;display:block;touch-action:none}#svw.svfbk .svfull{bottom:96px}#svw.svpass .svfull{pointer-events:none}
+#svw .svlay{position:absolute;inset:0;transition:transform .34s cubic-bezier(.4,.1,.2,1);will-change:transform}#svw .svfull{position:absolute;left:0;right:0;top:0;bottom:64px;z-index:2;display:block;touch-action:none}#svw.svfbk .svfull{bottom:96px}#svw.svpass .svfull{pointer-events:none}
 #svw:not(.svfbk) .svedge{display:none}@media(hover:none),(pointer:coarse){#svw .svedge{display:none}}@media(hover:hover) and (pointer:fine){#svw.svfbk .svfull{display:none}}
 #svw{touch-action:none;overscroll-behavior:none}body.sv-on{overflow:hidden;overscroll-behavior:none}#svw .svedge.r{left:auto;right:0}#svw .svcr{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;color:#fff;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 #svw .svx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -2875,8 +2875,8 @@ const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)r
   window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:'v21.0'});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=false;
-  SV.up=0;try{v.seek(0);if(SV.snd)v.unmute();else v.mute();v.play()}catch(e){}
-  setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(SV.snd&&v.isMuted())v.unmute();if(!SV.pl)v.play()}catch(e){}svHint(v.isMuted())},500);
+  SV.up=0;try{v.seek(0);if(SV.snd){v.unmute();v.setVolume(1)}else v.mute();v.play()}catch(e){}
+  [250,700,1400].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(SV.snd&&v.isMuted())v.unmute();if(!SV.pl&&!SV.up)v.play()}catch(e){}svHint(v.isMuted())},t));
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
   try{v.subscribe('startedPlaying',()=>{if(id!==SV.id){try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true});
@@ -2889,9 +2889,17 @@ function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L|
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id;if(!keep.has(k)){delete SV.L[k];l.remove()}});
   want.forEach(x=>{if(SV.L[x])return;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;
     l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="false" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l)});
-  host.querySelectorAll('.svlay').forEach(l=>{const cur=l.dataset.id===id;l.style.visibility=cur?'visible':'hidden';l.style.zIndex=cur?2:1;
-    if(!cur){const o=SV.L[l.dataset.id];if(o&&o.inst)try{o.inst.pause();o.inst.mute()}catch(e){}}});
-  svFbSdk().then(F=>{if(!SV.on)return;host.querySelectorAll('.svlay:not([data-p])').forEach(l=>{l.dataset.p=1;F.XFBML.parse(l)});svFbAct(id)}).catch(()=>{SV.nosdk=1;svFbFallback(id,w)});return true}
+  const dir=SV.dir||0,last=SV.lastId;SV.dir=0;
+  host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id,cur=k===id;l.style.zIndex=cur?2:1;
+    if(cur){if(dir&&last&&last!==id){l.style.transition='none';l.style.transform='translateY('+(dir>0?100:-100)+'%)';l.style.visibility='visible';void l.offsetWidth;l.style.transition='';l.style.transform='translateY(0)'}
+      else{l.style.transition='none';l.style.transform='translateY(0)';l.style.visibility='visible'}}
+    else{if(dir&&k===last){l.style.visibility='visible';l.style.transition='';l.style.transform='translateY('+(dir>0?-100:100)+'%)';setTimeout(()=>{if(l.dataset.id!==SV.id){l.style.visibility='hidden'}},380)}
+      else{l.style.visibility='hidden'}
+      const o=SV.L[k];if(o&&o.inst)try{o.inst.pause();o.inst.mute()}catch(e){}}});
+  SV.lastId=id;
+  const hasInst=SV.L[id]&&SV.L[id].inst;
+  if(hasInst)svFbAct(id);
+  svFbSdk().then(F=>{if(!SV.on)return;host.querySelectorAll('.svlay:not([data-p])').forEach(l=>{l.dataset.p=1;F.XFBML.parse(l)});if(!hasInst)svFbAct(id)}).catch(()=>{SV.nosdk=1;svFbFallback(id,w)});return true}
 function svFbFallback(id,w){const f=svQ('#svig'),h=svQ('#svfb');const sw=document.getElementById('svw');if(sw)sw.classList.add('svfbk');if(h)h.innerHTML='';if(!f)return;f.style.setProperty('width',w+'px','important');f.hidden=false;f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+id)+'&show_text=false&autoplay=true&allowfullscreen=true&width='+w}
 let svApiP=null;
 const svApi=()=>svApiP||(svApiP=new Promise((res,rej)=>{if(window.YT&&window.YT.Player)return res(window.YT);const pr=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{pr&&pr()}catch(e){}res(window.YT)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{svApiP=null;rej()};document.head.appendChild(s)}));
@@ -2924,7 +2932,7 @@ function svErr(e){const c=e&&e.data,m=svQ('.svmsg'),id=SV.id;if(!m)return;
   const gone=c===100||c===101||c===150;m.hidden=false;
   m.innerHTML=gone?`這支影片不能在這裡播放<br><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">到 YouTube 觀看</a>`:'這支影片暫時播不出來';
   if(gone){svSt.bad[id]=1;svSave();setTimeout(()=>{if(!SV.on||SV.id!==id)return;svSt.q.splice(svSt.i,1);if(!svSt.q.length||svSt.i>=svSt.q.length){svSt.q=svBuild(id);svSt.i=0}svSave();svPlay()},2200)}}
-function svGo(d){if(!SV.on)return;if(SVSRC==='fb'&&SV.fv&&!SV.snd){SV.snd=true}const pw=document.getElementById('svw');if(pw)pw.classList.remove('svpass');let n=svSt.i+d;if(n<0)n=0;
+function svGo(d){if(!SV.on)return;SV.dir=d;if(SVSRC==='fb'&&SV.fv&&!SV.snd){SV.snd=true}const pw=document.getElementById('svw');if(pw)pw.classList.remove('svpass');let n=svSt.i+d;if(n<0)n=0;
   if(n>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);n=0}
   svSt.i=n;svSave();svPlay()}
 function svTap(){if(SVSRC!=='yt'){
