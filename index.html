@@ -2876,7 +2876,7 @@ function svHint(on){const h=svQ('.svhint');if(h)h.hidden=!on}
 function svPlay(){const id=svSt.q[svSt.i];if(!id)return;SV.id=id;SV.acc=0;SV.marked=!!svSt.seen[id];svUI();const m=svQ('.svmsg');if(m)m.hidden=true;
   const z=svQ('.svpz');if(z)z.hidden=true;
   if(SVSRC!=='yt'){const f=svQ('#svig');if(f){const r=svQ('.svm').getBoundingClientRect(),w=Math.max(Math.round(r.width),Math.round(r.height*9/16))||360;
-    f.style.width=w+'px';
+    f.style.setProperty('width',w+'px','important');
     f.src=SVSRC==='fb'?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+id)+'&show_text=false&autoplay=true&allowfullscreen=true&width='+w:'https://www.instagram.com/reel/'+id+'/embed/'}return}
   if(SV.p&&SV.ready){SV.cur=id;try{SV.p.loadVideoById(id)}catch(e){}return}
   if(SV.p)return;
