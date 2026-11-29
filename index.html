@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291011">
+<meta name="build" content="lm11291014">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2901,7 +2901,7 @@ function svTick(){if(!SV.on||!SV.p||!SV.ready)return;let st=-1;try{st=SV.p.getPl
   if(!SV.marked&&SV.acc>=SVSEC){SV.marked=true;svSt.seen[SV.id]=Date.now();svSave();svUI()}}
 function svOpen(){if(SV.on||!svAll().length)return;svSync();SV.on=true;SV.muted=false;document.body.classList.add('sv-on');
   const w=document.createElement('div');w.className='sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
-  w.innerHTML=`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div><button class="svx" data-sv="close" aria-label="關閉">×</button>`;
+  w.innerHTML=`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
   document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
 function svClose(){if(!SV.on)return;SV.on=false;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
   const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
@@ -2917,7 +2917,7 @@ document.addEventListener('click',e=>{
   if(k==='close')svClose();else if(k==='next')svGo(1);else if(k==='prev')svGo(-1)});
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.svtap');if(!t)return;SV.px=e.clientX;SV.py=e.clientY;SV.pd=1});
 document.addEventListener('pointerup',e=>{if(!SV.pd)return;SV.pd=0;const dx=e.clientX-SV.px,dy=e.clientY-SV.py;
-  if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)*1.3)svGo(dy<0?1:-1);else if(Math.abs(dx)<12&&Math.abs(dy)<12)svTap()});
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.3)svClose();else if(Math.abs(dy)>46&&Math.abs(dy)>Math.abs(dx)*1.3)svGo(dy<0?1:-1);else if(Math.abs(dx)<12&&Math.abs(dy)<12)svTap()});
 document.addEventListener('pointercancel',()=>{SV.pd=0});
 document.addEventListener('wheel',e=>{if(!SV.on||!e.target.closest||!e.target.closest('.svm'))return;e.preventDefault();const n=Date.now();if(n-SV.wheel<700||Math.abs(e.deltaY)<8)return;SV.wheel=n;svGo(e.deltaY>0?1:-1)},{passive:false});
 document.addEventListener('keydown',e=>{if(!SV.on||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
