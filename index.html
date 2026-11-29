@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292254">
+<meta name="build" content="lm11292256">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -790,7 +790,7 @@ html[data-theme=dark] .ext button.on{color:#241a07}
 .exc .exb{display:flex;gap:8px;flex-wrap:wrap}
 .exc .exb button{flex:1 1 120px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;letter-spacing:.1em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .exc .exb button:hover{border-color:color-mix(in srgb,var(--gd) 55%,var(--line))}
-.exc .exb button.on{border-color:var(--gd);color:var(--gd);background:color-mix(in srgb,var(--gd) 9%,transparent)}
+.exc .exb button.on:not(#z):not(#y){border-color:var(--gd);color:var(--gd);background:color-mix(in srgb,var(--gd) 9%,transparent)}
 .exc .exv{display:flex;flex-direction:column;gap:8px}
 .exc .exv[hidden]{display:none}
 .exc .exv iframe{width:100%;height:min(72vh,640px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -1358,8 +1358,8 @@ body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.86) 0,rgba(255,255,255,.4) 100%);border-color:#fff;color:var(--ink)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8r .ar{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8n{box-shadow:0 6px 16px -8px rgba(70,48,24,.3),inset 0 1px 0 rgba(255,255,255,.95)}
-body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .ext button.on,body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .apx .fb.on{background:linear-gradient(160deg,#e3bf6a 0,#b88a26 100%);border-color:rgba(255,236,170,.9);color:#fff;text-shadow:0 1px 0 rgba(90,60,10,.3);box-shadow:0 10px 22px -10px rgba(150,100,20,.6),inset 0 1px 0 rgba(255,246,208,.95),inset 0 -1px 0 rgba(120,80,10,.25)}
-body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on{background:linear-gradient(160deg,rgba(232,196,104,.55) 0,rgba(232,196,104,.2) 100%);border-color:rgba(232,196,104,.95);color:#7a5710}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .ext button.on:not(#z):not(#y),body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .apx .fb.on:not(#z):not(#y){background:linear-gradient(160deg,#e3bf6a 0,#b88a26 100%);border-color:rgba(255,236,170,.9);color:#fff;text-shadow:0 1px 0 rgba(90,60,10,.3);box-shadow:0 10px 22px -10px rgba(150,100,20,.6),inset 0 1px 0 rgba(255,246,208,.95),inset 0 -1px 0 rgba(120,80,10,.25)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on:not(#z):not(#y){background:linear-gradient(160deg,rgba(232,196,104,.55) 0,rgba(232,196,104,.2) 100%);border-color:rgba(232,196,104,.95);color:#7a5710}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .btn.pri{background:linear-gradient(160deg,#e8573a 0,#c63a22 100%);border-color:rgba(255,200,180,.7);box-shadow:0 12px 24px -12px rgba(200,60,30,.6),inset 0 1px 0 rgba(255,225,210,.85)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exv iframe{box-shadow:0 8px 24px -14px rgba(70,48,24,.35)}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
@@ -1368,7 +1368,7 @@ html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc):hover{background:linear-gradient(150deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 100%);border-color:rgba(255,255,255,.34)}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.08) 100%);border-color:rgba(255,255,255,.4)}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8r .ar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
-html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on{color:#e8c872}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on:not(#z):not(#y){color:#e8c872}
 @media(prefers-reduced-transparency:reduce){body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb,.w8n){-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <style>.bk-fs,.is-book .bk-tools{display:inline-flex;align-items:center;gap:6px}
