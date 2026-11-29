@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291123">
+<meta name="build" content="lm11291125">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2952,7 +2952,7 @@ function svTick(){if(SVSRC!=='yt'){if(SV.fv){try{const d=SV.fv.getDuration(),c=S
 function svOpen(){if(SV.on||!svAll().length)return;svSync();SV.on=true;SV.muted=false;document.body.classList.add('sv-on');
   const w=document.createElement('div');w.className='sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
   w.innerHTML=SVSRC!=='yt'?`<div class="svm ig"><div class="svfr"><div id="svfb"></div><iframe id="svig" hidden title="台語短影音" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" referrerpolicy="origin"></iframe></div><div class="svtap svfull" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svtap svedge l" data-sv="tap"></div><div class="svtap svedge r" data-sv="tap"></div></div>`:`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
-  if(SVSRC==='ig')w.classList.add('svfbk');document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
+  if(SVSRC==='fb'&&matchMedia('(pointer:coarse)').matches)SV.nosdk=1;if(SVSRC==='ig'||SV.nosdk)w.classList.add('svfbk');document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
 function svClose(){if(!SV.on)return;SV.on=false;SV.L={};SV.fv=null;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
   const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
 // 圓鈕：戲台頁、播放清單抓到之後才出現
