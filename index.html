@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292209">
+<meta name="build" content="lm11292218">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -793,7 +793,7 @@ html[data-theme=dark] .ext button.on{color:#241a07}
 .exc .exv{display:flex;flex-direction:column;gap:8px}
 .exc .exv[hidden]{display:none}
 .exc .exv iframe{width:100%;height:min(72vh,640px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.exc .exd{align-self:flex-end;font-size:12.5px;color:var(--ink2)}.exc .exd:hover{color:var(--accent)}
+.exc .exd{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}.exc .exd a,.exc .exd button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.exc .exd a:hover,.exc .exd button:hover{color:var(--accent)}
 .exn{margin:26px 0 0;font-size:13px;line-height:1.85;color:var(--ink2);letter-spacing:.04em}
 @media(max-width:760px){.exg{grid-template-columns:1fr}.exc{padding:18px 16px}.exc .exv iframe{height:68vh}}
 .w8ft{display:inline-flex;align-items:center;gap:10px;margin:30px 0 0 60px;padding:8px 0;color:var(--ink2);text-decoration:none;font-size:14.5px;letter-spacing:.08em;transition:color .2s}
@@ -1708,7 +1708,7 @@ const TXD={
  C:{hearing:{q:38,a:41,m:29,min:11},speak:{q:31,a:44,m:103,min:11},read:{q:34,a:47},write:{q:37,a:50}}
 };
 const TXN={hearing:['聽力','Thiann-le̍k','先聽音檔，再對照題本作答'],speak:['口語','Kháu-gí','看題本、聽音檔，練習口說題型'],read:['閱讀','Tha̍k-tsheh','閱讀題本作答，再對答案'],write:['書寫','Siá-tsù','聽音檔、寫答案，再對照參考答案']};
-function txViewer(n){return 'https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(TXB+'file_'+n+'.pdf')}
+function txViewer(n,r){return 'https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(TXB+'file_'+n+'.pdf'+(r?'?r='+r:''))}
 function pExam(){
   const P=TXM.paper,D=TXD[P];
   const card=k=>{const d=D[k],n=TXN[k];return `<div class="exc" data-k="${P}-${k}">
@@ -1731,12 +1731,14 @@ function pExam(){
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-exp]');
   if(t){TXM.paper=t.dataset.exp;render(true);return}
+  const rb=e.target.closest&&e.target.closest('[data-exr]');
+  if(rb){const fr=rb.closest('.exv').querySelector('iframe');if(fr)fr.src=txViewer(rb.dataset.exr,Date.now());return}
   const b=e.target.closest&&e.target.closest('[data-ex]');if(!b)return;
   const c=b.closest('.exc'),v=c.querySelector('.exv'),f=b.dataset.f;
   if(!v.hidden&&v.dataset.f===f){v.hidden=true;v.innerHTML='';v.dataset.f='';c.querySelectorAll('.exb button').forEach(x=>x.classList.remove('on'));return}
   c.querySelectorAll('.exb button').forEach(x=>x.classList.toggle('on',x===b));
   v.dataset.f=f;v.hidden=false;
-  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${txViewer(f)}" loading="lazy"></iframe><a class="exd" href="${TXB}file_${f}.pdf" target="_blank" rel="noopener">看不到？直接下載 PDF</a>`;
+  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${txViewer(f)}" loading="lazy"></iframe><div class="exd"><button type="button" data-exr="${f}">沒出現？重新載入</button><a href="${TXB}file_${f}.pdf" target="_blank" rel="noopener">還是不行？下載 PDF</a></div>`;
   v.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 function pPlay(){
