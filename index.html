@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291004">
+<meta name="build" content="lm11291010">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1343,26 +1343,27 @@ html[data-theme=dark] .mr .ex .au{background:none;box-shadow:none;color:#ff9a78}
 .newtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--accent,#e24403);color:#fff;font:700 10px/1.6 system-ui,sans-serif;letter-spacing:.08em;font-style:normal;vertical-align:middle}
 
 /* 台語短影音（戲台）：另一顆圓鈕 + 直式播放器；放大鏡開啟時沿用影片視窗的位置語彙 */
-#svBtn{position:fixed;right:82px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:#2d6a6f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;place-items:center;padding:0;line-height:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,box-shadow .2s}
+#svBtn{position:fixed;right:82px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--gd);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;place-items:center;padding:0;line-height:0;font-size:22px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,box-shadow .2s}
+html[data-theme=dark] #svBtn{color:#241a07}
 #svBtn .si{width:25px;height:25px}
 body[data-r=anime] #svBtn.ok{display:grid}
+#svBtn:hover{transform:scale(1.07)}#svBtn:active{transform:scale(.94)}
 body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity:0;pointer-events:none}
-#svBtn:active{transform:scale(.94)}
-.sv .svb{width:min(calc(72vh*9/16),92vw);flex:none}
-.sv .svm{position:relative;width:100%;aspect-ratio:9/16;background:#000;overflow:hidden}
-.sv .svm iframe,.sv .svm #svp{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}
-.sv .svtap{position:absolute;inset:0;z-index:2;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sv .svpz{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:3;pointer-events:none;color:#fff}
-.sv .svpz[hidden],.sv .svhint[hidden],.sv .svmsg[hidden]{display:none}
-.sv .svhint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;pointer-events:none;white-space:nowrap}
-.sv .svbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:3}.sv .svbar i{display:block;height:100%;width:0;background:var(--accent)}
-.sv .svmsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:rgba(0,0,0,.8);color:#f1e9dd;font-size:14px;line-height:1.6}
-.sv .svmsg a{color:#f1e9dd;text-decoration:underline}
-.sv .svti{flex:1;min-width:0;font-size:13px;color:#b9ab9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sv .mvbar{padding-top:8px;flex-wrap:nowrap}
-.sv .vh b{white-space:nowrap}.sv #svst{font-size:12px;color:#b9ab9b;margin:0 8px;white-space:nowrap}
-@media(max-width:799px){body.mini-on:has(.sv) .svb{width:calc(33vh*9/16)}body.mini-on:has(.sv) .svb .mvbar,body.mini-on:has(.sv) #svst{display:none}body.mini-on:has(.sv) #mini{height:52vh}}
-@media(prefers-reduced-motion:reduce){#svBtn{transition:none}}
+#svw{--svh:100dvh;position:fixed;inset:0;z-index:39;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:right .55s cubic-bezier(.45,.05,.2,1),bottom .55s cubic-bezier(.45,.05,.2,1)}
+#svw .svm{position:relative;height:var(--svh);width:min(100%,calc(var(--svh)*9/16));max-height:100%;background:#000;overflow:hidden;transition:height .55s cubic-bezier(.45,.05,.2,1),width .55s cubic-bezier(.45,.05,.2,1)}
+#svw .svm iframe,#svw .svm #svp{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}
+#svw .svtap{position:absolute;inset:0;z-index:2;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#svw .svpz{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:3;pointer-events:none;color:#fff}
+#svw [hidden]{display:none!important}
+#svw .svhint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;pointer-events:none;white-space:nowrap}
+#svw .svbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:3}#svw .svbar i{display:block;height:100%;width:0;background:var(--gd)}
+#svw .svmsg{position:absolute;inset:0;z-index:4;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:rgba(0,0,0,.8);color:#f1e9dd;font-size:14px;line-height:1.6}
+#svw .svmsg a{color:#f1e9dd;text-decoration:underline}
+#svw .svx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+body.mini-on #svw .svx{display:none}
+@media(max-width:799px){body.mini-on #svw{--svh:calc(100dvh - 52vh);bottom:52vh;align-items:flex-start}body.mini-on:has(#svw) #mini{height:52vh}}
+@media(min-width:800px){body.mini-on #svw{right:440px}}
+@media(prefers-reduced-motion:reduce){#svBtn,#svw,#svw .svm{transition:none}}
 </style>
 </head>
 <body>
@@ -2814,11 +2815,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act=minidi
 let mt=0;
 // 影片視窗跟著辭典移動：先量「前」「後」兩個位置，再用 FLIP 讓影片順順滑過去
 function flipVideo(change){
-  const sv=document.querySelector('#svw .svb');
-  if(sv){const f=sv.getBoundingClientRect();change();const l=sv.getBoundingClientRect();
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches||(Math.abs(f.left-l.left)<1&&Math.abs(f.top-l.top)<1&&Math.abs(f.width-l.width)<1))return;
-    sv.style.transition='none';sv.style.transformOrigin='0 0';sv.style.transform=`translate(${f.left-l.left}px,${f.top-l.top}px) scale(${f.width/l.width},${f.height/l.height})`;void sv.offsetWidth;
-    sv.style.transition='transform .55s cubic-bezier(.45,.05,.2,1)';sv.style.transform='';setTimeout(()=>{sv.style.transition=sv.style.transformOrigin=sv.style.transform=''},620);return}
+  if(document.getElementById('svw')){change();return}
   const vb=document.querySelector('.vbox'),fr=vb&&vb.querySelector('iframe');
   if(!vb||!fr||matchMedia('(prefers-reduced-motion:reduce)').matches){change();return}
   const f=vb.getBoundingClientRect(),fh=fr.offsetHeight;
@@ -2885,7 +2882,7 @@ function svReady(){SV.ready=true;try{SV.p.setVolume(100);SV.p.unMute()}catch(e){
   // 瀏覽器不讓有聲自動播放時，先靜音播，點一下畫面就開聲音（之後換片不用再點）
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&SV.p&&SV.p.getPlayerState&&SV.p.getPlayerState()!==1){try{SV.p.mute();SV.p.playVideo();SV.muted=true;svHint(true)}catch(e){}}},1600)}
 function svState(e){const z=svQ('.svpz');
-  if(e.data===1){if(z)z.hidden=true;if(SV.muted&&SV.p&&!SV.p.isMuted())SV.muted=false}
+  if(e.data===1){try{SV.p.setPlaybackQuality('hd1080')}catch(x){}if(z)z.hidden=true;if(SV.muted&&SV.p&&!SV.p.isMuted())SV.muted=false}
   else if(e.data===2){if(z)z.hidden=false}
   else if(e.data===0){try{SV.p.seekTo(0,true);SV.p.playVideo()}catch(x){}}}
 function svErr(e){const c=e&&e.data,m=svQ('.svmsg'),id=SV.id;if(!m)return;
@@ -2903,10 +2900,8 @@ function svTick(){if(!SV.on||!SV.p||!SV.ready)return;let st=-1;try{st=SV.p.getPl
   try{const d=SV.p.getDuration()||0,b=svQ('.svbar i');if(b&&d)b.style.width=Math.min(100,SV.p.getCurrentTime()/d*100)+'%'}catch(e){}
   if(!SV.marked&&SV.acc>=SVSEC){SV.marked=true;svSt.seen[SV.id]=Date.now();svSave();svUI()}}
 function svOpen(){if(SV.on||!svAll().length)return;svSync();SV.on=true;SV.muted=false;document.body.classList.add('sv-on');
-  const w=document.createElement('div');w.className='sheetbg vw sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
-  w.innerHTML=`<div class="vbox svb"><div class="vh"><b>台語短影音</b><span id="svst"></span><button class="x" data-sv="close" aria-label="關閉">×</button></div>
-   <div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>
-   <div class="mvbar"><span class="svti" id="svti"></span><div class="mvnav"><button class="ach" data-sv="prev">上一支</button><button class="ach" data-sv="next">下一支</button></div></div></div>`;
+  const w=document.createElement('div');w.className='sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
+  w.innerHTML=`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div><button class="svx" data-sv="close" aria-label="關閉">×</button>`;
   document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
 function svClose(){if(!SV.on)return;SV.on=false;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
   const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
