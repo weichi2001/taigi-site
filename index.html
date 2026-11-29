@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292247">
+<meta name="build" content="lm11292254">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1344,6 +1344,32 @@ html.ktvAbs,html.ktvAbs body{height:var(--ktvh)}html.ktvAbs .ktvw{position:absol
 html[data-theme=dark] #mini .mgrip i{background:rgba(255,255,255,.3)}
 body[data-r=dictwin] #mini .mgrip{display:none}
 @media(display-mode:standalone) and (max-width:899px){.top{padding-top:calc(30px + env(safe-area-inset-top,0px))}}
+
+/* ===== 液態玻璃：系統性學習、練習資源、推薦工具、台語檢定等頁的卡片與按鍵 ===== */
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links])::before{background:radial-gradient(44% 34% at 10% 6%,rgba(232,196,104,.62) 0,transparent 72%),radial-gradient(38% 30% at 94% 20%,rgba(226,92,60,.26) 0,transparent 72%),radial-gradient(50% 38% at 78% 94%,rgba(112,168,204,.30) 0,transparent 72%),radial-gradient(36% 30% at 4% 82%,rgba(232,196,104,.40) 0,transparent 72%),#f5f4f1}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links])::before{background:radial-gradient(44% 34% at 10% 6%,rgba(232,196,104,.20) 0,transparent 72%),radial-gradient(38% 30% at 94% 20%,rgba(226,92,60,.20) 0,transparent 72%),radial-gradient(50% 38% at 78% 94%,rgba(112,168,204,.18) 0,transparent 72%),linear-gradient(180deg,#1b1612 0%,#0d0b09 100%)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
+  background:linear-gradient(150deg,rgba(255,255,255,.66) 0,rgba(255,255,255,.24) 100%);
+  border:1px solid rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:0 12px 30px -14px rgba(70,48,24,.28),0 1px 2px rgba(70,48,24,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.28)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft){display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc):hover{background:linear-gradient(150deg,rgba(255,255,255,.80) 0,rgba(255,255,255,.34) 100%);border-color:rgba(255,255,255,.95);box-shadow:0 18px 38px -14px rgba(70,48,24,.32),0 1px 2px rgba(70,48,24,.06),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.35)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.86) 0,rgba(255,255,255,.4) 100%);border-color:#fff;color:var(--ink)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8r .ar{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8n{box-shadow:0 6px 16px -8px rgba(70,48,24,.3),inset 0 1px 0 rgba(255,255,255,.95)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .ext button.on,body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .apx .fb.on{background:linear-gradient(160deg,#e3bf6a 0,#b88a26 100%);border-color:rgba(255,236,170,.9);color:#fff;text-shadow:0 1px 0 rgba(90,60,10,.3);box-shadow:0 10px 22px -10px rgba(150,100,20,.6),inset 0 1px 0 rgba(255,246,208,.95),inset 0 -1px 0 rgba(120,80,10,.25)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on{background:linear-gradient(160deg,rgba(232,196,104,.55) 0,rgba(232,196,104,.2) 100%);border-color:rgba(232,196,104,.95);color:#7a5710}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .btn.pri{background:linear-gradient(160deg,#e8573a 0,#c63a22 100%);border-color:rgba(255,200,180,.7);box-shadow:0 12px 24px -12px rgba(200,60,30,.6),inset 0 1px 0 rgba(255,225,210,.85)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exv iframe{box-shadow:0 8px 24px -14px rgba(70,48,24,.35)}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
+  background:linear-gradient(150deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.04) 100%);border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 14px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05)}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc):hover{background:linear-gradient(150deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 100%);border-color:rgba(255,255,255,.34)}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.08) 100%);border-color:rgba(255,255,255,.4)}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8r .ar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on{color:#e8c872}
+@media(prefers-reduced-transparency:reduce){body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb,.w8n){-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <style>.bk-fs,.is-book .bk-tools{display:inline-flex;align-items:center;gap:6px}
 .bk-fs>button,.is-book .bk-tools>button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:34px;min-width:44px;margin:0;padding:0 12px;line-height:1;white-space:nowrap}
@@ -1727,7 +1753,7 @@ function pExam(){
     </div>
     <div class="ext" role="tablist" aria-label="選擇試卷">${['A','B','C'].map(x=>`<button type="button" role="tab" class="${x===P?'on':''}" aria-selected="${x===P}" data-exp="${x}">${x} 卷</button>`).join('')}</div>
     <div class="exg">${['hearing','speak','read','write'].map(card).join('')}</div>
-    <p class="exn">題目與音檔都由教育部提供，這個網站只是幫你整理在同一個地方。音檔很長，在手機上建議連 Wi-Fi 再聽。<br>如果題本沒有顯示出來，請稍等一下，或重新整理頁面。</p>
+    <p class="exn">題目與音檔都由教育部提供<br>如果題本沒有顯示出來，請稍等或重新整理頁面</p>
    </div></div>`;
 }
 document.addEventListener('click',e=>{
