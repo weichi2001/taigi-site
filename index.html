@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291607">
+<meta name="build" content="lm11291611">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2898,18 +2898,10 @@ const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)r
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=!!o.pl;
   // um：這支已在背景靜音播放，趁這次操作直接開聲音（不再被計時器誤判成沒播而改回靜音）
   const um=!!((o.pl||o.g)&&SV.snd&&!o.noUn);SV.up=0;o._pos=undefined;
-  try{v.setVolume(1);if(um){v.unmute();v.seek(0);v.play()}else{v.seek(0);v.mute();v.play()}}catch(e){}
-  [250,700,1400,2600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{
-    let pos=null;try{pos=v.getCurrentPosition()}catch(e){}
-    const stuck=o._pos!==undefined&&pos!==null&&Math.abs(pos-o._pos)<.05;if(pos!==null)o._pos=pos;
-    if(SV.up){}
-    else if(um&&!o.noUn){
-      // 開聲音後被瀏覽器暫停：先再播一次，仍不動就退回靜音播放並提示
-      if(!SV.pl||stuck){if(n>=2&&stuck)svMuteFb(v,id);else v.play()}
-    }else if(!SV.pl){v.mute();v.play()}
-    else if(SV.snd&&v.isMuted()&&!o.noUn){v.unmute()}
-  }catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
-  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl&&!um)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
+  try{v.setVolume(1);v.seek(0);v.mute();v.play();if(um)setTimeout(()=>{try{if(SV.on&&SV.id===id&&!o.noUn&&v.isMuted()){v.unmute();svResume(v,id)}}catch(e){}},350)}catch(e){}
+  // 一律先靜音播放（一定放行），要聲音的話 350ms 後再開；沒在播就補播
+  [250,700,1400].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{if(!SV.pl){if(!(um&&!o.noUn&&!v.isMuted()))v.mute();v.play()}}catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
+  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
   try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(!(SV.ah&&SV.ah.has(id)))try{v.pause()}catch(e){}return}SV.pl=true;if(SV.stuck&&!(SV.stuckMsg&&(()=>{try{return v.isMuted()}catch(e){return false}})())){SV.stuck=false;const w=document.getElementById('svw');if(w)w.classList.remove('svpass')}const z=svQ('.svpz');if(z)z.hidden=true;
       // 這支開始播放時若已想要聲音但還是靜音，就補開；若被瀏覽器暫停則交給 svStuck 處理，不再強制靜音
@@ -2995,7 +2987,7 @@ function svGo(d){if(SVSRC==='mp4')return svmGo(d);if(!SV.on)return;SV.dir=d;if(S
   if(n>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);n=0}
   svSt.i=n;svSave();svPlay()}
 // 開聲音後若被瀏覽器暫停（位置不再前進）就接著播；仍播不起來就退回靜音播放
-function svResume(v,id){v._rp=undefined;[400,900,1600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{const a=v.getCurrentPosition();if(v._rp!==undefined&&Math.abs(v._rp-a)<.05){if(n===2)svMuteFb(v,id);else v.play()}v._rp=a}catch(e){}},t))}
+function svResume(v,id){v._rp=undefined;[300,600,900].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{const a=v.getCurrentPosition();if(v._rp!==undefined&&Math.abs(v._rp-a)<.05){if(n>=1)svMuteFb(v,id);else v.play()}v._rp=a}catch(e){}},t))}
 function svTap(){if(SVSRC==='mp4')return svmTap();if(SVSRC!=='yt'){
     if(SV.fv){const v=SV.fv;try{if(v.isMuted()){SV.snd=true;const oo=SV.L[SV.id];if(oo)oo.noUn=false;v.unmute();svHint(false);svResume(v,SV.id);setTimeout(()=>{try{if(SV.on&&SV.fv===v&&v.isMuted())svStuck('點右下角的喇叭開啟聲音')}catch(e){}},900);if(!SV.pl&&!SV.up)v.play();setTimeout(()=>{if(SV.fv===v&&!SV.up&&!SV.pl)try{v.play()}catch(e){}},400)}
       else if(SV.pl){SV.up=1;v.pause()}else{SV.up=0;v.play()}}catch(e){}return}
@@ -3003,7 +2995,7 @@ function svTap(){if(SVSRC==='mp4')return svmTap();if(SVSRC!=='yt'){
   if(!SV.p||!SV.ready)return;
   if(SV.muted){try{SV.p.unMute();SV.p.setVolume(100);SV.muted=false;svHint(false)}catch(e){}return}
   try{SV.p.getPlayerState()===1?SV.p.pauseVideo():SV.p.playVideo()}catch(e){}}
-function svTick(){if(SVSRC!=='yt'){if(SV.fv){try{const d=SV.fv.getDuration(),c=SV.fv.getCurrentPosition(),b=svQ('.svbar i');if(b&&d)b.style.width=Math.min(100,c/d*100)+'%'}catch(e){}}
+function svTick(){if(SVSRC!=='yt'){if(SV.fv){try{if(!SV.up){const m=SV.fv.isMuted();if(!m){SV.snd=true;if(SV.stuck){SV.stuck=false;const w=document.getElementById('svw');if(w)w.classList.remove('svpass')}}svHint(m)}}catch(e){}try{const d=SV.fv.getDuration(),c=SV.fv.getCurrentPosition(),b=svQ('.svbar i');if(b&&d)b.style.width=Math.min(100,c/d*100)+'%'}catch(e){}}
   if(!SV.on||SV.marked)return;SV.acc+=.4;if(SV.acc>=SVSEC){SV.marked=true;svSt.seen[SV.id]=Date.now();svSave()}return}
   if(!SV.on||!SV.p||!SV.ready)return;let st=-1;try{st=SV.p.getPlayerState()}catch(e){}
   if(st!==1)return;SV.acc+=.4;
