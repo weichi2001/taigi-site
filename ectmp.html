@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#222;color:#fff;font:12px sans-serif}div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px}p{margin:0}iframe{width:100%;height:250px;border:0;background:#000}</style><div id=g></div><script>
+const q=new URLSearchParams(location.search),f=+q.get('f')||0,n=+q.get('n')||18;
+fetch('ectmp.json').then(r=>r.json()).then(a=>{a.slice(f,f+n).forEach((id,i)=>{const d=document.createElement('p');d.innerHTML='<b>'+(f+i)+'</b><br>';const x=document.createElement('iframe');x.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+id)+'&show_text=false&width=200';d.appendChild(x);g.appendChild(d)})})
+</script>
