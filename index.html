@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11290935">
+<meta name="build" content="lm11290937">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -3305,7 +3305,7 @@ const SETUP=()=>{
   if(standalone())return null;
   if(inApp)return {k:'in',t:'將「街仔路」加入到主畫面',d:ol(['點選單，選「用瀏覽器開啟」','在 Safari 或 Chrome 裡即可將「街仔路」加入主畫面'])};
   if(isIOS)return {k:'ios',t:'將「街仔路」加入到主畫面',d:MOCK('ios')+ol(['點擊分享按鈕 <i class="ic">'+IC.share+'</i>','在<span class="nw">「檢視較多」</span>中找到<span class="nw">「加入主畫面」<i class="ic">'+IC.add+'</i></span>並點擊','點選「加入」，之後即可從桌面圖示開啟軟體，享受全螢幕操作'])};
-  return {k:'and',t:'將「街仔路」加入到主畫面',d:MOCK('and')+ol(['點下方的<span class="nw">「安裝到主畫面」</span>','在跳出的視窗點<span class="nw">「安裝」</span>','回到手機桌面，點<span class="nw">「街仔路」</span>圖示，以 App 模式開啟'])+(dip?'':'<p style="font-size:12px;opacity:.7;margin-top:8px">沒看到安裝按鈕？點瀏覽器右上角選單 <i class="ic">'+IC.dots+'</i>，選「安裝應用程式」。</p>')};
+  return {k:'and',t:'將「街仔路」加入到主畫面',d:MOCK('and')+ol(['點擊下方的<span class="nw">「安裝到主畫面」</span>','在彈出的視窗點選<span class="nw">「安裝」</span>','回到手機桌面，即可看到<span class="nw">「街仔路」</span>圖示，往後請以 App 模式開啟來使用全螢幕介面'])+(dip?'':'<p style="font-size:12px;opacity:.7;margin-top:8px">沒看到安裝按鈕？點瀏覽器右上角選單 <i class="ic">'+IC.dots+'</i>，選「安裝應用程式」。</p>')};
 };
 const BASE=[
  {s:'#fab',act:1,auto:1,wait:()=>miniOpen(),t:'試試看「放大鏡」',d:PP('若看見不懂的字詞或是想確認發音','記得使用右下角的放大鏡')},
