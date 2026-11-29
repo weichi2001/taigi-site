@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291109">
+<meta name="build" content="lm11291110">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2875,7 +2875,8 @@ const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)r
   window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:'v21.0'});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=false;
-  try{v.seek(0);if(SV.snd)v.unmute();else v.mute();v.play()}catch(e){}
+  SV.up=0;try{v.seek(0);if(SV.snd)v.unmute();else v.mute();v.play()}catch(e){}
+  setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(SV.snd&&v.isMuted())v.unmute();if(!SV.pl)v.play()}catch(e){}svHint(v.isMuted())},500);
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
   try{v.subscribe('startedPlaying',()=>{if(id!==SV.id){try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true});
@@ -2927,7 +2928,8 @@ function svGo(d){if(!SV.on)return;if(SVSRC==='fb'&&SV.fv&&!SV.snd){SV.snd=true}c
   if(n>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);n=0}
   svSt.i=n;svSave();svPlay()}
 function svTap(){if(SVSRC!=='yt'){
-    if(SV.fv){try{if(!SV.snd){SV.snd=true;SV.fv.unmute();svHint(false);if(!SV.pl)SV.fv.play()}else SV.pl?SV.fv.pause():SV.fv.play()}catch(e){}return}
+    if(SV.fv){const v=SV.fv;try{if(v.isMuted()){SV.snd=true;v.unmute();svHint(false);if(!SV.pl&&!SV.up)v.play();setTimeout(()=>{if(SV.fv===v&&!SV.up&&!SV.pl)try{v.play()}catch(e){}},400)}
+      else if(SV.pl){SV.up=1;v.pause()}else{SV.up=0;v.play()}}catch(e){}return}
     const w=document.getElementById('svw');if(w){w.classList.add('svpass');clearTimeout(SV.pt);SV.pt=setTimeout(()=>w.classList.remove('svpass'),3500)}return}
   if(!SV.p||!SV.ready)return;
   if(SV.muted){try{SV.p.unMute();SV.p.setVolume(100);SV.muted=false;svHint(false)}catch(e){}return}
