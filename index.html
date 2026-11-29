@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291317">
+<meta name="build" content="lm11291421">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1355,11 +1355,6 @@ body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity
 #svw .svtap{position:absolute;inset:0;z-index:2;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #svw .svpz{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:3;pointer-events:none;color:#fff}
 #svw [hidden]{display:none!important}
-#svw .svnav{position:absolute;top:50%;transform:translateY(-50%);left:calc(50% + var(--svh)*9/32 + 18px);z-index:6;display:none;flex-direction:column;gap:12px}
-@media(hover:hover) and (pointer:fine) and (min-width:760px){#svw .svnav{display:flex}}
-@media(min-width:800px){body.mini-on #svw .svnav{left:calc((100% - 440px)/2 + var(--svh)*9/32 + 18px)}}
-#svw .svnav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#svw .svnav button:hover{background:rgba(255,255,255,.3)}
 #svw .svmix{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:6;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:rgba(255,255,255,.85);font:inherit;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #svw .svmix:hover{background:rgba(0,0,0,.65)}
 #svw .svhint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;pointer-events:none;white-space:nowrap}
@@ -2999,11 +2994,7 @@ function svOpen(){if(SV.on||!svAll().length)return;if(SVSRC==='mp4')return svmOp
   w.innerHTML=SVSRC!=='yt'?`<div class="svm ig"><div class="svfr"><div id="svfb"></div><iframe id="svig" hidden title="台語短影音" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" referrerpolicy="origin"></iframe></div><div class="svtap svfull" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svtap svedge l" data-sv="tap"></div><div class="svtap svedge r" data-sv="tap"></div></div>`:`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
   const coarse=matchMedia('(pointer:coarse)').matches,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   // iOS 不接受臉書 SDK 遠端播放 → iframe 備援；Android（Chromium）和電腦同樣走 SDK，可連播、自動帶聲音
-  if(SVSRC==='fb'&&coarse&&ios)SV.nosdk=1;if(SVSRC==='ig'||SV.nosdk)w.classList.add('svfbk');if(SVSRC==='fb'&&coarse)w.classList.add('svfit');document.body.appendChild(w);svMixChip(w);svNav(w);SV.iv=setInterval(svTick,400);svPlay()}
-// 電腦版：影片右側的上／下鈕。滾輪／觸控板捲動不算「使用者操作」，瀏覽器不讓影片開聲音；點按鈕和鍵盤方向鍵才算，所以聲音能一路維持
-function svNav(w){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||SVSRC==='mp4')return;const n=document.createElement('div');n.className='svnav';
-  n.innerHTML='<button type="button" data-sv="prev" aria-label="上一支"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" data-sv="next" aria-label="下一支"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>';
-  ['pointerdown','pointerup','mousedown','wheel'].forEach(t=>n.addEventListener(t,e=>e.stopPropagation(),{passive:true}));w.appendChild(n)}
+  if(SVSRC==='fb'&&coarse&&ios)SV.nosdk=1;if(SVSRC==='ig'||SV.nosdk)w.classList.add('svfbk');if(SVSRC==='fb'&&coarse)w.classList.add('svfit');document.body.appendChild(w);svMixChip(w);SV.iv=setInterval(svTick,400);svPlay()}
 function svMixChip(w){if(SVSRC!=='fb'||new Set(Object.values(SVA)).size<2)return;const b=document.createElement('button');b.type='button';b.className='svmix';
   const lab=()=>{b.textContent=SVMIX==='even'?'創作者輪流':'全部隨機';b.setAttribute('aria-label','切換播放順序：'+b.textContent)};lab();
   ['pointerdown','pointerup','touchstart','touchend','wheel','mousedown'].forEach(t=>b.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
