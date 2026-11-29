@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291101">
+<meta name="build" content="lm11291106">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1362,7 +1362,7 @@ body.mini-on #svBtn,body.sv-on #svBtn{transform:scale(.3) rotate(120deg);opacity
 #svw .svfr{position:absolute;inset:0;overflow:hidden}#svw .svfr iframe{max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%);aspect-ratio:9/16;width:auto;min-width:100%;height:100%;border:0;background:#000}
 #svw .svedge{width:24%;top:72px;bottom:96px;right:auto;left:0}@media(hover:hover) and (pointer:fine){#svw .svedge{width:30%}}
 #svw #svfb{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;min-width:100%;overflow:hidden}#svw #svfb .fb-video,#svw #svfb span,#svw #svfb iframe{width:100%!important;height:100%!important;display:block}
-#svw .svfull{position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;display:block;touch-action:none}#svw.svfbk .svfull{bottom:96px}#svw.svpass .svfull{pointer-events:none}
+#svw .svlay{position:absolute;inset:0}#svw .svfull{position:absolute;left:0;right:0;top:0;bottom:64px;z-index:2;display:block;touch-action:none}#svw.svfbk .svfull{bottom:96px}#svw.svpass .svfull{pointer-events:none}
 #svw:not(.svfbk) .svedge{display:none}@media(hover:none),(pointer:coarse){#svw .svedge{display:none}}@media(hover:hover) and (pointer:fine){#svw.svfbk .svfull{display:none}}
 #svw{touch-action:none;overscroll-behavior:none}body.sv-on{overflow:hidden;overscroll-behavior:none}#svw .svedge.r{left:auto;right:0}#svw .svcr{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;color:#fff;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 #svw .svx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -2874,14 +2874,23 @@ let svFbP=null;
 const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)return res(window.FB);
   window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:'v21.0'});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
-function svFbReady(m){if(!SV.on||m.type!=='video'||m.id!=='svfv'+SV.fid)return;const v=m.instance;SV.fv=v;SV.pl=false;
-  try{v.subscribe('startedPlaying',()=>{SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true});v.subscribe('paused',()=>{SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});v.subscribe('finishedPlaying',()=>{try{v.seek(0);v.play()}catch(e){}});
-    if(SV.snd)v.unmute();else v.mute();v.play()}catch(e){}
-  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&!SV.pl)try{v.mute();v.play()}catch(e){}svHint(!SV.snd)},1800);svHint(!SV.snd)}
-function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.fid=(SV.fid||0)+1;SV.fv=null;SV.pl=false;
+function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=false;
+  try{v.seek(0);if(SV.snd)v.unmute();else v.mute();v.play()}catch(e){}
+  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
+function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(6),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
+  try{v.subscribe('startedPlaying',()=>{if(id!==SV.id){try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true});
+    v.subscribe('paused',()=>{if(id!==SV.id)return;SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});
+    v.subscribe('finishedPlaying',()=>{if(id!==SV.id)return;try{v.seek(0);v.play()}catch(e){}})}catch(e){}
+  if(id===SV.id)svFbAct(id);else{try{v.mute();v.pause()}catch(e){}}}
+function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L||{};SV.fv=null;SV.pl=false;
   host.style.setProperty('width',w+'px','important');
-  host.innerHTML='<div class="fb-video" id="svfv'+SV.fid+'" data-href="https://www.facebook.com/reel/'+id+'" data-width="'+w+'" data-show-text="false" data-autoplay="true" data-allowfullscreen="false" data-lazy="false"></div>';
-  svFbSdk().then(F=>{if(SV.on)F.XFBML.parse(host)}).catch(()=>{SV.nosdk=1;svFbFallback(id,w)});return true}
+  const q=svSt.q,i=svSt.i,want=[id,q[i+1],q[i+2]].filter(Boolean),keep=new Set(want.concat(q[i-1]?[q[i-1]]:[]));
+  host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id;if(!keep.has(k)){delete SV.L[k];l.remove()}});
+  want.forEach(x=>{if(SV.L[x])return;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;
+    l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="false" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l)});
+  host.querySelectorAll('.svlay').forEach(l=>{const cur=l.dataset.id===id;l.style.visibility=cur?'visible':'hidden';l.style.zIndex=cur?2:1;
+    if(!cur){const o=SV.L[l.dataset.id];if(o&&o.inst)try{o.inst.pause();o.inst.mute()}catch(e){}}});
+  svFbSdk().then(F=>{if(!SV.on)return;host.querySelectorAll('.svlay:not([data-p])').forEach(l=>{l.dataset.p=1;F.XFBML.parse(l)});svFbAct(id)}).catch(()=>{SV.nosdk=1;svFbFallback(id,w)});return true}
 function svFbFallback(id,w){const f=svQ('#svig'),h=svQ('#svfb');const sw=document.getElementById('svw');if(sw)sw.classList.add('svfbk');if(h)h.innerHTML='';if(!f)return;f.style.setProperty('width',w+'px','important');f.hidden=false;f.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+id)+'&show_text=false&autoplay=true&allowfullscreen=true&width='+w}
 let svApiP=null;
 const svApi=()=>svApiP||(svApiP=new Promise((res,rej)=>{if(window.YT&&window.YT.Player)return res(window.YT);const pr=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{pr&&pr()}catch(e){}res(window.YT)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{svApiP=null;rej()};document.head.appendChild(s)}));
@@ -2933,7 +2942,7 @@ function svOpen(){if(SV.on||!svAll().length)return;svSync();SV.on=true;SV.muted=
   const w=document.createElement('div');w.className='sv';w.id='svw';w.setAttribute('role','dialog');w.setAttribute('aria-label','台語短影音');
   w.innerHTML=SVSRC!=='yt'?`<div class="svm ig"><div class="svfr"><div id="svfb"></div><iframe id="svig" hidden title="台語短影音" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" referrerpolicy="origin"></iframe></div><div class="svtap svfull" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svtap svedge l" data-sv="tap"></div><div class="svtap svedge r" data-sv="tap"></div></div>`:`<div class="svm"><div id="svp"></div><div class="svtap" data-sv="tap"></div><div class="svpz" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div><div class="svhint" hidden>點一下開啟聲音</div><div class="svbar"><i></i></div><div class="svmsg" hidden></div></div>`;
   if(SVSRC==='ig')w.classList.add('svfbk');document.body.appendChild(w);SV.iv=setInterval(svTick,400);svPlay()}
-function svClose(){if(!SV.on)return;SV.on=false;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
+function svClose(){if(!SV.on)return;SV.on=false;SV.L={};SV.fv=null;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
   const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
 // 圓鈕：戲台頁、播放清單抓到之後才出現
 (function(){const b=document.createElement('button');b.id='svBtn';b.type='button';b.title='看台語短影音';b.setAttribute('aria-label','看台語短影音');
