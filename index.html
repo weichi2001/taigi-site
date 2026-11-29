@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11290923">
+<meta name="build" content="lm11290935">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -3084,15 +3084,19 @@ html[data-theme=dark] #tgt .pm{border-color:#5a4d42}
 @media(prefers-reduced-motion:reduce){#tgt .pm *{animation:none!important}#tgt .pm .sh,#tgt .pm .mn{opacity:1}}
 @media(max-height:620px){#tgt .pm{display:none}}
 /* Android 安裝教學動畫（照實機錄影還原：導覽卡按鈕 → 系統「安裝應用程式」→ 正在安裝 → 桌面圖示 → App 模式） */
-#tgt .pa{--k:.5;--bz:#2b211b;box-sizing:content-box;position:relative;width:calc(360px*var(--k) + 8px);height:calc(456px*var(--k) + 8px);margin:2px auto 14px;border:0;border-radius:26px;overflow:hidden;background:#1e1612;box-shadow:0 8px 22px rgba(40,26,16,.25);isolation:isolate}
-#tgt .pa::after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 4px var(--bz);z-index:30;pointer-events:none}
-html[data-theme=dark] #tgt .pa{--bz:#5a4d42}
-#tgt .pa .sc{left:4px;top:4px;width:360px;height:456px;transform:scale(var(--k));transform-origin:0 0;font-size:14px;line-height:1.2;color:#2b211b;font-family:inherit;overflow:hidden}
+#tgt .pa{--k:.62;--bz:#2b211b;--b:8px;box-sizing:content-box;position:relative;width:calc(360px*var(--k) + var(--b)*2);height:calc(500px*var(--k) + var(--b));margin:4px auto 14px}
+html[data-theme=dark] #tgt .pa{--bz:#6a5c50}
+#tgt .pa .pw{inset:0;overflow:hidden;border-radius:38px 38px 0 0;background:#1e1612;isolation:isolate;box-shadow:0 10px 26px rgba(40,26,16,.28)}
+#tgt .pa .pw::after{content:"";position:absolute;inset:0 0 -60px 0;border-radius:38px 38px 0 0;box-shadow:inset 0 0 0 var(--b) var(--bz);z-index:30;pointer-events:none}
+#tgt .pa .b1,#tgt .pa .b2{right:-3px;width:3px;border-radius:0 2px 2px 0;background:var(--bz)}
+#tgt .pa .b1{top:92px;height:30px}#tgt .pa .b2{top:136px;height:58px}
+#tgt .pa .cam{left:174px;top:7px;width:13px;height:13px;border-radius:50%;background:#0b0907;box-shadow:0 0 0 2px rgba(255,255,255,.06);z-index:31}
+#tgt .pa .sc{left:var(--b);top:var(--b);width:360px;height:500px;transform:scale(var(--k));transform-origin:0 0;font-size:14px;line-height:1.2;color:#2b211b;font-family:inherit;overflow:hidden}
 #tgt .pa *{box-sizing:border-box;position:absolute;margin:0;padding:0}
 #tgt .pa .ly{inset:0;opacity:0}
 #tgt .pa .sb{left:0;right:0;top:0;height:24px;font-size:11px;font-weight:600;line-height:24px;padding:0 14px;z-index:5}
-#tgt .pa .sb em{font-style:normal;position:absolute;left:24px;top:0}
-#tgt .pa .sb svg{right:22px;top:6px;width:44px;height:12px;fill:currentColor}
+#tgt .pa .sb{padding:0 22px}#tgt .pa .sb em{font-style:normal;position:absolute;left:26px;top:0}
+#tgt .pa .sb svg{right:26px;top:6px;width:44px;height:12px;fill:currentColor}
 #tgt .pa .p1{opacity:0;animation:pa-p 16s infinite}
 #tgt .pa .p1 .tbar{left:0;right:0;top:0;height:68px;background:#f5eee2;color:#2b211b}
 #tgt .pa .p1 .url{left:34px;right:42px;top:30px;height:30px;border-radius:15px;background:#e9e1d1;font-size:11.5px;line-height:30px;padding-left:12px;white-space:nowrap;color:#2b211b}
@@ -3287,14 +3291,14 @@ const MOCK=k=>{const home='<div class="hm">'+'<u style="left:12px;top:22px"></u>
 const PA=()=>{const sb=(t,c)=>'<div class="sb" style="color:'+c+'"><em>'+t+'</em><svg viewBox="0 0 44 12"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="18" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="20" y="3" width="12" height="6" rx="1.5"/></svg></div>';
  const gi=(x,y)=>'<u class="gi" style="left:'+x+'px;top:'+y+'px"></u>';
  let grid='';[[22,60],[97,60],[172,60],[247,60],[22,150],[97,150],[172,150],[247,150],[22,240],[97,240],[247,240]].forEach(p=>{grid+=gi(p[0],p[1]);});
- return '<div class="pa" aria-hidden="true"><div class="sc">'
+ return '<div class="pa" aria-hidden="true"><div class="pw"><div class="sc"><i class="cam"></i>'
  +'<div class="ly p1">'+sb('9:03','#2b211b')+'<div class="tbar"></div><i class="hm"></i><div class="url">weichi2001.github.io/taigi-site</div><i class="dt"></i><div class="bd"></div><div class="hero"><b>街仔路</b><i>予咱對這條街仔路慢慢仔行</i></div><div class="sk" style="top:262px"></div><div class="sk" style="top:318px"></div><div class="dm"></div>'
  +'<div class="cd"><small>2 / 8</small><h4>將「街仔路」加入到主畫面</h4><i class="ln" style="top:74px"></i><i class="ln" style="top:92px;right:60px"></i><div class="bt">安裝到主畫面</div><div class="ft"><u>略過導覽</u><s>上一步</s><b>下一步</b></div></div></div>'
  +'<div class="ly g1"><div class="dg"><h5>安裝應用程式</h5><img src="apple-touch-icon.png" alt=""><b>街仔路 台語自學站</b><i>weichi2001.github.io</i><span class="no">取消</span><span class="ok">安裝</span></div></div>'
  +'<div class="ly t1"><span>正在安裝「街仔路」…</span></div>'
  +'<div class="ly h1">'+sb('9:04','#fff')+grid+'<img class="me" src="apple-touch-icon.png" alt=""><span class="mt">街仔路</span><div class="dk"></div></div>'
  +'<div class="ly a1"><div class="sp"><img src="apple-touch-icon.png" alt=""></div><div class="ap">'+sb('9:04','#f0e2d4').replace('class="sb"','class="sb" style="top:-24px;color:#f0e2d4"')+'<div class="hd"><b>街仔路</b></div><h6>學台語<br>予咱對這條街仔路慢慢仔行</h6><div class="cc"><b>大官</b><i>ta-kuann</i></div><div class="c2"></div></div><span class="chip">App 模式：沒有網址列</span></div>'
- +'<i class="fg"></i></div></div>'};
+ +'<i class="fg"></i></div></div><i class="b1"></i><i class="b2"></i></div>'};
 const ol=a=>'<ol class="tl">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
 const SETUP=()=>{
   if(!isIOS&&!isAnd){ if(!fsOK||isFs())return null; return {k:'fs',s:'#fsBtn',t:'開啟全螢幕',d:PP('強力推薦使用全螢幕模式','該模式可以擁有最完整、最沉浸的學習體驗'),gate:1}; }
