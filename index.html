@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291307">
+<meta name="build" content="lm11291312">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2913,6 +2913,10 @@ function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))retu
     v.subscribe('finishedPlaying',()=>{if(id!==SV.id)return;try{v.seek(0);v.play()}catch(e){}})}catch(e){}
   if(id===SV.id)svFbAct(id);else{try{v.mute();if(id===SV.nx)v.play();else v.pause()}catch(e){}}}
 function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L||{};SV.fv=null;SV.pl=false;
+  // 臉書 SDK 建的 iframe 只給 encrypted-media，沒給 autoplay，Chrome 因此只在你剛點擊的 5 秒內才讓影片開聲音。
+  // 在 iframe 開始載入前補上 autoplay 權限，之後只要你在頁面操作過一次，換片就能直接有聲音（滾輪、觸控板也行）
+  if(!SV.mo){const fix=n=>{if(!n||n.nodeType!==1)return;(n.tagName==='IFRAME'?[n]:[...n.querySelectorAll('iframe')]).forEach(f=>{if(!/autoplay/.test(f.getAttribute('allow')||''))f.setAttribute('allow','autoplay; encrypted-media; fullscreen')})};
+    SV.mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix)));SV.mo.observe(host,{childList:true,subtree:true})}
   host.style.setProperty('width',w+'px','important');if(document.getElementById('svw').classList.contains('svfit'))host.style.setProperty('height',Math.round(w*16/9)+'px','important');
   const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,want=(lite?[id,q[i+1]]:[id,q[i+1],q[i+2]]).filter(Boolean),keep=new Set(want.concat(!lite&&q[i-1]?[q[i-1]]:[]));
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id;if(!keep.has(k)){delete SV.L[k];l.remove()}});
@@ -2997,7 +3001,7 @@ function svMixChip(w){if(SVSRC!=='fb'||new Set(Object.values(SVA)).size<2)return
     const keep=svSt.i+3,tail=svSt.q.slice(keep);if(SVMIX==='even')svSt.q=svSt.q.slice(0,keep).concat(svMixList(tail));
     else{const pos=new Map(IGE.map((x,i)=>[x,i]));svSt.q=svSt.q.slice(0,keep).concat(tail.sort((x,y)=>(pos.get(x)||0)-(pos.get(y)||0)))}svSave()});
   w.appendChild(b)}
-function svClose(){if(SVSRC==='mp4')return svmClose();if(!SV.on)return;SV.on=false;SV.L={};SV.fv=null;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
+function svClose(){if(SVSRC==='mp4')return svmClose();if(!SV.on)return;SV.on=false;try{SV.mo&&SV.mo.disconnect()}catch(e){}SV.mo=null;SV.L={};SV.fv=null;clearInterval(SV.iv);clearTimeout(SV.ft);try{SV.p&&SV.p.destroy()}catch(e){}SV.p=null;SV.ready=false;
   const w=document.getElementById('svw');if(w)w.remove();document.body.classList.remove('sv-on')}
 
 // ---- 自有影片引擎：原生 <video>，手指跟隨拖曳、預載上下支、一次開聲音全程維持 ----
