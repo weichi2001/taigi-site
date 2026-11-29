@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292206">
+<meta name="build" content="lm11292208">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1699,20 +1699,20 @@ function pLearn(){
     ${w8row(wr.t,'做自己的練字學習單，印出來練習',wr.href,{ext:1,kick:'設計者　Tân Kiàn-tiong'})}
    </div></div></div>`;
 }
-const EXB='https://ttg.moe.edu.tw/tmt/src/upload/file/';
-const EXM={paper:'A'};
-const EXD={
+const TXB='https://ttg.moe.edu.tw/tmt/src/upload/file/';
+const TXM={paper:'A'};
+const TXD={
  A:{hearing:{q:2,a:39,m:4,min:14},speak:{q:30,a:42,m:101,min:8},read:{q:32,a:45},write:{q:35,a:48,m:104,min:4}},
  B:{hearing:{q:3,a:40,m:5,min:18},speak:{q:12,a:43,m:102,min:14},read:{q:33,a:46},write:{q:36,a:49,m:105,min:4}},
  C:{hearing:{q:38,a:41,m:29,min:11},speak:{q:31,a:44,m:103,min:11},read:{q:34,a:47},write:{q:37,a:50}}
 };
-const EXN={hearing:['聽力','Thiann-le̍k','先聽音檔，再對照題本作答'],speak:['口語','Kháu-gí','看題本、聽音檔，練習口說題型'],read:['閱讀','Tha̍k-tsheh','閱讀題本作答，再對答案'],write:['書寫','Siá-tsù','聽音檔、寫答案，再對照參考答案']};
-function exViewer(n){return 'https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(EXB+'file_'+n+'.pdf')}
+const TXN={hearing:['聽力','Thiann-le̍k','先聽音檔，再對照題本作答'],speak:['口語','Kháu-gí','看題本、聽音檔，練習口說題型'],read:['閱讀','Tha̍k-tsheh','閱讀題本作答，再對答案'],write:['書寫','Siá-tsù','聽音檔、寫答案，再對照參考答案']};
+function txViewer(n){return 'https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(TXB+'file_'+n+'.pdf')}
 function pExam(){
-  const P=EXM.paper,D=EXD[P];
-  const card=k=>{const d=D[k],n=EXN[k];return `<div class="exc" data-k="${P}-${k}">
+  const P=TXM.paper,D=TXD[P];
+  const card=k=>{const d=D[k],n=TXN[k];return `<div class="exc" data-k="${P}-${k}">
     <div class="exh"><div><em class="kk">${n[1]}</em><b>${n[0]}</b></div><small>${n[2]}</small></div>
-    ${d.m?`<div class="exa"><audio controls preload="none" src="${EXB}file_${d.m}.mp3"></audio><span>音檔約 ${d.min} 分鐘</span></div>`:''}
+    ${d.m?`<div class="exa"><audio controls preload="none" src="${TXB}file_${d.m}.mp3"></audio><span>音檔約 ${d.min} 分鐘</span></div>`:''}
     <div class="exb"><button type="button" data-ex="q" data-f="${d.q}">看題本</button><button type="button" data-ex="a" data-f="${d.a}">看參考答案</button></div>
     <div class="exv" hidden></div></div>`};
   return `<div class="w7"><a class="w7bk" href="#start">← 系統性學習</a>
@@ -1729,13 +1729,13 @@ function pExam(){
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-exp]');
-  if(t){EXM.paper=t.dataset.exp;render(true);return}
+  if(t){TXM.paper=t.dataset.exp;render(true);return}
   const b=e.target.closest&&e.target.closest('[data-ex]');if(!b)return;
   const c=b.closest('.exc'),v=c.querySelector('.exv'),f=b.dataset.f;
   if(!v.hidden&&v.dataset.f===f){v.hidden=true;v.innerHTML='';v.dataset.f='';c.querySelectorAll('.exb button').forEach(x=>x.classList.remove('on'));return}
   c.querySelectorAll('.exb button').forEach(x=>x.classList.toggle('on',x===b));
   v.dataset.f=f;v.hidden=false;
-  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${exViewer(f)}" loading="lazy"></iframe><a class="exd" href="${EXB}file_${f}.pdf" target="_blank" rel="noopener">看不到？直接下載 PDF</a>`;
+  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${txViewer(f)}" loading="lazy"></iframe><a class="exd" href="${TXB}file_${f}.pdf" target="_blank" rel="noopener">看不到？直接下載 PDF</a>`;
   v.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 function pPlay(){
