@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292301">
+<meta name="build" content="lm11292304">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1699,7 +1699,7 @@ function pStart(){
   const row=w8row;
   const STAR='<svg viewBox="0 0 24 24" aria-label="第五步" role="img"><path d="M12 2.8l2.75 5.9 6.45.8-4.75 4.4 1.25 6.4L12 17.1l-5.7 3.2 1.25-6.4L2.8 9.5l6.45-.8z"/></svg>';
   const step=(n,t,rows)=>`<section class="w8s" style="--i:${n}"><div class="w8n${n===5?' star':''}">${n===5?STAR:String(n).padStart(2,'0')}</div><div class="w8c"><div class="w8h"><h3>${t}</h3></div><div class="w8rows">${rows}</div></div></section>`;
-  return `<div class="w7"><a class="w7bk" href="#home">← 首頁</a>
+  return `<div class="w7">
    <header class="w7sh"><div><h2 class="hd w8ti">系統性學習</h2><p class="w8note">五個步驟依照基礎至進階排序，因此不必嚴格照順序進行，前四者並行效果會更好<br>不過，當你學得越久，建議可以嘗試將更多時間放在後面的步驟，準備好了，就用台語檢定來驗收</p></div></header>
    <div class="w8">
     ${step(1,'認識台羅拼音',
@@ -1720,7 +1720,7 @@ function pStart(){
 }
 function pLearn(){
   const tailo=RES.find(r=>r.t==='練台羅'),wr=RES.find(r=>r.t==='台語寫字學習單編輯器');
-  return `<div class="w7"><a class="w7bk" href="#home">← 首頁</a>
+  return `<div class="w7">
    <header class="w7sh"><div><h2 class="hd w8ti">練習資源</h2></div></header>
    <div class="w8"><div class="w8rows w8l">
     ${w8row(tailo.t,'聽音檔練拼寫、標聲調、打台羅，連變調也能練',tailo.href,{ext:1,kick:'設計者　Tân Kiàn-tiong'})}
@@ -1817,7 +1817,7 @@ const PG='https://play-lh.googleusercontent.com/',SHOT={
 const aic=(u,f)=>`<img class="aic" src="${u}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.f" data-f="${('<span class=&quot;aic&quot;>'+f+'</span>').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">`;
 function pApps(){
   const k=S.ime||imeDef,d=IME[k],M='https://language.moe.gov.tw/uploads/files/';
-  return `<div class="w7 apx"><a class="w7bk" href="#home">← 首頁</a>
+  return `<div class="w7 apx">
    <header class="w7sh"><div><h2 class="hd w8ti">推薦工具</h2></div></header>
    <div class="w8 apb"><h3 class="sec"><i>01</i>輸入法</h3>
    <details class="ab res ap ime"><summary>${aic('https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/c7/8a/19c78a71-3b44-644a-86a0-7b4357e17f30/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/200x200bb.jpg',SI.kbd)}<div><h3>教育部臺灣台語輸入法</h3><p>台羅拼音、語音輸入攏會通</p></div></summary><div class="abb"><p>教育部出的台語輸入法。照臺羅拼音打，像打注音一樣，會跳出漢字給你選。</p>${shots(SHOT.ime)}<h4>特色</h4><ul><li>用字照教育部的推薦用字和辭典</li><li>常用詞排前面，也能一次連打一整串</li><li>會看前後文，猜你要打哪個字</li><li>可以匯出、匯入自己的詞庫</li><li>手機版可以用講的轉成文字</li></ul>
