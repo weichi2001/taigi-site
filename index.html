@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292256">
+<meta name="build" content="lm11292301">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -682,7 +682,7 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .w7sh:has(.w8ti){margin-top:36px}
 .w7sh:has(.w8ti)+.w8{margin-top:48px}
 .w8rows.w8l{grid-template-columns:1fr}
-.w8rows.w8k .w8r{grid-template-columns:370px 1fr 32px}
+.w8rows.w8k .w8r{grid-template-columns:370px 1fr}
 /* ---- 推薦工具 ---- */
 .ent.zone h3{margin:10px 0 14px}
 .ent.zone p{line-height:1.8}
@@ -758,7 +758,7 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .w8r .w8t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .w8r .tx{min-width:0}
 .w8rows:has(>.w8r:nth-child(2):last-child){grid-template-columns:1fr 1fr}
-.w8s .w8r,.w8l .w8r{grid-column:1/-1;display:grid;grid-template-columns:270px 1fr 32px;align-items:center;gap:6px 24px;min-height:0;padding:22px 26px}
+.w8s .w8r,.w8l .w8r{grid-column:1/-1;display:grid;grid-template-columns:270px 1fr;align-items:center;gap:6px 24px;min-height:0;padding:22px 26px}
 .w8s .w8r .w8t,.w8l .w8r .w8t{display:contents}
 .w8s .w8r .tx,.w8l .w8r .tx{grid-column:1;grid-row:1}.w8s .w8r small,.w8l .w8r small{grid-column:2;grid-row:1/3}.w8s .w8r .w8p,.w8l .w8r .w8p{grid-column:1;grid-row:2;margin:0;padding:0}.w8s .w8r .ar,.w8l .w8r .ar{grid-column:3;grid-row:1/3}
 .w8r .kk{display:block;margin-bottom:4px;font-family:"GenRyu Lat",Huninn,sans-serif;font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--gd)}
@@ -1348,28 +1348,29 @@ body[data-r=dictwin] #mini .mgrip{display:none}
 /* ===== 液態玻璃：系統性學習、練習資源、推薦工具、台語檢定等頁的卡片與按鍵 ===== */
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links])::before{background:radial-gradient(44% 34% at 10% 6%,rgba(232,196,104,.62) 0,transparent 72%),radial-gradient(38% 30% at 94% 20%,rgba(226,92,60,.26) 0,transparent 72%),radial-gradient(50% 38% at 78% 94%,rgba(112,168,204,.30) 0,transparent 72%),radial-gradient(36% 30% at 4% 82%,rgba(232,196,104,.40) 0,transparent 72%),#f5f4f1}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links])::before{background:radial-gradient(44% 34% at 10% 6%,rgba(232,196,104,.20) 0,transparent 72%),radial-gradient(38% 30% at 94% 20%,rgba(226,92,60,.20) 0,transparent 72%),radial-gradient(50% 38% at 78% 94%,rgba(112,168,204,.18) 0,transparent 72%),linear-gradient(180deg,#1b1612 0%,#0d0b09 100%)}
-body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
   background:linear-gradient(150deg,rgba(255,255,255,.66) 0,rgba(255,255,255,.24) 100%);
   border:1px solid rgba(255,255,255,.78);
   -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
   box-shadow:0 12px 30px -14px rgba(70,48,24,.28),0 1px 2px rgba(70,48,24,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.28)}
-body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft){display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk){display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc):hover{background:linear-gradient(150deg,rgba(255,255,255,.80) 0,rgba(255,255,255,.34) 100%);border-color:rgba(255,255,255,.95);box-shadow:0 18px 38px -14px rgba(70,48,24,.32),0 1px 2px rgba(70,48,24,.06),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.35)}
-body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.86) 0,rgba(255,255,255,.4) 100%);border-color:#fff;color:var(--ink)}
+body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.86) 0,rgba(255,255,255,.4) 100%);border-color:#fff;color:var(--ink)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8r .ar{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8n{box-shadow:0 6px 16px -8px rgba(70,48,24,.3),inset 0 1px 0 rgba(255,255,255,.95)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .ext button.on:not(#z):not(#y),body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .apx .fb.on:not(#z):not(#y){background:linear-gradient(160deg,#e3bf6a 0,#b88a26 100%);border-color:rgba(255,236,170,.9);color:#fff;text-shadow:0 1px 0 rgba(90,60,10,.3);box-shadow:0 10px 22px -10px rgba(150,100,20,.6),inset 0 1px 0 rgba(255,246,208,.95),inset 0 -1px 0 rgba(120,80,10,.25)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on:not(#z):not(#y){background:linear-gradient(160deg,rgba(232,196,104,.55) 0,rgba(232,196,104,.2) 100%);border-color:rgba(232,196,104,.95);color:#7a5710}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .btn.pri{background:linear-gradient(160deg,#e8573a 0,#c63a22 100%);border-color:rgba(255,200,180,.7);box-shadow:0 12px 24px -12px rgba(200,60,30,.6),inset 0 1px 0 rgba(255,225,210,.85)}
 body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exv iframe{box-shadow:0 8px 24px -14px rgba(70,48,24,.35)}
-html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.ext button,.exc .exb button,.apx .ime .tabs .fb,.apx .fb,.w8n){
   background:linear-gradient(150deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.04) 100%);border:1px solid rgba(255,255,255,.2);
   box-shadow:0 14px 32px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05)}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc):hover{background:linear-gradient(150deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 100%);border-color:rgba(255,255,255,.34)}
-html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.08) 100%);border-color:rgba(255,255,255,.4)}
+html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w7bk,.ext button,.exc .exb button,.apx .fb):hover{background:linear-gradient(150deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.08) 100%);border-color:rgba(255,255,255,.4)}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .w8r .ar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
 html[data-theme=dark] body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) .exc .exb button.on:not(#z):not(#y){color:#e8c872}
-@media(prefers-reduced-transparency:reduce){body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.w8ft,.ext button,.exc .exb button,.apx .fb,.w8n){-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){body:is([data-r=start],[data-r=learn],[data-r=apps],[data-r=exam],[data-r=play],[data-r=links]) :is(.w8r,.apx .ab.res.ap,.exc,.w7bk,.ext button,.exc .exb button,.apx .fb,.w8n){-webkit-backdrop-filter:none;backdrop-filter:none}}
+.w8r .ar{display:none!important}
 </style>
 <style>.bk-fs,.is-book .bk-tools{display:inline-flex;align-items:center;gap:6px}
 .bk-fs>button,.is-book .bk-tools>button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:34px;min-width:44px;margin:0;padding:0 12px;line-height:1;white-space:nowrap}
