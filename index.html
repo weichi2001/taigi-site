@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291611">
+<meta name="build" content="lm11291616">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2893,7 +2893,7 @@ function svSync(){const ids=svIds(),has=new Set(ids);svSt.q=svSt.q.filter(id=>ha
 // 臉書 JS SDK：可用程式播放／暫停／開聲音（iframe 版做不到）
 let svFbP=null;
 const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)return res(window.FB);
-  window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:'v25.0'});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
+  window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:(/[?&]fbv=(v\d+\.0)/.exec(location.search)||[0,'v25.0'])[1]});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=!!o.pl;
   // um：這支已在背景靜音播放，趁這次操作直接開聲音（不再被計時器誤判成沒播而改回靜音）
