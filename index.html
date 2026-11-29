@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291219">
+<meta name="build" content="lm11291225">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2891,7 +2891,10 @@ function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=
   [250,700,1400,2600].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(!SV.pl&&!SV.up){v.mute();v.play()}else if(SV.pl&&SV.snd&&v.isMuted()){/* 已在播放才解除靜音 */v.unmute()}}catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
-  try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(id!==SV.nx)try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true;try{svHint(v.isMuted())}catch(e){}});
+  try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(id!==SV.nx)try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true;
+      // 快速連滑時這支開始播放得晚：一開始播就補開聲音；若瀏覽器因此把它暫停，就退回靜音繼續播並顯示提示
+      try{if(SV.snd&&v.isMuted()){v.unmute();setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{if(!o.pl){v.mute();v.play()}svHint(v.isMuted())}catch(e){}},700)}}catch(e){}
+      try{svHint(v.isMuted())}catch(e){}});
     v.subscribe('paused',()=>{o.pl=false;if(id!==SV.id)return;SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});
     v.subscribe('finishedPlaying',()=>{if(id!==SV.id)return;try{v.seek(0);v.play()}catch(e){}})}catch(e){}
   if(id===SV.id)svFbAct(id);else{try{v.mute();if(id===SV.nx)v.play();else v.pause()}catch(e){}}}
