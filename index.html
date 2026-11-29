@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291544">
+<meta name="build" content="lm11291602">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2905,7 +2905,7 @@ function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=
     if(SV.up){}
     else if(um&&!o.noUn){
       // 開聲音後被瀏覽器暫停：先再播一次，仍不動就退回靜音播放並提示
-      if(!SV.pl||stuck){if(n>=2&&stuck)svStuck();else v.play()}
+      if(!SV.pl||stuck){if(n>=2&&stuck)svMuteFb(v,id);else v.play()}
     }else if(!SV.pl){v.mute();v.play()}
     else if(SV.snd&&v.isMuted()&&!o.noUn){v.unmute()}
   }catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
@@ -2964,6 +2964,8 @@ function svUI(){const n=svIds().filter(id=>!svSt.seen[id]).length,a=svQ('#svst')
 function svHint(on){const h=svQ('.svhint');if(!h)return;if(SV.stuck){h.textContent='點一下影片播放';h.hidden=false;return}h.textContent='點一下開啟聲音';h.hidden=!on}
 // 開聲音後影片被瀏覽器暫停：不要再強制改回靜音（那會造成「按播放又被靜音」的循環）。
 // 讓點擊直接穿過到臉書播放器，你在播放器裡按播放，瀏覽器才會放行有聲播放
+// 瀏覽器不讓這支直接開聲音而暫停時：改成靜音繼續播，提示「點一下開啟聲音」，使用者點畫面任何地方（有使用者操作）就能合法開聲音
+function svMuteFb(v,id){const o=SV.L[id];if(o)o.noUn=true;try{v.mute();v.play()}catch(e){}svHint(true)}
 function svStuck(){SV.stuck=true;const w=document.getElementById('svw');if(w)w.classList.add('svpass');svHint(true)}
 function svPlay(){const id=svSt.q[svSt.i];if(!id)return;SV.id=id;SV.acc=0;SV.marked=!!svSt.seen[id];svUI();const m=svQ('.svmsg');if(m)m.hidden=true;
   const z=svQ('.svpz');if(z)z.hidden=true;
@@ -2993,9 +2995,9 @@ function svGo(d){if(SVSRC==='mp4')return svmGo(d);if(!SV.on)return;SV.dir=d;if(S
   if(n>=svSt.q.length){svSt.q=svBuild(svSt.q[svSt.q.length-1]);n=0}
   svSt.i=n;svSave();svPlay()}
 // 開聲音後若被瀏覽器暫停（位置不再前進）就接著播；仍播不起來就退回靜音播放
-function svResume(v,id){v._rp=undefined;[400,900,1600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{const a=v.getCurrentPosition();if(v._rp!==undefined&&Math.abs(v._rp-a)<.05){if(n===2)svStuck();else v.play()}v._rp=a}catch(e){}},t))}
+function svResume(v,id){v._rp=undefined;[400,900,1600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{const a=v.getCurrentPosition();if(v._rp!==undefined&&Math.abs(v._rp-a)<.05){if(n===2)svMuteFb(v,id);else v.play()}v._rp=a}catch(e){}},t))}
 function svTap(){if(SVSRC==='mp4')return svmTap();if(SVSRC!=='yt'){
-    if(SV.fv){const v=SV.fv;try{if(v.isMuted()){SV.snd=true;v.unmute();svHint(false);svResume(v,SV.id);if(!SV.pl&&!SV.up)v.play();setTimeout(()=>{if(SV.fv===v&&!SV.up&&!SV.pl)try{v.play()}catch(e){}},400)}
+    if(SV.fv){const v=SV.fv;try{if(v.isMuted()){SV.snd=true;const oo=SV.L[SV.id];if(oo)oo.noUn=false;v.unmute();svHint(false);svResume(v,SV.id);if(!SV.pl&&!SV.up)v.play();setTimeout(()=>{if(SV.fv===v&&!SV.up&&!SV.pl)try{v.play()}catch(e){}},400)}
       else if(SV.pl){SV.up=1;v.pause()}else{SV.up=0;v.play()}}catch(e){}return}
     const w=document.getElementById('svw');if(w){w.classList.add('svpass');clearTimeout(SV.pt);SV.pt=setTimeout(()=>w.classList.remove('svpass'),3500)}return}
   if(!SV.p||!SV.ready)return;
