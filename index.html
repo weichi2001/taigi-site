@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291434">
+<meta name="build" content="lm11291437">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2918,13 +2918,20 @@ function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))retu
     v.subscribe('paused',()=>{o.pl=false;if(id!==SV.id)return;SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});
     v.subscribe('finishedPlaying',()=>{if(id!==SV.id&&!(SV.ah&&SV.ah.has(id)))return;o.pl=false;try{v.seek(0);v.play()}catch(e){}})}catch(e){}
   if(id===SV.id)svFbAct(id);else{try{v.mute();if(SV.ah&&SV.ah.has(id))v.play();else v.pause()}catch(e){}}}
+// 排隊在後面的影片，只有在「使用者剛操作過」（點擊／按鍵／拖曳）的時候建立播放器，這樣建出來的播放器才被瀏覽器允許之後直接開聲音。
+// 所以每次使用者操作時，就把後面約 8 支預先建好（只載入、不播放）
+function svFbRefill(){if(!SV.on||SVSRC!=='fb'||SV.nosdk)return;const host=svQ('#svfb');if(!host)return;const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,K=lite?3:8,w=parseInt(host.style.width)||360;let made=0;
+  for(let k=1;k<=K;k++){const x=q[i+k];if(!x||SV.L[x])continue;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;l.style.visibility='hidden';l.style.zIndex=1;
+    l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="false" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l);made=1}
+  if(made)svFbSdk().then(F=>{if(!SV.on)return;host.querySelectorAll('.svlay:not([data-p])').forEach(l=>{l.dataset.p=1;F.XFBML.parse(l)})}).catch(()=>{})}
+['pointerup','keydown','click'].forEach(t=>document.addEventListener(t,()=>{try{svFbRefill()}catch(e){}},true));
 function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L||{};SV.fv=null;SV.pl=false;SV.stuck=false;
   // 臉書 SDK 建的 iframe 只給 encrypted-media，沒給 autoplay，Chrome 因此只在你剛點擊的 5 秒內才讓影片開聲音。
   // 在 iframe 開始載入前補上 autoplay 權限，之後只要你在頁面操作過一次，換片就能直接有聲音（滾輪、觸控板也行）
   if(!SV.mo&&!/noallow/.test(location.search)){const fix=n=>{if(!n||n.nodeType!==1)return;(n.tagName==='IFRAME'?[n]:[...n.querySelectorAll('iframe')]).forEach(f=>{if(!/autoplay/.test(f.getAttribute('allow')||''))f.setAttribute('allow','autoplay; encrypted-media; fullscreen')})};
     SV.mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix)));SV.mo.observe(host,{childList:true,subtree:true})}
   host.style.setProperty('width',w+'px','important');if(document.getElementById('svw').classList.contains('svfit'))host.style.setProperty('height',Math.round(w*16/9)+'px','important');
-  const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,want=(lite?[id,q[i+1]]:[id,q[i+1],q[i+2],q[i+3]]).filter(Boolean),keep=new Set(want.concat(!lite&&q[i-1]?[q[i-1]]:[]));
+  const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,want=(lite?[id,q[i+1]]:[id,q[i+1],q[i+2],q[i+3]]).filter(Boolean),keep=new Set(want.concat(q.slice(i+1,i+1+(lite?3:8)),!lite&&q[i-1]?[q[i-1]]:[]));
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id;if(!keep.has(k)){delete SV.L[k];l.remove()}});
   want.forEach(x=>{if(SV.L[x])return;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;
     l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="'+(x!==id&&want.includes(x)?'true':'false')+'" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l)});
@@ -2936,6 +2943,7 @@ function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L|
       else{l.style.visibility='hidden'}
       const o=SV.L[k];if(o&&o.inst)try{o.inst.mute();if(SV.ah&&SV.ah.has(k)){if(!o.pl)o.inst.play()}else o.inst.pause()}catch(e){}}});
   SV.lastId=id;
+  try{if(navigator.userActivation&&navigator.userActivation.isActive)svFbRefill()}catch(e){}
   const hasInst=SV.L[id]&&SV.L[id].inst;
   if(hasInst)svFbAct(id);
   svFbSdk().then(F=>{if(!SV.on)return;host.querySelectorAll('.svlay:not([data-p])').forEach(l=>{l.dataset.p=1;F.XFBML.parse(l)});if(!hasInst)svFbAct(id)}).catch(()=>{SV.nosdk=1;svFbFallback(id,w)});return true}
