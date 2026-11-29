@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291312">
+<meta name="build" content="lm11291315">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2901,9 +2901,20 @@ const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)r
   window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:'v21.0'});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=!!o.pl;
-  SV.up=0;try{v.setVolume(1);if(o.pl&&SV.snd){v.unmute();v.seek(0)}else{v.seek(0);v.mute();v.play()}}catch(e){}
-  [250,700,1400,2600].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(!SV.pl&&!SV.up){v.mute();v.play()}else if(SV.pl&&SV.snd&&v.isMuted()&&!o.noUn){/* 已在播放才解除靜音 */v.unmute()}}catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
-  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
+  // um：這支已在背景靜音播放，趁這次操作直接開聲音（不再被計時器誤判成沒播而改回靜音）
+  const um=!!(o.pl&&SV.snd&&!o.noUn);SV.up=0;o._pos=undefined;
+  try{v.setVolume(1);if(um){v.unmute();v.seek(0);v.play()}else{v.seek(0);v.mute();v.play()}}catch(e){}
+  [250,700,1400,2600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{
+    let pos=null;try{pos=v.getCurrentPosition()}catch(e){}
+    const stuck=o._pos!==undefined&&pos!==null&&Math.abs(pos-o._pos)<.05;if(pos!==null)o._pos=pos;
+    if(SV.up){}
+    else if(um&&!o.noUn){
+      // 開聲音後被瀏覽器暫停：先再播一次，仍不動就退回靜音播放並提示
+      if(!SV.pl||stuck){if(n>=2&&stuck){o.noUn=1;v.mute();v.play()}else v.play()}
+    }else if(!SV.pl){v.mute();v.play()}
+    else if(SV.snd&&v.isMuted()&&!o.noUn){v.unmute()}
+  }catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
+  clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl&&!um)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
   try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(id!==SV.nx)try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true;
       // 快速連滑時這支開始播放得晚：一開始播就補開聲音；若瀏覽器因此把它暫停（暫停事件可能慢到才來），就退回靜音繼續播並顯示提示
