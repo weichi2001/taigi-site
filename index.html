@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292308">
+<meta name="build" content="lm11292333">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1400,7 +1400,7 @@ html[data-theme=dark] .mr .ex .au{background:none;box-shadow:none;color:#ff9a78}
 #svBtn{position:fixed;right:82px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--gd);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;place-items:center;padding:0;line-height:0;font-size:22px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,box-shadow .2s}
 html[data-theme=dark] #svBtn{color:#241a07}
 #svBtn{position:fixed}#svBtn .si{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;display:block}
-body[data-r=anime] #svBtn.ok{display:grid}
+#svBtn.ok{display:grid;transform:scale(.3) rotate(120deg);opacity:0;pointer-events:none;visibility:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s .4s,box-shadow .2s}body[data-r=anime]:not(.mini-on):not(.sv-on):not(:has(.sheetbg)) #svBtn.ok{transform:none;opacity:1;pointer-events:auto;visibility:visible;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s,box-shadow .2s}body[data-r=anime]:not(.mini-on):not(.sv-on):not(:has(.sheetbg)) #svBtn.ok:hover{transform:scale(1.07)}body[data-r=anime]:not(.mini-on):not(.sv-on):not(:has(.sheetbg)) #svBtn.ok:active{transform:scale(.94)}
 /* 戲台頁本身是深色底，不論網站淺色或深色模式，按鈕都用深色模式的亮金 */
 body[data-r=anime] #svBtn{background:#e8c872;color:#241a07;box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,236,170,.25)}
 #svBtn:hover{transform:scale(1.07)}#svBtn:active{transform:scale(.94)}
