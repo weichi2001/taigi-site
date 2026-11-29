@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292139">
+<meta name="build" content="lm11292206">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -770,6 +770,31 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .w8p{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
 .w8p i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}.w8p u{display:block;height:100%;background:var(--gd);text-decoration:none}
 .w8p em{font-style:normal;font-family:"GenRyu Lat",Huninn,sans-serif;font-size:12.5px;letter-spacing:.1em;color:var(--gd)}
+/* ---- 台語檢定 ---- */
+.ext{display:flex;gap:8px;margin:40px 0 18px}
+.ext button{padding:10px 26px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:16px;letter-spacing:.12em;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.ext button:hover{border-color:color-mix(in srgb,var(--gd) 55%,var(--line));color:var(--ink)}
+.ext button.on{background:var(--gd);border-color:var(--gd);color:#fff}
+html[data-theme=dark] .ext button.on{color:#241a07}
+.exg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.exc{display:flex;flex-direction:column;gap:14px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);min-width:0}
+.exc .exh{display:flex;flex-direction:column;gap:6px}
+.exc .exh .kk{display:block;margin-bottom:2px;font-family:"GenRyu Lat",Huninn,sans-serif;font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--gd)}
+.exc .exh b{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.08em}
+.exc .exh small{font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.exc .exa{display:flex;flex-direction:column;gap:6px}
+.exc .exa audio{width:100%;height:40px}
+.exc .exa span{font-size:12.5px;color:var(--ink2);letter-spacing:.06em}
+.exc .exb{display:flex;gap:8px;flex-wrap:wrap}
+.exc .exb button{flex:1 1 120px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;letter-spacing:.1em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.exc .exb button:hover{border-color:color-mix(in srgb,var(--gd) 55%,var(--line))}
+.exc .exb button.on{border-color:var(--gd);color:var(--gd);background:color-mix(in srgb,var(--gd) 9%,transparent)}
+.exc .exv{display:flex;flex-direction:column;gap:8px}
+.exc .exv[hidden]{display:none}
+.exc .exv iframe{width:100%;height:min(72vh,640px);min-height:420px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.exc .exd{align-self:flex-end;font-size:12.5px;color:var(--ink2)}.exc .exd:hover{color:var(--accent)}
+.exn{margin:26px 0 0;font-size:13px;line-height:1.85;color:var(--ink2);letter-spacing:.04em}
+@media(max-width:760px){.exg{grid-template-columns:1fr}.exc{padding:18px 16px}.exc .exv iframe{height:68vh}}
 .w8ft{display:inline-flex;align-items:center;gap:10px;margin:30px 0 0 60px;padding:8px 0;color:var(--ink2);text-decoration:none;font-size:14.5px;letter-spacing:.08em;transition:color .2s}
 .w8ft i{font-style:normal;transition:transform .3s cubic-bezier(.22,1,.36,1)}.w8ft:hover{color:var(--accent)}.w8ft:hover i{transform:translateX(4px)}
 @keyframes w8in{from{opacity:0;transform:translateY(18px)}}
@@ -1602,7 +1627,7 @@ function pHome(){
     <div class="dw${lg?' long':md?' mid':''}"><div class="dwc">${esc(d.w)}</div><div class="dwt"><small>每日一字 ${d.n}</small><b class="tl">${esc(d.r)}</b><span>${esc(d.h)}</span></div><button class="dwb" type="button" data-act="say" data-n="${d.n}">${SI.spk}聽發音</button></div>
    </section>
    <div class="hsec g3 grid g3">
-    ${zone('#start',SI.sprout,'系統性學習','不知道從哪裡開始？<br>跟著四個步驟，由基礎慢慢學到進階',[])}
+    ${zone('#start',SI.sprout,'系統性學習','不知道從哪裡開始？<br>跟著五個步驟，由基礎慢慢學到進階',[])}
     ${zone('#learn',SI.target,'練習資源','把學過的內容反覆練習<br>練到熟悉！',[])}
     ${zone('#apps',SI.kbd,'推薦工具','想打台語、查字詞？<br>老師精選的輸入法、辭典和 App 都在這裡',[])}
    </div>
@@ -1634,6 +1659,7 @@ function pAbout(){
     <li><span>學會基礎 700 字</span>教育部《臺灣台語推薦用字 700 字表》、《臺灣台語常用詞辭典》（辭典、例句、發音）</li>
     <li><span>持續練習</span>教育部臺灣台語羅馬拼音教學網；Tân Kiàn-tiong 設計的練台羅、台語寫字學習單編輯器</li>
     <li><span>沉浸式學習環境</span>臺語歌真正正字歌詞網、臺灣雲端書庫、台文通訊 BONG 報（李江却台語文教基金會）、國立教育廣播電臺、公視台語台、公視⁠+、教育部臺灣台語動畫網、TaigiTube 台語水管</li>
+    <li><span>台語檢定</span>教育部臺灣台語能力認證範例試題、音檔與參考答案（ttg.moe.edu.tw）</li>
     <li><span>推薦工具</span>教育部臺灣台語輸入法、揣台語 ChhoeTaigi、iTaigi 愛台語、芋圓字典 Oo Inn、台語嘛會通</li>
     <li><span>字體</span>源流明體 GenRyu Serif、粉圓體 Huninn（皆為 Open Font License）</li>
    </ul><p class="abx-pv">進度只存在你自己的瀏覽器裡，不用註冊，也不會被收集</p><p class="abx-pv"><a href="#home" class="abx-tour" data-tour>再看一次網站導覽</a></p></section></div>`;
@@ -1644,7 +1670,7 @@ function pStart(){
   const row=w8row;
   const step=(n,t,rows)=>`<section class="w8s" style="--i:${n}"><div class="w8n">${String(n).padStart(2,'0')}</div><div class="w8c"><div class="w8h"><h3>${t}</h3></div><div class="w8rows">${rows}</div></div></section>`;
   return `<div class="w7"><a class="w7bk" href="#home">← 首頁</a>
-   <header class="w7sh"><div><h2 class="hd w8ti">系統性學習</h2><p class="w8note">四個步驟依照基礎至進階排序，因此不必嚴格照順序進行，四者並行效果會更好<br>不過，當你學得越久，建議可以嘗試將更多時間放在後面的步驟</p></div></header>
+   <header class="w7sh"><div><h2 class="hd w8ti">系統性學習</h2><p class="w8note">五個步驟依照基礎至進階排序，因此不必嚴格照順序進行，前四者並行效果會更好<br>不過，當你學得越久，建議可以嘗試將更多時間放在後面的步驟，準備好了，就用台語檢定來驗收</p></div></header>
    <div class="w8">
     ${step(1,'認識台羅拼音',
       row('台灣台語羅馬拼音教學網','結合嘴部動作的發音示範及練習遊戲，讓你自學也能學得標準！','https://tailo.moe.edu.tw/',{ext:1,kick:'教育部'})+
@@ -1657,6 +1683,8 @@ function pStart(){
       row('台語戲台','動畫、電影、戲劇、節目，邊看影片邊學習！','#anime',{kick:'Tâi-gí Hì-tâi'})+
       row('台語歌廳','正港台文正字的卡啦OK','#ktv',{kick:'Tâi-gí Ko-thiann'})+
       row('台語冊房','繪本、小說、漫畫、雜誌等應有盡有','#books',{kick:'Tâi-gí Tsheh-pâng'}))}
+       ${step(5,'挑戰台語檢定',
+      row('台語檢定','教育部認證的範例試題，A、B、C 三種試卷，聽力、口語、閱讀、書寫都能在這裡練','#exam',{kick:'Tâi-gí Kiám-tīng'}))}
    </div>
    <a class="w8ft" href="#apps"><span>需要工具嗎？來看看老師的「推薦工具」</span><i>→</i></a></div>`;
 }
@@ -1671,6 +1699,45 @@ function pLearn(){
     ${w8row(wr.t,'做自己的練字學習單，印出來練習',wr.href,{ext:1,kick:'設計者　Tân Kiàn-tiong'})}
    </div></div></div>`;
 }
+const EXB='https://ttg.moe.edu.tw/tmt/src/upload/file/';
+const EXM={paper:'A'};
+const EXD={
+ A:{hearing:{q:2,a:39,m:4,min:14},speak:{q:30,a:42,m:101,min:8},read:{q:32,a:45},write:{q:35,a:48,m:104,min:4}},
+ B:{hearing:{q:3,a:40,m:5,min:18},speak:{q:12,a:43,m:102,min:14},read:{q:33,a:46},write:{q:36,a:49,m:105,min:4}},
+ C:{hearing:{q:38,a:41,m:29,min:11},speak:{q:31,a:44,m:103,min:11},read:{q:34,a:47},write:{q:37,a:50}}
+};
+const EXN={hearing:['聽力','Thiann-le̍k','先聽音檔，再對照題本作答'],speak:['口語','Kháu-gí','看題本、聽音檔，練習口說題型'],read:['閱讀','Tha̍k-tsheh','閱讀題本作答，再對答案'],write:['書寫','Siá-tsù','聽音檔、寫答案，再對照參考答案']};
+function exViewer(n){return 'https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(EXB+'file_'+n+'.pdf')}
+function pExam(){
+  const P=EXM.paper,D=EXD[P];
+  const card=k=>{const d=D[k],n=EXN[k];return `<div class="exc" data-k="${P}-${k}">
+    <div class="exh"><div><em class="kk">${n[1]}</em><b>${n[0]}</b></div><small>${n[2]}</small></div>
+    ${d.m?`<div class="exa"><audio controls preload="none" src="${EXB}file_${d.m}.mp3"></audio><span>音檔約 ${d.min} 分鐘</span></div>`:''}
+    <div class="exb"><button type="button" data-ex="q" data-f="${d.q}">看題本</button><button type="button" data-ex="a" data-f="${d.a}">看參考答案</button></div>
+    <div class="exv" hidden></div></div>`};
+  return `<div class="w7"><a class="w7bk" href="#start">← 系統性學習</a>
+   <header class="w7sh"><div><h2 class="hd w8ti">台語檢定</h2><p class="w8note">教育部「臺灣台語能力認證」的範例試題，分成 A、B、C 三種試卷，各有聽力、口語、閱讀、書寫四項<br>題本、音檔和參考答案都能直接在這裡看、直接在這裡聽，不必下載</p></div></header>
+   <div class="w8">
+    <div class="w8rows w8l">
+     ${w8row('電腦化施測模擬平台','實際體驗電腦化測驗的操作介面（目前只有 A 卷）','http://ttg.sce.ntnu.edu.tw/tmt_demo/',{ext:1,kick:'教育部'})}
+     ${w8row('口語測驗題型範例','口語測驗各種題型的示範','http://ttg.sce.ntnu.edu.tw/paper_tmt_demo/',{ext:1,kick:'教育部'})}
+    </div>
+    <div class="ext" role="tablist" aria-label="選擇試卷">${['A','B','C'].map(x=>`<button type="button" role="tab" class="${x===P?'on':''}" aria-selected="${x===P}" data-exp="${x}">${x} 卷</button>`).join('')}</div>
+    <div class="exg">${['hearing','speak','read','write'].map(card).join('')}</div>
+    <p class="exn">題目與音檔都由教育部提供，這個網站只是幫你整理在同一個地方。音檔很長，在手機上建議連 Wi-Fi 再聽。<br>如果題本沒有顯示出來，請稍等一下，或重新整理頁面。</p>
+   </div></div>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-exp]');
+  if(t){EXM.paper=t.dataset.exp;render(true);return}
+  const b=e.target.closest&&e.target.closest('[data-ex]');if(!b)return;
+  const c=b.closest('.exc'),v=c.querySelector('.exv'),f=b.dataset.f;
+  if(!v.hidden&&v.dataset.f===f){v.hidden=true;v.innerHTML='';v.dataset.f='';c.querySelectorAll('.exb button').forEach(x=>x.classList.remove('on'));return}
+  c.querySelectorAll('.exb button').forEach(x=>x.classList.toggle('on',x===b));
+  v.dataset.f=f;v.hidden=false;
+  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${exViewer(f)}" loading="lazy"></iframe><a class="exd" href="${EXB}file_${f}.pdf" target="_blank" rel="noopener">看不到？直接下載 PDF</a>`;
+  v.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
 function pPlay(){
   return `<div class="w7"><a class="w7bk" href="#home">← 首頁</a>
    <header class="w7sh"><div><h2 class="hd">娛樂學習</h2></div></header>
@@ -2551,6 +2618,7 @@ function view(r){
   if(r==='about')return pAbout();
   if(r==='start')return pStart();
   if(r==='learn')return pLearn();
+  if(r==='exam')return pExam();
   if(r==='play')return pPlay();
   if(r==='anime')return pAnime();
   if(r==='ktv')return pKtv();
