@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291602">
+<meta name="build" content="lm11291607">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2911,7 +2911,7 @@ function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=
   }catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl&&!um)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
-  try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(!(SV.ah&&SV.ah.has(id)))try{v.pause()}catch(e){}return}SV.pl=true;if(SV.stuck){SV.stuck=false;const w=document.getElementById('svw');if(w)w.classList.remove('svpass')}const z=svQ('.svpz');if(z)z.hidden=true;
+  try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(!(SV.ah&&SV.ah.has(id)))try{v.pause()}catch(e){}return}SV.pl=true;if(SV.stuck&&!(SV.stuckMsg&&(()=>{try{return v.isMuted()}catch(e){return false}})())){SV.stuck=false;const w=document.getElementById('svw');if(w)w.classList.remove('svpass')}const z=svQ('.svpz');if(z)z.hidden=true;
       // 這支開始播放時若已想要聲音但還是靜音，就補開；若被瀏覽器暫停則交給 svStuck 處理，不再強制靜音
       try{if(SV.snd&&!o.noUn&&v.isMuted()){v.unmute();svResume(v,id)}}catch(e){}
       try{svHint(v.isMuted())}catch(e){}});
@@ -2961,12 +2961,12 @@ const svQ=s=>document.querySelector('#svw '+s);
 function svUI(){const n=svIds().filter(id=>!svSt.seen[id]).length,a=svQ('#svst'),t=svQ('#svti');
   if(a)a.textContent=n?`還有 ${n} 支沒看過`:'已全部看完・隨機輪播';
   if(t)t.textContent=svTitle(SV.id)}
-function svHint(on){const h=svQ('.svhint');if(!h)return;if(SV.stuck){h.textContent='點一下影片播放';h.hidden=false;return}h.textContent='點一下開啟聲音';h.hidden=!on}
+function svHint(on){const h=svQ('.svhint');if(!h)return;if(SV.stuck){h.textContent=SV.stuckMsg||'點一下影片播放';h.hidden=false;return}h.textContent='點一下開啟聲音';h.hidden=!on}
 // 開聲音後影片被瀏覽器暫停：不要再強制改回靜音（那會造成「按播放又被靜音」的循環）。
 // 讓點擊直接穿過到臉書播放器，你在播放器裡按播放，瀏覽器才會放行有聲播放
 // 瀏覽器不讓這支直接開聲音而暫停時：改成靜音繼續播，提示「點一下開啟聲音」，使用者點畫面任何地方（有使用者操作）就能合法開聲音
 function svMuteFb(v,id){const o=SV.L[id];if(o)o.noUn=true;try{v.mute();v.play()}catch(e){}svHint(true)}
-function svStuck(){SV.stuck=true;const w=document.getElementById('svw');if(w)w.classList.add('svpass');svHint(true)}
+function svStuck(msg){SV.stuckMsg=msg||'';SV.stuck=true;const w=document.getElementById('svw');if(w)w.classList.add('svpass');svHint(true)}
 function svPlay(){const id=svSt.q[svSt.i];if(!id)return;SV.id=id;SV.acc=0;SV.marked=!!svSt.seen[id];svUI();const m=svQ('.svmsg');if(m)m.hidden=true;
   const z=svQ('.svpz');if(z)z.hidden=true;
   if(SVSRC!=='yt'){const r=svQ('.svm').getBoundingClientRect(),fit=document.getElementById('svw').classList.contains('svfit'),w=(fit?Math.min(Math.round(r.width),Math.round(r.height*9/16)):Math.max(Math.round(r.width),Math.round(r.height*9/16)))||360;
@@ -2997,7 +2997,7 @@ function svGo(d){if(SVSRC==='mp4')return svmGo(d);if(!SV.on)return;SV.dir=d;if(S
 // 開聲音後若被瀏覽器暫停（位置不再前進）就接著播；仍播不起來就退回靜音播放
 function svResume(v,id){v._rp=undefined;[400,900,1600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id||SV.up)return;try{const a=v.getCurrentPosition();if(v._rp!==undefined&&Math.abs(v._rp-a)<.05){if(n===2)svMuteFb(v,id);else v.play()}v._rp=a}catch(e){}},t))}
 function svTap(){if(SVSRC==='mp4')return svmTap();if(SVSRC!=='yt'){
-    if(SV.fv){const v=SV.fv;try{if(v.isMuted()){SV.snd=true;const oo=SV.L[SV.id];if(oo)oo.noUn=false;v.unmute();svHint(false);svResume(v,SV.id);if(!SV.pl&&!SV.up)v.play();setTimeout(()=>{if(SV.fv===v&&!SV.up&&!SV.pl)try{v.play()}catch(e){}},400)}
+    if(SV.fv){const v=SV.fv;try{if(v.isMuted()){SV.snd=true;const oo=SV.L[SV.id];if(oo)oo.noUn=false;v.unmute();svHint(false);svResume(v,SV.id);setTimeout(()=>{try{if(SV.on&&SV.fv===v&&v.isMuted())svStuck('點右下角的喇叭開啟聲音')}catch(e){}},900);if(!SV.pl&&!SV.up)v.play();setTimeout(()=>{if(SV.fv===v&&!SV.up&&!SV.pl)try{v.play()}catch(e){}},400)}
       else if(SV.pl){SV.up=1;v.pause()}else{SV.up=0;v.play()}}catch(e){}return}
     const w=document.getElementById('svw');if(w){w.classList.add('svpass');clearTimeout(SV.pt);SV.pt=setTimeout(()=>w.classList.remove('svpass'),3500)}return}
   if(!SV.p||!SV.ready)return;
