@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291437">
+<meta name="build" content="lm11291536">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2897,7 +2897,7 @@ const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)r
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
 function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=!!o.pl;
   // um：這支已在背景靜音播放，趁這次操作直接開聲音（不再被計時器誤判成沒播而改回靜音）
-  const um=!!(o.pl&&SV.snd&&!o.noUn);SV.up=0;o._pos=undefined;
+  const um=!!((o.pl||o.g)&&SV.snd&&!o.noUn);SV.up=0;o._pos=undefined;
   try{v.setVolume(1);if(um){v.unmute();v.seek(0);v.play()}else{v.seek(0);v.mute();v.play()}}catch(e){}
   [250,700,1400,2600].forEach((t,n)=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{
     let pos=null;try{pos=v.getCurrentPosition()}catch(e){}
@@ -2921,7 +2921,7 @@ function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))retu
 // 排隊在後面的影片，只有在「使用者剛操作過」（點擊／按鍵／拖曳）的時候建立播放器，這樣建出來的播放器才被瀏覽器允許之後直接開聲音。
 // 所以每次使用者操作時，就把後面約 8 支預先建好（只載入、不播放）
 function svFbRefill(){if(!SV.on||SVSRC!=='fb'||SV.nosdk)return;const host=svQ('#svfb');if(!host)return;const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,K=lite?3:8,w=parseInt(host.style.width)||360;let made=0;
-  for(let k=1;k<=K;k++){const x=q[i+k];if(!x||SV.L[x])continue;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;l.style.visibility='hidden';l.style.zIndex=1;
+  for(let k=1;k<=K;k++){const x=q[i+k];if(!x||SV.L[x])continue;SV.L[x]={inst:null,g:!!(navigator.userActivation&&navigator.userActivation.isActive)};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;l.style.visibility='hidden';l.style.zIndex=1;
     l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="false" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l);made=1}
   if(made)svFbSdk().then(F=>{if(!SV.on)return;host.querySelectorAll('.svlay:not([data-p])').forEach(l=>{l.dataset.p=1;F.XFBML.parse(l)})}).catch(()=>{})}
 ['pointerup','keydown','click'].forEach(t=>document.addEventListener(t,()=>{try{svFbRefill()}catch(e){}},true));
@@ -2933,7 +2933,7 @@ function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L|
   host.style.setProperty('width',w+'px','important');if(document.getElementById('svw').classList.contains('svfit'))host.style.setProperty('height',Math.round(w*16/9)+'px','important');
   const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,want=(lite?[id,q[i+1]]:[id,q[i+1],q[i+2],q[i+3]]).filter(Boolean),keep=new Set(want.concat(q.slice(i+1,i+1+(lite?3:8)),!lite&&q[i-1]?[q[i-1]]:[]));
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id;if(!keep.has(k)){delete SV.L[k];l.remove()}});
-  want.forEach(x=>{if(SV.L[x])return;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;
+  want.forEach(x=>{if(SV.L[x])return;SV.L[x]={inst:null,g:!!(navigator.userActivation&&navigator.userActivation.isActive)};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;
     l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="'+(x!==id&&want.includes(x)?'true':'false')+'" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l)});
   SV.nx=q[i+1]||'';SV.ah=new Set(want.filter(x=>x!==id));const dir=SV.dir||0,last=SV.lastId;SV.dir=0;
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id,cur=k===id;l.style.zIndex=cur?2:1;
