@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291106">
+<meta name="build" content="lm11291107">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2853,7 +2853,7 @@ function miniOpen(open){
 
 // ---- 台語短影音（戲台）：直式播放；沒看過的先推，全部看完後隨機輪播（一輪內不重複） ----
 const SVSRC='fb',SVP='PLBV_Ig-jFVO4',SVK=SVSRC==='yt'?'tgsv':'tgsv_'+SVSRC,IGA='suika_foodie',SVSEC=3,SV={on:false,p:null,ready:false,id:'',cur:'',acc:0,marked:false,muted:false,wheel:0,ft:0,iv:0};
-const svSt=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(SVK)||'{}')||{}}catch(e){}o.seen=o.seen||{};o.bad=o.bad||{};o.q=Array.isArray(o.q)?o.q:[];o.i=+o.i||0;return o})();
+window.__SV=SV;const svSt=(()=>{let o={};try{o=JSON.parse(localStorage.getItem(SVK)||'{}')||{}}catch(e){}o.seen=o.seen||{};o.bad=o.bad||{};o.q=Array.isArray(o.q)?o.q:[];o.i=+o.i||0;return o})();
 const svSave=()=>{try{localStorage.setItem(SVK,JSON.stringify(svSt))}catch(e){}};
 let IGE=[];fetch(SVSRC==='fb'?'fb_reels.json':'ig_reels.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{IGE=(d&&d.reels)||[]}).catch(()=>{});
 const svAll=()=>SVSRC!=='yt'?IGE.map(c=>[c,'',0]):(YTE[SVP]||[]).filter(v=>v&&v[0]);
