@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11291120">
+<meta name="build" content="lm11291123">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -2875,28 +2875,28 @@ let svFbP=null;
 const svFbSdk=()=>svFbP||(svFbP=new Promise((res,rej)=>{if(window.FB&&FB.XFBML)return res(window.FB);
   window.fbAsyncInit=()=>{try{FB.init({xfbml:false,version:'v21.0'});FB.Event.subscribe('xfbml.ready',svFbReady);res(window.FB)}catch(e){rej(e)}};
   const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/zh_TW/sdk.js';s.onerror=()=>{svFbP=null;rej(new Error('sdk'))};document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),7000)}));
-function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=false;
-  SV.up=0;try{v.seek(0);v.mute();v.setVolume(1);v.play()}catch(e){}
-  [250,700,1400,2600].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(!SV.pl&&!SV.up){v.mute();v.play()}}catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
+function svFbAct(id){const o=SV.L[id];if(!o||!o.inst||id!==SV.id)return;const v=o.inst;SV.fv=v;SV.pl=!!o.pl;
+  SV.up=0;try{v.setVolume(1);if(o.pl&&SV.snd){v.unmute();v.seek(0)}else{v.seek(0);v.mute();v.play()}}catch(e){}
+  [250,700,1400,2600].forEach(t=>setTimeout(()=>{if(!SV.on||SV.id!==id)return;try{if(!SV.pl&&!SV.up){v.mute();v.play()}else if(SV.pl&&SV.snd&&v.isMuted()){/* 已在播放才解除靜音 */v.unmute()}}catch(e){}try{svHint(v.isMuted())}catch(e){}},t));
   clearTimeout(SV.ft);SV.ft=setTimeout(()=>{if(SV.on&&id===SV.id&&!SV.pl)try{v.mute();v.play()}catch(e){}},1800);svHint(!SV.snd)}
 function svFbReady(m){if(!SV.on||m.type!=='video'||!/^svfv_/.test(m.id||''))return;const id=m.id.slice(5),o=SV.L[id];if(!o)return;const v=m.instance;o.inst=v;
-  try{v.subscribe('startedPlaying',()=>{if(id!==SV.id){try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true;try{svHint(v.isMuted())}catch(e){}});
-    v.subscribe('paused',()=>{if(id!==SV.id)return;SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});
+  try{v.subscribe('startedPlaying',()=>{o.pl=true;if(id!==SV.id){if(id!==SV.nx)try{v.pause()}catch(e){}return}SV.pl=true;const z=svQ('.svpz');if(z)z.hidden=true;try{svHint(v.isMuted())}catch(e){}});
+    v.subscribe('paused',()=>{o.pl=false;if(id!==SV.id)return;SV.pl=false;const z=svQ('.svpz');if(z)z.hidden=false});
     v.subscribe('finishedPlaying',()=>{if(id!==SV.id)return;try{v.seek(0);v.play()}catch(e){}})}catch(e){}
-  if(id===SV.id)svFbAct(id);else{try{v.mute();v.pause()}catch(e){}}}
+  if(id===SV.id)svFbAct(id);else{try{v.mute();if(id===SV.nx)v.play();else v.pause()}catch(e){}}}
 function svFbLoad(id,w){const host=svQ('#svfb');if(!host)return false;SV.L=SV.L||{};SV.fv=null;SV.pl=false;
   host.style.setProperty('width',w+'px','important');
   const q=svSt.q,i=svSt.i,lite=matchMedia('(pointer:coarse)').matches,want=(lite?[id,q[i+1]]:[id,q[i+1],q[i+2]]).filter(Boolean),keep=new Set(want.concat(!lite&&q[i-1]?[q[i-1]]:[]));
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id;if(!keep.has(k)){delete SV.L[k];l.remove()}});
   want.forEach(x=>{if(SV.L[x])return;SV.L[x]={inst:null};const l=document.createElement('div');l.className='svlay';l.dataset.id=x;
-    l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="false" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l)});
-  const dir=SV.dir||0,last=SV.lastId;SV.dir=0;
+    l.innerHTML='<div class="fb-video" id="svfv_'+x+'" data-href="https://www.facebook.com/reel/'+x+'" data-width="'+w+'" data-show-text="false" data-autoplay="'+(x===q[i+1]?'true':'false')+'" data-allowfullscreen="false" data-lazy="false"></div>';host.appendChild(l)});
+  SV.nx=q[i+1]||'';const dir=SV.dir||0,last=SV.lastId;SV.dir=0;
   host.querySelectorAll('.svlay').forEach(l=>{const k=l.dataset.id,cur=k===id;l.style.zIndex=cur?2:1;
     if(cur){if(dir&&last&&last!==id){l.style.transition='none';l.style.transform='translateY('+(dir>0?100:-100)+'%)';l.style.visibility='visible';void l.offsetWidth;l.style.transition='';l.style.transform='translateY(0)'}
       else{l.style.transition='none';l.style.transform='translateY(0)';l.style.visibility='visible'}}
     else{if(dir&&k===last){l.style.visibility='visible';l.style.transition='';l.style.transform='translateY('+(dir>0?-100:100)+'%)';setTimeout(()=>{if(l.dataset.id!==SV.id){l.style.visibility='hidden'}},380)}
       else{l.style.visibility='hidden'}
-      const o=SV.L[k];if(o&&o.inst)try{o.inst.pause();o.inst.mute()}catch(e){}}});
+      const o=SV.L[k];if(o&&o.inst)try{o.inst.mute();if(k===SV.nx){if(!o.pl)o.inst.play()}else o.inst.pause()}catch(e){}}});
   SV.lastId=id;
   const hasInst=SV.L[id]&&SV.L[id].inst;
   if(hasInst)svFbAct(id);
