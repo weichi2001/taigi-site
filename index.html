@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292218">
+<meta name="build" content="lm11292224">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1738,7 +1738,7 @@ document.addEventListener('click',e=>{
   if(!v.hidden&&v.dataset.f===f){v.hidden=true;v.innerHTML='';v.dataset.f='';c.querySelectorAll('.exb button').forEach(x=>x.classList.remove('on'));return}
   c.querySelectorAll('.exb button').forEach(x=>x.classList.toggle('on',x===b));
   v.dataset.f=f;v.hidden=false;
-  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${txViewer(f)}" loading="lazy"></iframe><div class="exd"><button type="button" data-exr="${f}">沒出現？重新載入</button><a href="${TXB}file_${f}.pdf" target="_blank" rel="noopener">還是不行？下載 PDF</a></div>`;
+  v.innerHTML=`<iframe title="${esc(c.querySelector('b').textContent)}${b.textContent}" src="${txViewer(f,Date.now())}" loading="lazy"></iframe><div class="exd"><button type="button" data-exr="${f}">沒出現？重新載入</button><a href="${TXB}file_${f}.pdf" target="_blank" rel="noopener">還是不行？下載 PDF</a></div>`;
   v.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 function pPlay(){
