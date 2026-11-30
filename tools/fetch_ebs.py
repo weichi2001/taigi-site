@@ -50,4 +50,16 @@ if added:
     for t in added: updlog.add('book',t,src='台灣雲端書庫')
 (ROOT/'ebs_seen.json').write_text(json.dumps(sorted(seen)),encoding='utf-8')
 (ROOT/'ebs_review.json').write_text(json.dumps(review[-300:],ensure_ascii=False,indent=1),encoding='utf-8')
+# 分類用的原始資料：只留已上架的書，簡介截短
+meta={}
+for x in cur:
+    f=cand.get(x[1])
+    if not f: continue
+    m={k:v for k,v in f.items() if k not in ('title','creators')}
+    for k,v in m.items():
+        if isinstance(v,str) and len(v)>400: m[k]=v[:400]
+    meta[x[1]]=m
+if len(meta)>40:
+    (ROOT/'ebs_meta.json').write_text(json.dumps(meta,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    print('meta',len(meta),'keys',sorted({k for m in meta.values() for k in m}))
 print('added',added);print('review',len(review))
