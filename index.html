@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11292340">
+<meta name="build" content="lm11300913">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -310,6 +310,8 @@ body.anime .top .tool:hover{background:rgba(255,255,255,.12)}
 .hero .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1}
 
 .rowt{cursor:pointer}.rowt::after,.lib-h h3 a.lnk::after{content:'›';display:inline-block;margin-left:7px;color:var(--gd,#a9791a);font-weight:400;transition:transform .25s}.rowt:hover::after,.lib-h h3 a.lnk:hover::after{transform:translateX(3px)}.lib-h h3 a.lnk{color:inherit;font-size:inherit;text-decoration:none}
+/* iPad：書架左右各外溢 30px，頁面邊距不足時整頁會左右晃動 */
+html:has(body[data-r^=books]),body[data-r^=books]{overflow-x:clip}
 /* ===== 液態玻璃 + 漸層（覆蓋層） ===== */
 :root{--card:rgba(255,255,255,.46);--line:rgba(255,255,255,.65);--gl:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.26));--gsh:0 8px 28px rgba(97,80,69,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
 html{background:#f4e8d6}
