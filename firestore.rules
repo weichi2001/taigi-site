@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function me() { return request.auth != null ? request.auth.uid : ''; }
+    function G(g) { return /databases/$(db)/documents/groups/$(g); }
+    function M(g, u) { return /databases/$(db)/documents/groups/$(g)/members/$(u); }
+    function isActive(g) {
+      return request.auth != null && exists(M(g, me())) && get(M(g, me())).data.status == 'active';
+    }
+    function isAdmin(g) {
+      return isActive(g) && get(M(g, me())).data.role == 'admin';
+    }
+    // 建立群組當下(群組尚不存在)，由建立者本人自任第一位管理者
+    function creating(g) {
+      return !exists(G(g)) && existsAfter(G(g)) && getAfter(G(g)).data.creator == me();
+    }
+
+    match /groups/{g} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['creator', 'approval', 'createdAt'])
+        && request.resource.data.creator == me()
+        && request.resource.data.approval == false;
+      allow read: if isActive(g);
+      allow update: if isAdmin(g)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approval'])
+        && request.resource.data.approval is bool;
+      allow delete: if isAdmin(g);
+
+      // 綁定碼只有管理者看得到
+      match /secret/{s} {
+        allow read: if isAdmin(g);
+        allow create: if creating(g) || isAdmin(g);
+        allow update: if isAdmin(g);
+        allow delete: if isAdmin(g);
+      }
+
+      // 加入申請：帶著綁定碼
+      match /joins/{u} {
+        allow create, update: if request.auth != null && u == me()
+          && request.resource.data.keys().hasOnly(['c', 'name', 'ua'])
+          && request.resource.data.c is string;
+        allow read: if (request.auth != null && u == me()) || isAdmin(g);
+        allow delete: if (request.auth != null && u == me()) || isAdmin(g);
+      }
+
+      match /members/{u} {
+        allow get: if (request.auth != null && u == me()) || isActive(g);
+        allow list: if isActive(g);
+        // 第一位管理者
+        allow create: if u == me() && creating(g)
+          && request.resource.data.role == 'admin'
+          && request.resource.data.status == 'active'
+          && request.resource.data.keys().hasOnly(['name', 'ua', 'role', 'status', 'joinedAt', 'lastSeen']);
+        // 用綁定碼加入
+        allow create: if u == me() && exists(G(g))
+          && request.resource.data.role == 'member'
+          && request.resource.data.status == (get(G(g)).data.approval ? 'pending' : 'active')
+          && request.resource.data.keys().hasOnly(['name', 'ua', 'role', 'status', 'joinedAt', 'lastSeen'])
+          && exists(/databases/$(db)/documents/groups/$(g)/joins/$(u))
+          && get(/databases/$(db)/documents/groups/$(g)/joins/$(u)).data.c
+             == get(/databases/$(db)/documents/groups/$(g)/secret/s).data.code;
+        // 自己改名稱 / 最後上線
+        allow update: if u == me() && isActive(g)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'ua', 'lastSeen']);
+        // 管理者改角色 / 核准
+        allow update: if isAdmin(g)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'status', 'name']);
+        // 自己退出，或管理者移除
+        allow delete: if (request.auth != null && u == me()) || isAdmin(g);
+      }
+
+      match /data/{d} {
+        allow read: if isActive(g);
+        allow write: if isActive(g) && request.resource.data.keys().hasOnly(['items']);
+        allow delete: if false;
+      }
+
+      match /snaps/{s} {
+        allow read: if isActive(g);
+        allow create: if isActive(g);
+        allow delete: if isActive(g);
+      }
+    }
+  }
+}
