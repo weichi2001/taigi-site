@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12011700">
+<meta name="build" content="lm12011712">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -598,7 +598,7 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .sty h3{margin:0 0 8px;font-size:18px}.sty p{color:var(--ink2);line-height:1.75;font-size:14.5px;margin:6px 0 12px}
 .sty label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px;cursor:pointer}.sty label input{margin-top:5px;flex:none}
 .sty textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:transparent;color:var(--ink);resize:vertical;word-break:break-all}
-.sty .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.sty ul{margin:0 0 4px;padding-left:20px;line-height:1.8;font-size:14.5px}
+.sty .syr{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;padding:0;border:0;background:none;box-shadow:none;min-height:0}.sty ul{margin:0 0 4px;padding-left:20px;line-height:1.8;font-size:14.5px}
 .sty .msg{min-height:1.5em;font-size:14px;color:var(--accent);margin:4px 2px}
 .w7bk{display:inline-block;padding:6px 0;margin-top:4px;color:var(--ink);text-decoration:none;font-size:15px}.w7bk:hover{color:var(--accent)}
 .w7sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:10px 0 18px}
@@ -2727,15 +2727,15 @@ function pSettings(){
     <p>這個網站不用註冊帳號，進度和歌廳清單都存在你自己的瀏覽器裡。換手機或換電腦時，可以在這裡產生同步碼，到另一台貼上就能接續。</p>
     <label><input type="checkbox" id="sy-k" checked><span>歌廳：我的最愛、播放清單、最近播放</span></label>
     <label><input type="checkbox" id="sy-s" checked><span>街仔路：700 字進度、台語戲台、冊房續讀</span></label>
-    <div class="row"><button class="btn pri" type="button" data-act="syexp">產生同步碼</button></div>
+    <div class="syr"><button class="btn pri" type="button" data-act="syexp">產生同步碼</button></div>
     <div id="sy-out" hidden><textarea id="sy-code" readonly rows="4" spellcheck="false"></textarea>
-     <div class="row"><button class="btn" type="button" data-act="sycopy">複製同步碼</button><button class="btn" type="button" data-act="sylink">複製連結</button></div></div>
+     <div class="syr"><button class="btn" type="button" data-act="sycopy">複製同步碼</button><button class="btn" type="button" data-act="sylink">複製連結</button></div></div>
    </section>
    <section><h3>從另一台裝置匯入</h3>
     <p>貼上同步碼後按「匯入」。兩邊的資料會合併：本機有、對方沒有的會保留，同一項不一樣時以匯入的為準。</p>
     <textarea id="sy-in" rows="3" placeholder="貼上同步碼（TG1- 開頭）" spellcheck="false"></textarea>
-    <div class="row"><button class="btn pri" type="button" data-act="syimp">匯入</button></div>
-    <div id="sy-sum" hidden><p style="margin-bottom:6px">將合併以下資料：</p><ul id="sy-sl"></ul><div class="row"><button class="btn pri" type="button" data-act="syok">確定合併</button><button class="btn" type="button" data-act="sycancel">取消</button></div></div>
+    <div class="syr"><button class="btn pri" type="button" data-act="syimp">匯入</button></div>
+    <div id="sy-sum" hidden><p style="margin-bottom:6px">將合併以下資料：</p><ul id="sy-sl"></ul><div class="syr"><button class="btn pri" type="button" data-act="syok">確定合併</button><button class="btn" type="button" data-act="sycancel">取消</button></div></div>
    </section>
    <p class="msg" id="sy-msg" role="status" aria-live="polite"></p>
   </div>`;
