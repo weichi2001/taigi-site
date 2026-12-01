@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12012000">
+<meta name="build" content="lm12012355">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -69,7 +69,7 @@ button,input,select,textarea{font-family:inherit}
 .top #fsBtn{width:40px;padding:0;border-radius:50%}
 .top #fsBtn .si{width:19px;height:19px;margin:0;vertical-align:baseline;display:block}
 @media(max-width:600px){#fsBtn{display:none!important}}
-#themeBtn .si{width:17px;height:17px;margin:0;vertical-align:middle}
+#themeBtn .si,#setBtn .si{width:17px;height:17px;margin:0;vertical-align:middle}#setBtn{flex:none}
 .row .st .si,.tile .st .si{width:13px;height:13px}
 .agebox b .si{width:16px;height:16px;color:#ff9a5a}
 .tool{font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--card);border-radius:99px;text-decoration:none;white-space:nowrap;flex:none}
@@ -312,7 +312,7 @@ body.anime .top .tool:hover{background:rgba(255,255,255,.12)}
 
 .rowt{cursor:pointer}.rowt::after,.lib-h h3 a.lnk::after{content:'›';display:inline-block;margin-left:7px;color:var(--gd,#a9791a);font-weight:400;transition:transform .25s}.rowt:hover::after,.lib-h h3 a.lnk:hover::after{transform:translateX(3px)}.lib-h h3 a.lnk{color:inherit;font-size:inherit;text-decoration:none}
 /* iPad：書架左右各外溢 30px，頁面邊距不足時整頁會左右晃動 */
-html:has(body[data-r^=books]),body[data-r^=books]{overflow-x:clip}
+html:has(body[data-r^=books]),body[data-r^=books],html:has(body[data-r=home]),body[data-r=home]{overflow-x:clip}
 /* ===== 液態玻璃 + 漸層（覆蓋層） ===== */
 :root{--card:rgba(255,255,255,.46);--line:rgba(255,255,255,.65);--gl:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.26));--gsh:0 8px 28px rgba(97,80,69,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
 html{background:#f4e8d6}
@@ -1134,7 +1134,7 @@ html[data-theme=dark] body .top .in{background:rgba(255,255,255,.10)}
  body[data-r^=seg] .wrap{max-width:900px}
  body[data-r=start] .wrap{max-width:980px}
  .logo,.logo.hd{font-size:28px}
- .top .tool{height:40px;font-size:15px}.top #themeBtn{width:40px}
+ .top .tool{height:40px;font-size:15px}.top #themeBtn,.top #setBtn{width:40px}
  .ent.zone{padding:30px 28px}.ent .ic .si{width:38px;height:38px}.ent h3{font-size:24px}.ent p{font-size:16px}.ent .li span{font-size:14px;padding:4px 12px}
  .card{padding:20px 24px}
  .g3,.grid{gap:18px}
@@ -1162,8 +1162,8 @@ html[data-theme=dark] .mr .macts{border-top-color:rgba(255,255,255,.14)}
 html[data-theme=dark] .mr .r{color:#ff9a6b}
 .top .tools{align-items:center;gap:8px}
 .top .tool{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;font-size:15px;line-height:1;box-sizing:border-box}
-.top #themeBtn{width:40px;padding:0;border-radius:50%}
-.top #themeBtn .si{width:20px;height:20px;margin:0;vertical-align:baseline;display:block}
+.top #themeBtn,.top #setBtn{width:40px;padding:0;border-radius:50%}
+.top #themeBtn .si,.top #setBtn .si{width:20px;height:20px;margin:0;vertical-align:baseline;display:block}
 body.anime #themeBtn{display:none}
 
 /* v5 fonts + poster previews */
@@ -1467,10 +1467,9 @@ setTimeout(fin,4500)})()</script>
 <div class="top"><div class="in">
   <a class="logo hd" href="#home">街仔<b>路</b><span class="lp">Ke-á-<b>lōo</b></span></a>
   <div class="tools">
-    <button class="tool" id="rpBtn" type="button" data-act="report">問題回報</button>
-    <a class="tool" href="#settings">設定</a>
     <a class="tool" href="#about">關於</a>
   </div>
+    <a class="tool" id="setBtn" href="#settings" aria-label="設定" title="設定"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
     <button class="tool" id="fsBtn" type="button" aria-label="全螢幕" title="全螢幕（F）" hidden style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
     <button class="tool" id="themeBtn" type="button" aria-label="切換深色模式" title="切換深色／淺色" style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
 </div></div>
@@ -2780,6 +2779,7 @@ function pSettings(){
   return `<div class="w7 sty"><a class="w7bk" href="#home">← 首頁</a>
    <header class="w7sh"><div><h2 class="hd w8ti">設定</h2></div></header>
    <div id="sy-box"></div>
+   <section><h3>問題回報</h3><p>發現資料錯誤、功能異常，或有任何建議，都可以告訴老師。</p><div class="syr"><button class="btn" type="button" data-act="report">填寫問題回報</button></div></section>
   </div>`;
 }
 function view(r){
