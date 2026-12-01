@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12020030">
+<meta name="build" content="lm12020050">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2671,15 +2671,96 @@ function pKtv(){
 }
 
 // ---- 設定頁：綁定裝置（資料同步由 sync.js 的 TGSY 負責）----
+const SYCOPY={
+"pg.title": "設定",
+"u.label": "裝置綁定",
+"u.firstT": "這是我的第一台裝置",
+"u.firstS": "之後可以用綁定碼，把其他裝置接進來。",
+"u.firstB": "建立",
+"u.codePh": "我已經有綁定碼，貼在這裡",
+"u.joinB": "綁定",
+"u.note": "綁定後，學習進度、台語戲台、冊房續讀，還有歌廳的我的最愛和播放清單，會在你的裝置之間自動同步，不用註冊帳號。",
+"p.t": "已送出加入申請",
+"p.s": "管理者同意後會自動完成。",
+"p.b": "取消申請",
+"d.label": "已綁定的裝置",
+"d.loading": "讀取中…",
+"d.admin": "管理者",
+"d.me": "這台",
+"d.seen": "上次上線 {t}",
+"d.rename": "改名",
+"d.save": "儲存",
+"d.cancel": "取消",
+"d.promote": "設為管理者",
+"d.demote": "取消管理者",
+"d.kick": "移除",
+"d.kickOk": "確定移除",
+"d.offline": "目前離線，連線後會自動同步。",
+"d.sole": "建議再指定一位管理者",
+"w.label": "等待同意",
+"w.ok": "同意",
+"w.no": "拒絕",
+"n.label": "綁定新裝置",
+"n.codeT": "綁定碼",
+"n.codeS": "在新的裝置打開街仔路，到「設定」貼上。",
+"n.show": "顯示",
+"n.copy": "複製綁定碼",
+"n.link": "複製連結",
+"n.regen": "重新產生",
+"n.regenOk": "確定重新產生",
+"n.regenNote": "舊的綁定碼會馬上失效，已經綁定的裝置不受影響。",
+"n.apvT": "新裝置加入要我同意",
+"b.label": "雲端備份",
+"b.t": "自動備份",
+"b.s": "每天一次，保留最近 7 天。",
+"b.view": "查看",
+"b.restore": "還原",
+"b.restoreOk": "確定還原",
+"b.none": "還沒有備份",
+"l.label": "其他",
+"l.t": "退出綁定",
+"l.b": "退出",
+"l.ok": "確定退出",
+"l.note": "本機的資料會保留，之後不再和其他裝置同步。",
+"f.label": "意見",
+"f.t": "問題回報",
+"f.s": "發現資料錯誤、功能異常，或有任何建議，都可以告訴老師。",
+"f.b": "填寫",
+"a.now": "剛剛",
+"a.min": "{n} 分鐘前",
+"a.hour": "{n} 小時前",
+"a.day": "{n} 天前",
+"m.created": "已綁定。要綁定其他裝置，就用下面的綁定碼。",
+"m.joined": "已綁定，資料已經合併。",
+"m.prefill": "已帶入綁定碼，按「綁定」就會加入。",
+"m.needCode": "先貼上綁定碼。",
+"m.copied": "已複製綁定碼。",
+"m.linkCopied": "已複製連結，傳到新裝置打開就會自動帶入。",
+"m.copyFail": "複製失敗，請手動選取。",
+"m.regenDone": "已重新產生，舊的綁定碼不能再用了。",
+"m.kicked": "已移除。",
+"m.restored": "已還原。",
+"m.left": "已退出綁定，本機資料保留。",
+"e.format": "綁定碼格式不對，請確認有完整貼上（20 個英數字）。",
+"e.code": "綁定碼不正確，或已經失效，請向管理者重新取得。",
+"e.perm": "目前沒有權限做這件事，請稍後再試。",
+"e.net": "連不上網路，連線後再試一次。",
+"e.sole": "你是唯一的管理者，請先指定另一位管理者再退出。",
+"e.removed": "這台裝置已被移出綁定，本機的資料還在。",
+"e.rejected": "管理者沒有同意這次加入。",
+"e.fail": "做不到，請稍後再試。",
+"s.noload": "同步功能沒有載入成功，請重新整理頁面。"
+};
 const SY=(function(){
   const $=id=>document.getElementById(id);
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ERR={format:'綁定碼格式不對，請確認有完整貼上（20 個英數字）。',code:'綁定碼不正確，或已經失效，請向管理者重新取得。','permission-denied':'目前沒有權限做這件事，請稍後再試。',unavailable:'連不上網路，連線後再試一次。',sole:'你是唯一的管理者，請先指定另一位管理者再退出。',removed:'這台裝置已被移出綁定，本機的資料還在。',rejected:'管理者沒有同意這次加入。'};
+  const C=(k,v)=>{let t=SYCOPY[k];if(t==null)t=k;if(v)for(const x in v)t=t.split('{'+x+'}').join(v[x]);return t};
+  const ERRK={format:'e.format',code:'e.code','permission-denied':'e.perm',unavailable:'e.net',sole:'e.sole',removed:'e.removed',rejected:'e.rejected'};
   let ask=null,code='',msg='',bad=false,snaps=null,editing=false,busy=false,wired=false;
   const T=()=>window.TGSY;
   const say=(t,b)=>{msg=t||'';bad=!!b;draw()};
-  const errTxt=e=>ERR[e&&e.code]||ERR[e&&e.message]||'做不到，請稍後再試。';
-  const ago=ts=>{let ms=ts&&ts.toMillis?ts.toMillis():0;if(!ms)return'';const m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<2?'剛剛':m<60?m+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
+  const errTxt=e=>C(ERRK[e&&e.code]||ERRK[e&&e.message]||'e.fail');
+  const ago=ts=>{let ms=ts&&ts.toMillis?ts.toMillis():0;if(!ms)return'';const m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<2?C('a.now'):m<60?C('a.min',{n:m}):m<1440?C('a.hour',{n:Math.round(m/60)}):C('a.day',{n:Math.round(m/1440)})};
   const day=id=>id.slice(0,4)+'/'+id.slice(4,6)+'/'+id.slice(6,8);
   const btn=(a,t,x,cls)=>`<button class="sb${cls?' '+cls:''}" type="button" data-act="${a}"${x||''}>${t}</button>`;
   const row=(t,sub,act)=>`<div class="sr"><div class="sx"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>${act?`<div class="sa">${act}</div>`:''}</div>`;
@@ -2687,50 +2768,50 @@ const SY=(function(){
   const link=c=>location.origin+location.pathname+'#settings?b='+c.replace(/-/g,'');
   function unbound(st){
     const d=busy?' disabled':'';
-    return grp('裝置綁定',row('這是我的第一台裝置','之後可以用綁定碼，把其他裝置接進來。',btn('sycreate','建立',d,'pri'))
-      +`<div class="sr"><input id="sy-in" class="syi" type="text" placeholder="我已經有綁定碼，貼在這裡" autocomplete="off" autocapitalize="off" spellcheck="false">${btn('syjoin','綁定',d,'pri')}</div>`,
-      '綁定後，學習進度、台語戲台、冊房續讀，還有歌廳的我的最愛和播放清單，會在你的裝置之間自動同步，不用註冊帳號。');
+    return grp(C('u.label'),row(C('u.firstT'),C('u.firstS'),btn('sycreate',C('u.firstB'),d,'pri'))
+      +`<div class="sr"><input id="sy-in" class="syi" type="text" placeholder="${esc(C('u.codePh'))}" autocomplete="off" autocapitalize="off" spellcheck="false">${btn('syjoin',C('u.joinB'),d,'pri')}</div>`,
+      C('u.note'));
   }
-  function pendingH(){return grp('裝置綁定',row('已送出加入申請','管理者同意後會自動完成。',btn('syleave','取消申請')))}
+  function pendingH(){return grp(C('u.label'),row(C('p.t'),C('p.s'),btn('syleave',C('p.b'))))}
   function devRow(m,st){
     const self=m.uid===st.uid,adm=m.role==='admin';
     let nm,act='';
-    if(self&&editing){nm=`<input id="sy-nm" class="syi" type="text" maxlength="30" value="${esc(m.name)}">`;act=btn('synsave','儲存','','pri')+btn('sycancel','取消')}
+    if(self&&editing){nm=`<input id="sy-nm" class="syi" type="text" maxlength="30" value="${esc(m.name)}">`;act=btn('synsave',C('d.save'),'','pri')+btn('sycancel',C('d.cancel'))}
     else{
-      nm=esc(m.name)+(adm?'<span class="syt">管理者</span>':'')+(self?'<span class="syt me">這台</span>':'');
-      if(self)act=btn('synedit','改名');
+      nm=esc(m.name)+(adm?'<span class="syt">'+C('d.admin')+'</span>':'')+(self?'<span class="syt me">'+C('d.me')+'</span>':'');
+      if(self)act=btn('synedit',C('d.rename'));
       else if(st.isAdmin){
-        if(ask&&ask.t==='kick'&&ask.u===m.uid)act=btn('syok','確定移除','','pri')+btn('sycancel','取消');
-        else act=(adm?btn('syrole','取消管理者',' data-u="'+m.uid+'" data-r="member"'):btn('syrole','設為管理者',' data-u="'+m.uid+'" data-r="admin"'))+btn('sykick','移除',' data-u="'+m.uid+'"');
+        if(ask&&ask.t==='kick'&&ask.u===m.uid)act=btn('syok',C('d.kickOk'),'','pri')+btn('sycancel',C('d.cancel'));
+        else act=(adm?btn('syrole',C('d.demote'),' data-u="'+m.uid+'" data-r="member"'):btn('syrole',C('d.promote'),' data-u="'+m.uid+'" data-r="admin"'))+btn('sykick',C('d.kick'),' data-u="'+m.uid+'"');
       }
     }
     const t=self?'':ago(m.lastSeen);
-    return `<div class="sr"><div class="sx"><b>${nm}</b>${t?`<small>上次上線 ${t}</small>`:''}</div>${act?`<div class="sa">${act}</div>`:''}</div>`;
+    return `<div class="sr"><div class="sx"><b>${nm}</b>${t?`<small>${C('d.seen',{t})}</small>`:''}</div>${act?`<div class="sa">${act}</div>`:''}</div>`;
   }
   function bound(st){
     const act=st.members.filter(m=>m.status==='active').sort((a,b)=>(a.uid===st.uid?-1:b.uid===st.uid?1:0)),pend=st.members.filter(m=>m.status==='pending');
-    const notes=[];if(st.ready&&!st.online)notes.push('目前離線，連線後會自動同步。');if(st.soleAdmin)notes.push('建議再指定一位管理者');
-    let h=grp('已綁定的裝置',st.ready?act.map(m=>devRow(m,st)).join(''):row('讀取中…'),notes.join('<br>'));
-    if(st.isAdmin&&pend.length)h+=grp('等待同意',pend.map(m=>row(esc(m.name),ago(m.joinedAt),btn('syappr','同意',' data-u="'+m.uid+'" data-ok="1"','pri')+btn('syappr','拒絕',' data-u="'+m.uid+'" data-ok="0"'))).join(''));
+    const notes=[];if(st.ready&&!st.online)notes.push(C('d.offline'));if(st.soleAdmin)notes.push(C('d.sole'));
+    let h=grp(C('d.label'),st.ready?act.map(m=>devRow(m,st)).join(''):row(C('d.loading')),notes.join('<br>'));
+    if(st.isAdmin&&pend.length)h+=grp(C('w.label'),pend.map(m=>row(esc(m.name),ago(m.joinedAt),btn('syappr',C('w.ok'),' data-u="'+m.uid+'" data-ok="1"','pri')+btn('syappr',C('w.no'),' data-u="'+m.uid+'" data-ok="0"'))).join(''));
     if(st.isAdmin){
       let r='';
       if(code){
         r+=`<div class="sr"><div class="sx"><div class="sycode">${esc(code)}</div></div></div>`;
-        r+=row('','',btn('sycopy','複製綁定碼')+btn('sylink','複製連結')+(ask&&ask.t==='regen'?btn('syok','確定重新產生','','pri')+btn('sycancel','取消'):btn('syregen','重新產生')));
-      }else r+=row('綁定碼','在新的裝置打開街仔路，到「設定」貼上。',btn('syshow','顯示'));
-      r+=row('新裝置加入要我同意','',`<button class="swt${st.approval?' on':''}" type="button" role="switch" aria-checked="${st.approval}" aria-label="新裝置加入要我同意" data-act="syapv"><i></i></button>`);
-      h+=grp('綁定新裝置',r,ask&&ask.t==='regen'?'舊的綁定碼會馬上失效，已經綁定的裝置不受影響。':'');
-      let b=row('自動備份','每天一次，保留最近 7 天。',snaps?'':btn('sysnaps','查看'));
-      if(snaps)b+=snaps.length?snaps.map(s=>row(day(s.id),'',ask&&ask.t==='restore'&&ask.id===s.id?btn('syok','確定還原','','pri')+btn('sycancel','取消'):btn('syrestore','還原',' data-id="'+s.id+'"'))).join(''):row('還沒有備份','');
-      h+=grp('雲端備份',b);
+        r+=row('','',btn('sycopy',C('n.copy'))+btn('sylink',C('n.link'))+(ask&&ask.t==='regen'?btn('syok',C('n.regenOk'),'','pri')+btn('sycancel',C('d.cancel')):btn('syregen',C('n.regen'))));
+      }else r+=row(C('n.codeT'),C('n.codeS'),btn('syshow',C('n.show')));
+      r+=row(C('n.apvT'),'',`<button class="swt${st.approval?' on':''}" type="button" role="switch" aria-checked="${st.approval}" aria-label="${esc(C('n.apvT'))}" data-act="syapv"><i></i></button>`);
+      h+=grp(C('n.label'),r,ask&&ask.t==='regen'?C('n.regenNote'):'');
+      let b=row(C('b.t'),C('b.s'),snaps?'':btn('sysnaps',C('b.view')));
+      if(snaps)b+=snaps.length?snaps.map(s=>row(day(s.id),'',ask&&ask.t==='restore'&&ask.id===s.id?btn('syok',C('b.restoreOk'),'','pri')+btn('sycancel',C('d.cancel')):btn('syrestore',C('b.restore'),' data-id="'+s.id+'"'))).join(''):row(C('b.none'),'');
+      h+=grp(C('b.label'),b);
     }
-    h+=grp('其他',row('退出綁定','',ask&&ask.t==='leave'?btn('syok','確定退出','','pri')+btn('sycancel','取消'):btn('syleave','退出')),ask&&ask.t==='leave'?'本機的資料會保留，之後不再和其他裝置同步。':'');
+    h+=grp(C('l.label'),row(C('l.t'),'',ask&&ask.t==='leave'?btn('syok',C('l.ok'),'','pri')+btn('sycancel',C('d.cancel')):btn('syleave',C('l.b'))),ask&&ask.t==='leave'?C('l.note'):'');
     return h;
   }
   function html(){
-    const t=T();if(!t)return '<p class="sn">同步功能沒有載入成功，請重新整理頁面。</p>';
+    const t=T();if(!t)return '<p class="sn">'+C('s.noload')+'</p>';
     const st=t.state();
-    if(!st.bound&&st.error==='removed'&&!msg){msg=ERR.removed}
+    if(!st.bound&&st.error==='removed'&&!msg){msg=C('e.removed')}
     const h=!st.bound?unbound(st):st.pending?pendingH():bound(st);
     return h+`<p class="msg${bad?' bad':''}" id="sy-msg" role="status" aria-live="polite">${esc(msg)}</p>`;
   }
@@ -2739,15 +2820,15 @@ const SY=(function(){
   function mount(){
     if(T()&&!wired){wired=true;T().on(()=>{if(document.getElementById('sy-box'))draw()})}
     const b=$('sy-box');if(!b)return;b.innerHTML=html();
-    const t=T();if(t&&window.__syncIn){const x=$('sy-in');if(x&&!t.bound()){x.value=window.__syncIn;say('已帶入綁定碼，按「綁定這台裝置」就會加入。')}window.__syncIn=''}
+    const t=T();if(t&&window.__syncIn){const x=$('sy-in');if(x&&!t.bound()){x.value=window.__syncIn;say(C('m.prefill'))}window.__syncIn=''}
   }
   async function run(fn,ok){busy=true;draw();try{const r=await fn();msg=ok||'';bad=false;busy=false;draw();return r}catch(e){busy=false;msg=errTxt(e);bad=true;draw()}}
   async function act(a,el){
     const t=T();if(!t)return;const d=el&&el.dataset||{};
-    if(a==='sycreate'){const c=await run(()=>t.create(),'已綁定。要綁定其他裝置，就用下面的綁定碼。');if(c)code=c;return}
-    if(a==='syjoin'){const v=($('sy-in')||{}).value||'';if(!v.trim()){say('先貼上綁定碼。',1);return}const r=await run(()=>t.join(v),'');if(r==='ok')say('已綁定，資料已經合併。');else if(r==='pending')say('');return}
+    if(a==='sycreate'){const c=await run(()=>t.create(),C('m.created'));if(c)code=c;return}
+    if(a==='syjoin'){const v=($('sy-in')||{}).value||'';if(!v.trim()){say(C('m.needCode'),1);return}const r=await run(()=>t.join(v),'');if(r==='ok')say(C('m.joined'));else if(r==='pending')say('');return}
     if(a==='syshow'){try{code=await t.getCode();draw()}catch(e){say(errTxt(e),1)}return}
-    if(a==='sycopy'||a==='sylink'){const x=a==='sycopy'?code:link(code);try{await navigator.clipboard.writeText(x);say(a==='sycopy'?'已複製綁定碼。':'已複製連結，傳到新裝置打開就會自動帶入。')}catch(e){say('複製失敗，請手動選取。',1)}return}
+    if(a==='sycopy'||a==='sylink'){const x=a==='sycopy'?code:link(code);try{await navigator.clipboard.writeText(x);say(a==='sycopy'?C('m.copied'):C('m.linkCopied'))}catch(e){say(C('m.copyFail'),1)}return}
     if(a==='syregen'){ask={t:'regen'};draw();return}
     if(a==='sykick'){ask={t:'kick',u:d.u};draw();return}
     if(a==='syrestore'){ask={t:'restore',id:d.id};draw();return}
@@ -2755,10 +2836,10 @@ const SY=(function(){
     if(a==='sycancel'){ask=null;editing=false;draw();return}
     if(a==='syok'){
       const k=ask;ask=null;if(!k){draw();return}
-      if(k.t==='regen'){const c=await run(()=>t.regen(),'');if(c){code=c;say('已重新產生，舊的綁定碼不能再用了。')}}
-      else if(k.t==='kick')await run(()=>t.kick(k.u),'已移除。');
-      else if(k.t==='restore')await run(()=>t.restore(k.id),'已還原。');
-      else if(k.t==='leave')await run(()=>t.leave(),'已退出綁定，本機資料保留。');
+      if(k.t==='regen'){const c=await run(()=>t.regen(),'');if(c){code=c;say(C('m.regenDone'))}}
+      else if(k.t==='kick')await run(()=>t.kick(k.u),C('m.kicked'));
+      else if(k.t==='restore')await run(()=>t.restore(k.id),C('m.restored'));
+      else if(k.t==='leave')await run(()=>t.leave(),C('m.left'));
       return;
     }
     if(a==='syrole'){await run(()=>t.setRole(d.u,d.r),'');return}
@@ -2768,14 +2849,14 @@ const SY=(function(){
     if(a==='synedit'){editing=true;draw();const x=$('sy-nm');if(x){x.focus();x.select()}return}
     if(a==='synsave'){const v=($('sy-nm')||{}).value||'';editing=false;await run(()=>t.rename(v),'');return}
   }
-  return{act,mount};
+  return{act,mount,C};
 })();
 function pSettings(){
   setTimeout(()=>SY.mount(),0);
   return `<div class="w7 sty">
-   <header class="w7sh"><div><h2 class="hd w8ti">設定</h2></div></header>
+   <header class="w7sh"><div><h2 class="hd w8ti">${SY.C('pg.title')}</h2></div></header>
    <div id="sy-box"></div>
-   <div class="sg">意見</div><div class="sc"><div class="sr"><div class="sx"><b>問題回報</b><small>發現資料錯誤、功能異常，或有任何建議，都可以告訴老師。</small></div><div class="sa"><button class="sb" type="button" data-act="report">填寫</button></div></div></div>
+   <div class="sg">${SY.C('f.label')}</div><div class="sc"><div class="sr"><div class="sx"><b>${SY.C('f.t')}</b><small>${SY.C('f.s')}</small></div><div class="sa"><button class="sb" type="button" data-act="report">${SY.C('f.b')}</button></div></div></div>
   </div>`;
 }
 function view(r){
