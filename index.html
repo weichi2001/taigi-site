@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm11302236">
+<meta name="build" content="lm12011700">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -594,6 +594,12 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .w7c .ct{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.05em;color:var(--ink2)}
 .w7c .dn{color:var(--gd);font-weight:700}
 
+.sty{max-width:680px}.sty section{margin:22px 0;padding:20px 22px;border:1px solid var(--line);border-radius:16px}
+.sty h3{margin:0 0 8px;font-size:18px}.sty p{color:var(--ink2);line-height:1.75;font-size:14.5px;margin:6px 0 12px}
+.sty label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px;cursor:pointer}.sty label input{margin-top:5px;flex:none}
+.sty textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:transparent;color:var(--ink);resize:vertical;word-break:break-all}
+.sty .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.sty ul{margin:0 0 4px;padding-left:20px;line-height:1.8;font-size:14.5px}
+.sty .msg{min-height:1.5em;font-size:14px;color:var(--accent);margin:4px 2px}
 .w7bk{display:inline-block;padding:6px 0;margin-top:4px;color:var(--ink);text-decoration:none;font-size:15px}.w7bk:hover{color:var(--accent)}
 .w7sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:10px 0 18px}
 .w7sh small{display:block;margin-top:14px;font-family:"GenRyu Lat",Huninn,sans-serif;font-size:15px;letter-spacing:.22em;color:var(--gd)}
@@ -1455,6 +1461,7 @@ setTimeout(fin,4500)})()</script>
   <a class="logo hd" href="#home">街仔<b>路</b><span class="lp">Ke-á-<b>lōo</b></span></a>
   <div class="tools">
     <button class="tool" id="rpBtn" type="button" data-act="report">問題回報</button>
+    <a class="tool" href="#settings">設定</a>
     <a class="tool" href="#about">關於</a>
   </div>
     <button class="tool" id="fsBtn" type="button" aria-label="全螢幕" title="全螢幕（F）" hidden style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
@@ -2637,7 +2644,7 @@ document.addEventListener('touchend',e=>{
 },{passive:true});
 
 // ---- 路由 ----
-const cur=()=>location.hash.slice(1)||'home';
+const cur=()=>{let h=location.hash.slice(1)||'home';if(h.indexOf('settings?c=')===0){window.__syncIn=decodeURIComponent(h.slice(11));try{history.replaceState(null,'','#settings')}catch(e){}h='settings'}return h};
 function enter(r){
   S.an.sheet=null;S.an.view=null;S.open=new Set();S.mode='list';S.fl=null;S.qz=null;
   if(r==='review'){const b=D.filter(o=>get(o.n)==2);S.fl=b.length?{q:shuffle(b),i:0,side:0,dir:'h2w',ok:0,bad:0,src:b}:null}
@@ -2647,10 +2654,97 @@ function pKtv(){
   setTimeout(()=>{const f=document.getElementById('ktvF');if(f){const w=f.parentNode,ok=()=>w.classList.add('ok'),fit=()=>{const H=document.documentElement;if(document.body.dataset.r!=='ktv'){H.classList.remove('ktvAbs','ktvFs');return}try{const ios=navigator.standalone===true;if(ios||matchMedia('(display-mode:standalone)').matches){const sh=!ios?innerHeight:innerWidth>innerHeight?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);H.style.setProperty('--ktvh',sh+'px');H.classList.add('ktvAbs')}if(!ios){const z=document.createElement('div');z.style.cssText='position:fixed;left:0;bottom:0;width:0;height:0;visibility:hidden';document.body.appendChild(z);const gap=Math.round(z.getBoundingClientRect().bottom-innerHeight);z.remove();H.style.setProperty('--ktvpb',(gap>0&&gap<200?gap:0)+'px')}const p=document.createElement('div');p.style.cssText='position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden';document.body.appendChild(p);const sab=p.offsetHeight;p.remove();const q=document.createElement('div');q.style.cssText='position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden';document.body.appendChild(q);const sat=q.offsetHeight;q.remove();const side=k=>{const e=document.createElement('div');e.style.cssText='position:fixed;top:0;'+k+':0;width:env(safe-area-inset-'+k+',0px);height:0;visibility:hidden';document.body.appendChild(e);const v=e.offsetWidth;e.remove();return v};f.contentWindow.postMessage({ktvInsets:{bottom:sab,top:sat,left:side('left'),right:side('right')}},'*')}catch(e){}};addEventListener('hashchange',fit);addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data&&typeof e.data.ktvFs==='boolean')document.documentElement.classList.toggle('ktvFs',e.data.ktvFs)});fit();[300,1000,2500].forEach(t=>setTimeout(fit,t));addEventListener('resize',fit);addEventListener('orientationchange',fit);(()=>{const B='https://weichi2001.github.io/taigi-ktv/';let go=false;const set=v=>{if(go)return;go=true;f.src=B+'?student&v='+encodeURIComponent(v||'20261128b')};const ac=new AbortController();setTimeout(()=>ac.abort(),2500);fetch(B+'ver.txt?'+Date.now(),{cache:'no-store',signal:ac.signal}).then(r=>r.ok?r.text():'').then(v=>set((v||'').trim())).catch(()=>set(''))})();f.addEventListener('load',()=>{try{f.focus()}catch(e){};fit();setTimeout(fit,500);setTimeout(ok,250)});setTimeout(ok,6000)}},0);
   return `<div class="ktvw"><div class="ktvl"><div style="text-align:center"><div class="sp-logo">街仔<b>路</b></div><i class="sp-bar"></i></div></div><iframe id="ktvF" class="ktvf" title="台語歌廳" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write; display-capture" allowfullscreen></iframe></div>`;
 }
+
+// ---- 設定頁：同步（把這台裝置的進度、歌廳清單搬到另一台；不用帳號，資料只在你自己手上）----
+const SYK={k:['taigi-ktv-fav','taigi-ktv-pl','taigi-ktv-recent'],s:['tg700','tg700last','tgani','tgep','tgbk']};
+const SYALL=SYK.k.concat(SYK.s);
+const SY=(function(){
+  const $=id=>document.getElementById(id);
+  const b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  const unb64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+  const P=x=>{try{return JSON.parse(x)}catch(e){return null}};
+  const msg=(t,bad)=>{const m=$('sy-msg');if(m){m.textContent=t||'';m.style.color=bad?'#c0392b':''}};
+  async function pack(groups){
+    const d={};groups.forEach(g=>SYK[g].forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)d[k]=v}catch(e){}}));
+    const u=new TextEncoder().encode(JSON.stringify({v:1,t:Date.now(),d}));
+    if(window.CompressionStream){const z=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return'TG1-'+b64(z)}
+    return'TG0-'+b64(u);
+  }
+  async function unpack(code){
+    const m=/^TG([01])-([A-Za-z0-9_-]+)$/.exec(String(code||'').replace(/\s+/g,''));if(!m)throw new Error('format');
+    let u=unb64(m[2]);
+    if(m[1]==='1'){if(!window.DecompressionStream)throw new Error('nodecomp');u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+    const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.v!==1||!o.d||typeof o.d!=='object')throw new Error('format');
+    const d={};SYALL.forEach(k=>{if(typeof o.d[k]==='string'&&P(o.d[k])!==null)d[k]=o.d[k]});
+    return d;
+  }
+  function merge(key,loc,inc){
+    const a=loc==null?null:P(loc),b=P(inc);if(b==null)return loc;if(a==null)return inc;
+    try{
+      if(key==='taigi-ktv-fav')return JSON.stringify([...new Set([...a,...b])]);
+      if(key==='taigi-ktv-recent'){const r=[...a];b.forEach(k=>{if(!r.includes(k))r.push(k)});return JSON.stringify(r.slice(0,12))}
+      if(key==='taigi-ktv-pl'){const m=new Map(a.map(p=>[p.id,p]));b.forEach(p=>{const q=m.get(p.id);if(!q)a.push(p);else(p.keys||[]).forEach(k=>{if(!q.keys.includes(k))q.keys.push(k)})});return JSON.stringify(a)}
+      if(key==='tgep'){const r=Object.assign({},a);for(const id in b){const x=r[id];if(!x)r[id]=b[id];else r[id]=Object.assign({},x,b[id],{w:[...new Set([...(x.w||[]),...(b[id].w||[])])]})}return JSON.stringify(r)}
+      if(key==='tg700'||key==='tgani')return JSON.stringify(Object.assign({},a,b));
+    }catch(e){}
+    return inc;
+  }
+  const cnt=(d,k)=>{const v=P(d[k]);return Array.isArray(v)?v.length:v&&typeof v==='object'?Object.keys(v).length:0};
+  const sum=d=>{const o=[];if('taigi-ktv-fav'in d)o.push('歌廳我的最愛 '+cnt(d,'taigi-ktv-fav')+' 首');if('taigi-ktv-pl'in d)o.push('播放清單 '+cnt(d,'taigi-ktv-pl')+' 個');if('taigi-ktv-recent'in d)o.push('最近播放');if('tg700'in d)o.push('700 字進度 '+cnt(d,'tg700')+' 字');if('tgani'in d)o.push('台語戲台收藏／進度 '+cnt(d,'tgani')+' 部');if('tgep'in d)o.push('戲台觀看紀錄');if('tgbk'in d)o.push('冊房續讀位置');return o};
+  let pend=null;
+  async function review(){
+    const t=$('sy-in');if(!t)return;pend=null;$('sy-sum').hidden=true;
+    if(!t.value.trim()){msg('先貼上同步碼。',1);return}
+    try{pend=await unpack(t.value)}catch(e){msg(e.message==='nodecomp'?'這個瀏覽器版本太舊，讀不了壓縮過的同步碼。請更新瀏覽器，或在另一台重新產生。':'同步碼看起來不對，請確認有完整複製（開頭是 TG1-）。',1);return}
+    const s=sum(pend);if(!s.length){msg('這組同步碼裡沒有可匯入的資料。',1);pend=null;return}
+    $('sy-sl').innerHTML=s.map(x=>'<li>'+x+'</li>').join('');$('sy-sum').hidden=false;msg('');
+  }
+  function apply(){
+    if(!pend)return;
+    Object.keys(pend).forEach(k=>{try{let loc=localStorage.getItem(k);localStorage.setItem(k,merge(k,loc,pend[k]))}catch(e){}});
+    pend=null;$('sy-sum').hidden=true;$('sy-in').value='';msg('已合併完成，正在重新載入…');setTimeout(()=>location.reload(),900);
+  }
+  async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=$('sy-code');if(!a)return false;a.removeAttribute('readonly');a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.setAttribute('readonly','');return ok}}
+  async function act(a){
+    if(a==='syexp'){
+      const g=[];if($('sy-k')&&$('sy-k').checked)g.push('k');if($('sy-s')&&$('sy-s').checked)g.push('s');
+      if(!g.length){msg('至少勾一項。',1);return}
+      const c=await pack(g);$('sy-code').value=c;$('sy-out').hidden=false;msg('同步碼已產生（'+c.length+' 字元）。到另一台裝置貼上，或複製連結傳過去。');return;
+    }
+    if(a==='sycopy'){const c=$('sy-code').value;if(!c)return;msg(await copy(c)?'已複製同步碼。':'複製失敗，請長按文字框手動複製。',0);return}
+    if(a==='sylink'){const c=$('sy-code').value;if(!c)return;const u=location.origin+location.pathname+'#settings?c='+c;msg(await copy(u)?'已複製連結，傳給自己再開啟就會自動帶入。':'複製失敗。',0);const x=$('sy-code');return}
+    if(a==='syimp'){review();return}
+    if(a==='syok'){apply();return}
+    if(a==='sycancel'){pend=null;$('sy-sum').hidden=true;msg('');return}
+  }
+  return{act,review};
+})();
+function pSettings(){
+  setTimeout(()=>{const t=document.getElementById('sy-in');if(t&&window.__syncIn){t.value=window.__syncIn;window.__syncIn='';SY.review()}},0);
+  return `<div class="w7 sty"><a class="w7bk" href="#home">← 首頁</a>
+   <header class="w7sh"><div><h2 class="hd w8ti">設定</h2></div></header>
+   <section><h3>同步到另一台裝置</h3>
+    <p>這個網站不用註冊帳號，進度和歌廳清單都存在你自己的瀏覽器裡。換手機或換電腦時，可以在這裡產生同步碼，到另一台貼上就能接續。</p>
+    <label><input type="checkbox" id="sy-k" checked><span>歌廳：我的最愛、播放清單、最近播放</span></label>
+    <label><input type="checkbox" id="sy-s" checked><span>街仔路：700 字進度、台語戲台、冊房續讀</span></label>
+    <div class="row"><button class="btn pri" type="button" data-act="syexp">產生同步碼</button></div>
+    <div id="sy-out" hidden><textarea id="sy-code" readonly rows="4" spellcheck="false"></textarea>
+     <div class="row"><button class="btn" type="button" data-act="sycopy">複製同步碼</button><button class="btn" type="button" data-act="sylink">複製連結</button></div></div>
+   </section>
+   <section><h3>從另一台裝置匯入</h3>
+    <p>貼上同步碼後按「匯入」。兩邊的資料會合併：本機有、對方沒有的會保留，同一項不一樣時以匯入的為準。</p>
+    <textarea id="sy-in" rows="3" placeholder="貼上同步碼（TG1- 開頭）" spellcheck="false"></textarea>
+    <div class="row"><button class="btn pri" type="button" data-act="syimp">匯入</button></div>
+    <div id="sy-sum" hidden><p style="margin-bottom:6px">將合併以下資料：</p><ul id="sy-sl"></ul><div class="row"><button class="btn pri" type="button" data-act="syok">確定合併</button><button class="btn" type="button" data-act="sycancel">取消</button></div></div>
+   </section>
+   <p class="msg" id="sy-msg" role="status" aria-live="polite"></p>
+  </div>`;
+}
 function view(r){
   if(r==='dictwin')return '';
   if(r==='books'||r.startsWith('books/'))return pBooks(r);
   if(r==='about')return pAbout();
+  if(r==='settings')return pSettings();
   if(r==='start')return pStart();
   if(r==='learn')return pLearn();
   if(r==='exam')return pExam();
@@ -2727,6 +2821,7 @@ $('#app').addEventListener('input',e=>{
 $('#app').addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act;
+  if(a.indexOf('sy')===0&&window.SY){e.preventDefault();SY.act(a);return}
   if(a==='dict')return; // 由全站監聽處理
   if(a==='say'){e.stopPropagation();sayWord(+el.dataset.n);return}
   if(a==='asheet'){S.an.sheet=+el.dataset.i;S.an.ss=null;S.an.rev=false;render(true);return}
