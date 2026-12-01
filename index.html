@@ -2821,7 +2821,7 @@ $('#app').addEventListener('input',e=>{
 $('#app').addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act;
-  if(a.indexOf('sy')===0&&window.SY){e.preventDefault();SY.act(a);return}
+  if(a.indexOf('sy')===0&&typeof SY!=='undefined'){e.preventDefault();SY.act(a);return}
   if(a==='dict')return; // 由全站監聽處理
   if(a==='say'){e.stopPropagation();sayWord(+el.dataset.n);return}
   if(a==='asheet'){S.an.sheet=+el.dataset.i;S.an.ss=null;S.an.rev=false;render(true);return}
