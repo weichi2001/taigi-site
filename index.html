@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12011930">
+<meta name="build" content="lm12012000">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -603,7 +603,7 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .sty .syi{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:transparent;color:var(--ink)}
 .sty .syd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}.sty .syd:first-of-type{border-top:0}
 .sty .syn{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 160px}.sty .syn small{color:var(--ink2);font-size:13px}.sty .syd .syr{margin-top:0}
-.sty .syt{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--ink2);font-weight:400}.sty .syt.me{color:var(--accent);border-color:var(--accent)}
+.sty .syt{display:inline-block;margin-left:8px;vertical-align:1px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--ink2);font-weight:400}.sty .syt.me{color:var(--accent);border-color:var(--accent)}
 .sty .sycode{font:600 20px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;word-break:break-all;margin:6px 0;user-select:all}
 .sty .syh{color:var(--ink2);font-size:14px;margin:8px 0 0}.sty .msg.bad{color:#c0392b}
 .sty .msg{min-height:1.5em;font-size:14px;color:var(--accent);margin:4px 2px}
@@ -2697,7 +2697,7 @@ const SY=(function(){
     const self=m.uid===st.uid,adm=m.role==='admin';
     let h=`<div class="syd"><div class="syn">`;
     if(self&&editing)h+=`<input id="sy-nm" class="syi" type="text" maxlength="30" value="${esc(m.name)}">`;
-    else h+=`<b>${esc(m.name)}</b>${adm?'<span class="syt">管理者</span>':''}${self?'<span class="syt me">這台</span>':''}`;
+    else h+=`<div><b>${esc(m.name)}</b>${adm?'<span class="syt">管理者</span>':''}${self?'<span class="syt me">這台</span>':''}</div>`;
     const t=self?'':ago(m.lastSeen);if(t)h+=`<small>上次上線 ${t}</small>`;
     h+=`</div><div class="syr">`;
     if(self){h+=editing?btn('synsave','儲存','','pri')+btn('sycancel','取消'):btn('synedit','改名')}
