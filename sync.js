@@ -403,7 +403,10 @@
         else m[i] = { t: x.t, v: x.v };
       }
     });
-    Object.keys(KEYS).forEach(function (k) { project(k); });
+    Object.keys(KEYS).forEach(function (k) {
+      var m = META[k] || {}; for (var i in m) if (m[i].t === 1) m[i].t = now;   // 本機獨有的項目，以加入當下的時間補上去
+      project(k);
+    });
     S.pending = false; delete S.pending; saveS();
     await startEngine();
     try { if (TGSY.onChange) TGSY.onChange('*'); } catch (e) { }
