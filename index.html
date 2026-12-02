@@ -8,8 +8,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021110">
+<meta name="build" content="lm12021620">
 <script src="sync.js?v=3"></script>
+<script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if(navigator.standalone===true)document.documentElement.classList.add('ios-sa')</script>
@@ -1466,6 +1468,35 @@ body.mini-on #svw .svx{display:none}
 @media(min-width:800px){body.mini-on #svw{padding-right:440px}}
 @media(prefers-reduced-motion:reduce){#svBtn,#svw,#svw .svm{transition:none}}
 </style>
+<style id="motion">
+/* 動畫層：html.noanim（設定裡關閉動畫）時全部停用 */
+@keyframes mfade{from{opacity:0}}
+@keyframes mrise{from{opacity:0;transform:translateY(14px)}}
+@keyframes mpop{from{opacity:0;transform:scale(.95) translateY(10px)}}
+@keyframes msheet{from{transform:translateY(46px);opacity:.5}}
+@keyframes mheart{0%{transform:scale(.6)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+html{scroll-behavior:smooth}
+.abtn,.sty .sb,.tool{transition:transform .16s cubic-bezier(.22,1,.36,1),filter .2s,background-color .2s,border-color .2s}
+.abtn:hover{filter:brightness(1.08)}
+.abtn:active,.sty .sb:active,.tool:active,.feat:active,.pst:active{transform:scale(.97)}
+.feat,.pst{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .2s}
+.sheetbg{animation:mfade .22s ease both}.sheet{animation:msheet .34s cubic-bezier(.22,1,.36,1) both}
+@media(min-width:700px){.sheet{animation-name:mpop}}
+.vw .vbox{animation:mpop .3s cubic-bezier(.22,1,.36,1) both}
+#app.pgin .feat,#app.pgin .pst,#app.pgin .card,#app.pgin .bk-c,#app.pgin .w7sh,#app.pgin .sc{animation:mrise .5s cubic-bezier(.22,1,.36,1) both}
+#app.pgin>*:nth-child(2) .feat,#app.pgin .feat:nth-of-type(2),#app.pgin .pst:nth-of-type(2){animation-delay:.05s}
+#app.pgin .feat:nth-of-type(3),#app.pgin .pst:nth-of-type(3),#app.pgin .card:nth-of-type(3){animation-delay:.1s}
+#app.pgin .feat:nth-of-type(4),#app.pgin .pst:nth-of-type(4),#app.pgin .card:nth-of-type(4){animation-delay:.15s}
+#app.pgin .feat:nth-of-type(n+5),#app.pgin .pst:nth-of-type(n+5),#app.pgin .card:nth-of-type(n+5){animation-delay:.2s}
+#app img{animation:mfade .45s ease both}
+.sty .swt i{transition:left .22s cubic-bezier(.22,1,.36,1),transform .2s}
+.sty .swt:active i{transform:scaleX(1.12)}
+#sy-msg:not(:empty){animation:mrise .3s ease both}
+
+/* 關閉動畫 */
+html.noanim *,html.noanim *::before,html.noanim *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.noanim #splash,html.noanim #splash .sp-logo,html.noanim #splash .sp-bar::after,html.noanim html.sp-out #app,html.noanim html.sp-out .top{animation:none!important;transition:none!important}html.noanim .ktvl .sp-logo,html.noanim .ktvl .sp-bar::after{animation:none}html.noanim #fab,html.noanim #mini,html.noanim #mini .mr{transition:none!important;animation:none!important}html.noanim .mr .sx{transition:none}html.noanim .w7fc,html.noanim .w7fb,html.noanim .w7fc.fi{animation:none}html.noanim .w7fc.fo{transition:none}html.noanim .w8s{animation:none}html.noanim #app.pgin,html.noanim #app.pgout{animation:none}html.noanim .lg-st *,html.noanim .lg-cap li{animation:none!important}html.noanim .lg-s1,html.noanim .lg-t2 .gd-tx span:nth-child(2){opacity:0}html.noanim .lg-s4{opacity:1}html.noanim .lg-s1{opacity:0}html.noanim .lg-co{opacity:1}html.noanim .lg-cap li{opacity:1}html.noanim .lg-cu{opacity:0}html.noanim .lm-an *,html.noanim .lm-cap li{animation:none!important}html.noanim .lm-sh{transform:none}html.noanim .lm-s2,html.noanim .lm-s3{opacity:0}html.noanim .lm-s4{opacity:1}html.noanim .lm-co{opacity:1}html.noanim .lm-cu{opacity:0}html.noanim .lm-cap li{opacity:1}html.noanim .lm-bar .u span:nth-child(2){opacity:0}html.noanim .lm-bar .u span:nth-child(1){opacity:1}html.noanim .lm-em{width:44cqw}html.noanim .gd-st *,html.noanim .gd-cap li{animation:none!important}html.noanim .gd-p1{flex-basis:55%}html.noanim .gd-p2{opacity:1}html.noanim .gd-pk{opacity:0}html.noanim .gd-dk{opacity:1}html.noanim .gd-cap li{opacity:1}html.noanim .bk-mode::before,html.noanim .bk-dw,html.noanim .bk-drawer{transition:none!important}html.noanim .bk-rd[data-in]>*{animation:none}html.noanim .bkb,html.noanim .bk-arr.r,html.noanim .bk-rd.ah .bk-bar,html.noanim .bk-rd.ah .bk-foot{transition:none!important}html.noanim #svBtn,html.noanim #svw,html.noanim #svw .svm{transition:none}html.noanim #tgt .pm *{animation:none!important}html.noanim #tgt .pm .sh,html.noanim #tgt .pm .mn{opacity:1}html.noanim #tgt .pa *{animation:none!important}html.noanim #tgt .pa .p1,html.noanim #tgt .pa .g1{opacity:1}html.noanim #tgt .pa .fg{display:none}html.noanim #tgt .pi *{animation:none!important}html.noanim #tgt .pi .sh{opacity:1}html.noanim #tgt .hole,html.noanim #tgt .tc{transition:none}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-logo">街仔<b>路</b></div><small>Ke-á-lōo</small><i class="sp-bar"></i></div></div>
@@ -2860,11 +2891,14 @@ const SY=(function(){
   }
   return{act,mount,C};
 })();
+function animSync(){const sw=document.getElementById('anim-sw');if(!sw)return;const on=window.TGANIM?TGANIM.on():true;sw.classList.toggle('on',on);sw.setAttribute('aria-checked',on)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=anim]');if(!b)return;e.preventDefault();window.TGANIM&&TGANIM.set(!TGANIM.on());animSync()});
 function pSettings(){
-  setTimeout(()=>SY.mount(),0);
+  setTimeout(()=>{SY.mount();animSync()},0);
   return `<div class="w7 sty">
    <header class="w7sh"><div><h2 class="hd w8ti">${SY.C('pg.title')}</h2></div></header>
    <div id="sy-box"></div>
+   <div class="sg">外觀</div><div class="sc"><div class="sr"><div class="sx"><b>動畫效果</b><small>頁面切換、卡片與視窗的動態效果；關閉後畫面會更簡潔</small></div><div class="sa"><button class="swt" id="anim-sw" type="button" role="switch" aria-checked="true" aria-label="動畫效果" data-act="anim"><i></i></button></div></div></div>
    <div class="sg">${SY.C('f.label')}</div><div class="sc"><div class="sr"><div class="sx"><b>${SY.C('f.t')}</b><small>${SY.C('f.s')}</small></div><div class="sa"><button class="sb" type="button" data-act="report">${SY.C('f.b')}</button></div></div></div>
   </div>`;
 }
@@ -3579,7 +3613,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.clos
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);
   fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store',signal:ac.signal}).then(r=>r.ok?r.text():'').then(h=>{
     clearTimeout(to);
-    const m=/<meta name="build" content="lm12021110"]+)"/.exec(h);if(!m||m[1]===mine)return;
+    const m=/<meta name="build" content="([^"]+)"/.exec(h);if(!m||m[1]===mine)return;
     let tried='';try{tried=sessionStorage.getItem('tg-reloaded')||''}catch(e){}
     if(tried===m[1])return;                       // 同一版只重新載入一次，避免卡在快取時一直重載
     try{sessionStorage.setItem('tg-reloaded',m[1])}catch(e){}
