@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021700">
+<meta name="build" content="lm12021712">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -2340,7 +2340,7 @@ async function ebsLoad(){if(!EBS.d){try{const r=await fetch('ebs.json');EBS.d=r.
 const EBP=["#27474a|#102426", "#5a2a36|#27121a", "#2a3459|#12172b", "#46472a|#1e1f10", "#3d2d4e|#1a1224", "#1f4036|#0c1c17", "#364859|#161f28", "#5a4630|#251c10"].map(x=>x.split('|')),ebsClr=t=>{let h=5381;for(const c of t)h=(h*33+c.charCodeAt(0))>>>0;const p=EBP[h%EBP.length];return `--c1:${p[0]};--c2:${p[1]}`};
 // 書名在破折號、冒號等自然停頓處才換行，避免一個字單獨掉到下一行
 const ebsT=t=>String(t||'').replace(/(——|－|—|：|︰|:|、|，|,)/g,'$1\u0001').split('\u0001').filter(Boolean).map(x=>`<span class="tk">${esc(x)}</span>`).join('');
-const ebsCard=(b,lg)=>`<a class="bk-c eb" style="${ebsClr(b[2])}" href="${ebsUrl(b[1])}" data-id="${b[1]}" data-t="${esc(b[2])}" target="_blank" rel="noopener"><div class="bk-cv"><span class="eb-f">${esc(b[2])}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"></div>${lg?'<i class="lg"></i>':''}<b>${ebsT(b[2])}</b><small>${esc(b[3])}${b[3]?'・':''}${EBC[b[0]]}</small></a>`;
+const ebsCard=(b,lg)=>`<a class="bk-c eb" style="${ebsClr(b[2])}" href="${ebsUrl(b[1])}" data-id="${b[1]}" data-t="${esc(b[2])}" target="_blank" rel="noopener"><div class="bk-cv"><span class="eb-f">${esc(b[2])}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"></div>${lg?'<i class="lg"></i>':''}<b>${esc(b[2])}</b><small>${esc(b[3])}${b[3]?'・':''}${EBC[b[0]]}</small></a>`;
 async function ebsFill(){const el=document.getElementById('eb-shelf');if(!el&&!document.getElementById('bkp')&&!document.getElementById('bkh-r'))return;const d=await ebsLoad();if(!d.length)return;ebsHero(d);ebsTile(d);const pick=[...d.filter(x=>x[0]==='P'),...d.filter(x=>x[0]==='C'),...d.filter(x=>x[0]==='B').slice(0,9)];if(el)el.innerHTML=pick.map(b=>ebsCard(b,1)).join('')+`<a class="bk-c mo" href="#books/ebs"><div class="bk-cv">全部 ${d.length} 本</div></a>`}
 const ebsDay=()=>Math.floor((Date.now()+288e5)/864e5);
 const EBS_PIN='';
