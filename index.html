@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12020907">
+<meta name="build" content="lm12020925">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -610,6 +610,7 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .sty .swt{width:46px;height:28px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;padding:0;flex:none;transition:background .2s}.sty .swt i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.sty .swt.on{background:var(--accent)}.sty .swt.on i{transform:translateX(18px)}
 .sty .msg{min-height:1.5em;font-size:14px;color:var(--accent);margin:12px 8px 0}.sty .msg.bad{color:#c0392b}
 body[data-r=settings] #app{min-height:calc(100vh + 8px)}@supports(height:100lvh){body[data-r=settings] #app{min-height:calc(100lvh + 8px)}}
+html:has(body[data-r=home]){touch-action:pan-x pan-y}body[data-r=home],body[data-r=home] *{touch-action:pan-x pan-y}
 .top .tool.on{border-color:var(--accent);color:var(--accent)}
 .w7bk{display:inline-block;padding:6px 0;margin-top:4px;color:var(--ink);text-decoration:none;font-size:15px}.w7bk:hover{color:var(--accent)}
 .w7sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:10px 0 18px}
@@ -3561,6 +3562,9 @@ if(window.__tgReady)window.__tgReady();
   sync();
 })();
 
+// 首頁不給手指縮放（其他頁面不受影響，例如冊房閱讀自己有放大功能）
+['gesturestart','gesturechange'].forEach(k=>document.addEventListener(k,e=>{if(document.body.dataset.r==='home')e.preventDefault()},{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&document.body.dataset.r==='home')e.preventDefault()},{passive:false});
 // ---- 打開時檢查有沒有新版：只在剛打開的幾秒內檢查，有新版就顯示「更新中…」並重新載入一次（使用中不會被打斷）----
 (function(){
   const mine=(document.querySelector('meta[name=build]')||{}).content;
