@@ -2,13 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f4e8d6">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12020925">
+<meta name="build" content="lm12020930">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3562,9 +3562,9 @@ if(window.__tgReady)window.__tgReady();
   sync();
 })();
 
-// 首頁不給手指縮放（其他頁面不受影響，例如冊房閱讀自己有放大功能）
-['gesturestart','gesturechange'].forEach(k=>document.addEventListener(k,e=>{if(document.body.dataset.r==='home')e.preventDefault()},{passive:false}));
-document.addEventListener('touchmove',e=>{if(e.touches.length>1&&document.body.dataset.r==='home')e.preventDefault()},{passive:false});
+// 整個介面不給手指縮放（冊房閱讀器自己有放大功能，不受影響）
+['gesturestart','gesturechange'].forEach(k=>document.addEventListener(k,e=>{if(!e.target.closest||!e.target.closest('.bk-stage'))e.preventDefault()},{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest('.bk-stage')))e.preventDefault()},{passive:false});
 // ---- 打開時檢查有沒有新版：只在剛打開的幾秒內檢查，有新版就顯示「更新中…」並重新載入一次（使用中不會被打斷）----
 (function(){
   const mine=(document.querySelector('meta[name=build]')||{}).content;
