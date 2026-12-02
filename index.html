@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021620">
+<meta name="build" content="lm12021626">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -3473,6 +3473,10 @@ window.addEventListener('hashchange',svClose);
     }
   };
   document.addEventListener('selectionchange',()=>{clearTimeout(t);t=setTimeout(upd,260)});
+  // 換頁或內容被換掉時，收起「查詢」鈕並清掉選取
+  const gone=()=>{clearTimeout(t);hide();try{getSelection().removeAllRanges()}catch(_){}};
+  addEventListener('hashchange',gone);addEventListener('popstate',gone);addEventListener('pagehide',gone);
+  new MutationObserver(()=>{if(!q.classList.contains('on'))return;const g=getSelection(),n=g&&g.anchorNode;if(!n||!n.isConnected||g.isCollapsed)hide()}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
   q.addEventListener('mousedown',e=>e.preventDefault());
   q.addEventListener('click',e=>{
     e.preventDefault();const v=txt;if(!v)return;hide();
