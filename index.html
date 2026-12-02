@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021626">
+<meta name="build" content="lm12021636">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -1468,6 +1468,11 @@ body.mini-on #svw .svx{display:none}
 @media(min-width:800px){body.mini-on #svw{padding-right:440px}}
 @media(prefers-reduced-motion:reduce){#svBtn,#svw,#svw .svm{transition:none}}
 </style>
+<style>
+.tk{display:inline-block;max-width:100%}
+.bkf-t b,.bk-c b{text-wrap:balance}
+@media(max-width:700px){.bkf-t b{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:clamp(23px,6.6vw,31px);line-height:1.4}.bkf-t{gap:7px}}
+</style>
 <style id="motion">
 /* 動畫層：html.noanim（設定裡關閉動畫）時全部停用 */
 @keyframes mfade{from{opacity:0}}
@@ -2332,13 +2337,15 @@ const EBS={d:null,tab:'all',q:'',g:{}},EBC={B:'書籍',P:'繪本',C:'漫畫'};
 const ebsCover=id=>'https://tclwebdata.s3-ap-southeast-1.amazonaws.com/EBSRepos/EBSRepos/Images/cover450/'+id+'.jpg',ebsUrl=id=>'https://www.ebookservice.tw/tc/book/'+id;
 async function ebsLoad(){if(!EBS.d){try{const r=await fetch('ebs.json');EBS.d=r.ok?await r.json():[]}catch(e){EBS.d=[]}try{const r=await fetch('ebs_cat.json');EBS.g=r.ok?await r.json():{}}catch(e){EBS.g={}}EBS.d.sort((a,b)=>'PCB'.indexOf(a[0])-'PCB'.indexOf(b[0]))}return EBS.d}
 const EBP=["#27474a|#102426", "#5a2a36|#27121a", "#2a3459|#12172b", "#46472a|#1e1f10", "#3d2d4e|#1a1224", "#1f4036|#0c1c17", "#364859|#161f28", "#5a4630|#251c10"].map(x=>x.split('|')),ebsClr=t=>{let h=5381;for(const c of t)h=(h*33+c.charCodeAt(0))>>>0;const p=EBP[h%EBP.length];return `--c1:${p[0]};--c2:${p[1]}`};
-const ebsCard=(b,lg)=>`<a class="bk-c eb" style="${ebsClr(b[2])}" href="${ebsUrl(b[1])}" data-id="${b[1]}" data-t="${esc(b[2])}" target="_blank" rel="noopener"><div class="bk-cv"><span class="eb-f">${esc(b[2])}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"></div>${lg?'<i class="lg"></i>':''}<b>${esc(b[2])}</b><small>${esc(b[3])}${b[3]?'・':''}${EBC[b[0]]}</small></a>`;
+// 書名在破折號、冒號等自然停頓處才換行，避免一個字單獨掉到下一行
+const ebsT=t=>String(t||'').replace(/(——|－|—|：|︰|:|、|，|,)/g,'$1\u0001').split('\u0001').filter(Boolean).map(x=>`<span class="tk">${esc(x)}</span>`).join('');
+const ebsCard=(b,lg)=>`<a class="bk-c eb" style="${ebsClr(b[2])}" href="${ebsUrl(b[1])}" data-id="${b[1]}" data-t="${esc(b[2])}" target="_blank" rel="noopener"><div class="bk-cv"><span class="eb-f">${esc(b[2])}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"></div>${lg?'<i class="lg"></i>':''}<b>${ebsT(b[2])}</b><small>${esc(b[3])}${b[3]?'・':''}${EBC[b[0]]}</small></a>`;
 async function ebsFill(){const el=document.getElementById('eb-shelf');if(!el&&!document.getElementById('bkp')&&!document.getElementById('bkh-r'))return;const d=await ebsLoad();if(!d.length)return;ebsHero(d);ebsTile(d);const pick=[...d.filter(x=>x[0]==='P'),...d.filter(x=>x[0]==='C'),...d.filter(x=>x[0]==='B').slice(0,9)];if(el)el.innerHTML=pick.map(b=>ebsCard(b,1)).join('')+`<a class="bk-c mo" href="#books/ebs"><div class="bk-cv">全部 ${d.length} 本</div></a>`}
 const ebsDay=()=>Math.floor((Date.now()+288e5)/864e5);
 const EBS_PIN='';
 const ebsPick=d=>d.find(b=>b[1]===EBS_PIN)||d[(ebsDay()*37)%d.length];
 function ebsHero(d){const r=document.getElementById('bkh-r');if(!r)return;const b=ebsPick(d),t=new Date(Date.now()+288e5);
- r.innerHTML=`<a class="bkf-a eb" style="${ebsClr(b[2])}" href="${ebsUrl(b[1])}" data-id="${b[1]}" data-t="${esc(b[2])}" target="_blank" rel="noopener"><div class="bkf-c"><span class="eb-f">${esc(b[2])}</span><img referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"></div><div class="bkf-t"><small>本日推薦</small><b>${esc(b[2])}</b><em>${esc(b[3])}${b[3]?'・':''}${EBC[b[0]]}</em><i class="bkf-b">開始閱讀</i></div></a>`}
+ r.innerHTML=`<a class="bkf-a eb" style="${ebsClr(b[2])}" href="${ebsUrl(b[1])}" data-id="${b[1]}" data-t="${esc(b[2])}" target="_blank" rel="noopener"><div class="bkf-c"><span class="eb-f">${esc(b[2])}</span><img referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"></div><div class="bkf-t"><small>本日推薦</small><b>${ebsT(b[2])}</b><em>${esc(b[3])}${b[3]?'・':''}${EBC[b[0]]}</em><i class="bkf-b">開始閱讀</i></div></a>`}
 function ebsTile(d){const bp=document.getElementById('bkp');if(!bp)return;["67012785-8915-4115-a184-626597369db7", "198a9cf0-9f43-4d5b-9660-597b3569471b", "9afe9ff8-710f-4ece-ac3c-c45d5e70f55c", "33825999-1bdd-4619-81cc-9dc44b058cff", "e618cedd-bdea-4160-9f4d-51f8f56293da", "f6cf5bc6-900c-4711-b48d-47646a03bbe1", "add5e4a4-97e1-4edb-9ca5-b584482ac6bf"].forEach((id,j)=>{const b=d.find(x=>x[1]===id),i=bp.children[j];if(!b||!i)return;i.innerHTML=`<img referrerpolicy="no-referrer" src="${ebsCover(b[1])}" alt="" onerror="this.remove()"><em>${esc([...b[2]].slice(0,2).join(''))}</em>`})}
 
 async function ebsPage(){const el=document.getElementById('eb-grid');if(!el)return;const d=await ebsLoad();ebsDraw()}
@@ -2382,7 +2389,7 @@ const libView=id=>{const b=LIBB.find(x=>x.id===id)||{id,t:'圖書館電子書',s
    <p class="lib-msg" id="lib-msg"></p>
    <ol class="lib-st"><li>先到「借閱頁」，用自己的臺中市立圖書館帳號借閱這本書。</li><li>借到之後按「開閱讀器」，書會開在新分頁。</li><li>再按「開辭典」，辭典會開在另一個分頁。</li>${/iPhone|iPod/.test(navigator.userAgent)?'<li>iPhone 沒辦法分割畫面，建議改用 iPad 或電腦版隨時查詢；要繼續用手機的話，到「推薦工具」下載芋圓字典 Oo Inn 輔助查詢。</li>':'<li>想左右並排：在 Chrome 分頁列對辭典那個分頁按右鍵，選「新增分割畫面」（Add tab to new split view），把兩個分頁併成一個畫面，中間的線可以拖曳調寬度。需要較新版的 Chrome。</li>'}</ol>
    <p class="lib-why">為什麼不直接嵌在這個頁面裡？我試過，udn 的閱讀器放進別的網站就讀不到你登入後的書，畫面會是空白，所以只能開在它自己的分頁。</p></div></div></div>`};
-const bkCont=sv=>sv.eb?`<a class="bk-cont eb" href="${ebsUrl(sv.eb)}" data-id="${esc(sv.eb)}" data-t="${esc(sv.t||'')}" target="_blank" rel="noopener"><span>繼續讀・台灣雲端書庫</span><b>${esc(sv.t||'')}</b></a>`:sv.n?`<a class="bk-cont" href="#books/${sv.n}/${sv.i}"><span>繼續讀</span><b>${bkSvL(sv)}</b></a>`:'';
+const bkCont=sv=>sv.eb?`<a class="bk-cont eb" href="${ebsUrl(sv.eb)}" data-id="${esc(sv.eb)}" data-t="${esc(sv.t||'')}" target="_blank" rel="noopener"><span>繼續閱讀・台灣雲端書庫</span><b>${esc(sv.t||'')}</b></a>`:sv.n?`<a class="bk-cont" href="#books/${sv.n}/${sv.i}"><span>繼續閱讀</span><b>${bkSvL(sv)}</b></a>`:'';
 const bkSvL=sv=>LB[sv.n]?esc(LB[sv.n].t)+(sv.t?'・'+esc(sv.t):''):`第 ${sv.n} 期${sv.t?'・'+esc(sv.t):''}`;
 function lbIssue(id){
   const B=LB[id];if(B._is)return B._is;
@@ -2587,8 +2594,8 @@ function pBooks(r){
    return `<a class="back" href="#home">← 街仔路</a>
    <header class="bkt"><small>Tâi-gí Tsheh-pâng</small><h2 class="hd">台語冊房</h2></header>
    <section class="bkf" id="bkh-r"></section>
-   <section class="lib" id="bk-new" hidden></section>
    <div id="bk-res"></div>
+   <section class="lib" id="bk-new" hidden></section>
    <section class="lib"><div class="lib-h"><h3 class="hd"><a class="lnk" href="#books/ebs">台灣雲端書庫</a></h3><span class="eb-hr"><button class="btn eb-lbtn" data-ebl="t" aria-expanded="false">登入帳號</button></span></div>
     <p class="lib-s">結合各縣市圖書館的電子書資源，需註冊借閱證並登入，但書籍種類多樣，非常值得一試！</p>
     ${EBLP}<div class="shelf" id="eb-shelf"></div></section>
