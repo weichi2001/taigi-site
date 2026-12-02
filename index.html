@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12020832">
+<meta name="build" content="lm12020821">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -604,11 +604,12 @@ html[data-theme=dark] .mx i:not(.ok):not(.bad){background:rgba(255,255,255,.14)}
 .sty .sb{font:inherit;font-size:14px;line-height:1;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}.sty .sb:hover{border-color:var(--accent)}
 .sty .sb.pri{background:var(--accent);border-color:var(--accent);color:#fff}.sty .sb:disabled{opacity:.5;cursor:default}
 .sty .sn{margin:8px 8px 0;color:var(--ink2);font-size:13.5px;line-height:1.65}
-.sty .syi{flex:1 1 200px;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:transparent;color:var(--ink)}
+.sty .syi{flex:1 1 200px;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:15px;line-height:1.4;background:transparent;color:var(--ink)}
 .sty .syt{display:inline-block;margin-left:8px;vertical-align:1px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--ink2);font-weight:400}.sty .syt.me{color:var(--accent);border-color:var(--accent)}
 .sty .sycode{font:600 19px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;word-break:break-all;user-select:all}
 .sty .swt{width:46px;height:28px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;padding:0;flex:none;transition:background .2s}.sty .swt i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.sty .swt.on{background:var(--accent)}.sty .swt.on i{transform:translateX(18px)}
 .sty .msg{min-height:1.5em;font-size:14px;color:var(--accent);margin:12px 8px 0}.sty .msg.bad{color:#c0392b}
+body[data-r=settings] #app{min-height:calc(100vh + 8px)}@supports(height:100lvh){body[data-r=settings] #app{min-height:calc(100lvh + 8px)}}
 .top .tool.on{border-color:var(--accent);color:var(--accent)}
 .w7bk{display:inline-block;padding:6px 0;margin-top:4px;color:var(--ink);text-decoration:none;font-size:15px}.w7bk:hover{color:var(--accent)}
 .w7sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:10px 0 18px}
@@ -2677,7 +2678,7 @@ const SYCOPY={
 "u.firstT": "這是我的第一台裝置",
 "u.firstS": "設定後可以使用綁定碼把其他裝置加進來，無須註冊帳號即可在跨裝置間同步資料",
 "u.firstB": "建立",
-"u.codePh": "我已經有綁定碼，貼在這裡",
+"u.codePh": "我已經有綁定碼，在這裡貼上",
 "u.joinB": "綁定",
 "u.note": "",
 "p.t": "已送出加入申請",
