@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12020821">
+<meta name="build" content="lm12020907">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3098,7 +3098,7 @@ function miniDraw(){
   PJM=isPoj(raw.replace(/\p{Script=Han}+/gu,' '));
   const r=dxFind(raw);
   mb.innerHTML=(r.length?`<p class="cnt">找到 ${r.length} 筆</p>`+r.slice(0,mlim).map(dxRow).join('')+(r.length>mlim?`<div class="acts" style="justify-content:center"><button class="btn" id="mmore">再看更多</button></div>`:'')
-    :`<p class="note">辭典裡沒有「${esc(raw)}」。可以換個寫法，或華語換個說法再試。</p>`)
+    :`<p class="note">辭典裡沒有「${esc(raw)}」。如果確定是台語文，可以把詞拆成更小的單位；若是華語，可以換個說法再試一次。</p>`)
     +`<div class="acts"><a class="btn" href="${dictUrl(raw)}" target="_blank" rel="noopener" data-act="dict">到教育部辭典查「${esc(raw)}」</a></div>`;
 }
 let curAu=null;
