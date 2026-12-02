@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021001">
+<meta name="build" content="lm12021004">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3905,8 +3905,9 @@ const BASE=[
  {s:'.hsec.g3',t:'各類資源任你選',d:PP('初學建議從系統性學習開始','學習台羅拼音、認識基礎 700 字','可以善用各類「練習資源」','及老師精選的「推薦工具」')},
  {s:'a.pst.a',up:1,t:'看戲、聽歌、讀冊',d:PP('有時不妨試試看沉浸式學習功能','可以依照自己感興趣的內容學習','不要忘記可以隨時使用放大鏡工具！')},
  {s:'#themeBtn',act:1,wait:()=>de.dataset.theme!==th0,t:'淺色或深色',d:PP('可以隨時依照偏好、心情、用眼舒適度切換','點一下試試！'),okd:'決定好了嗎～好了就按下一步吧！'},
- {s:'#setBtn',t:'綁定多台裝置',d:PP('到「設定」可以綁定多台裝置','學習進度與收藏會在裝置之間自動同步','不用註冊帳號')},
- {s:'.top .logo',t:'隨時回到主頁面',d:PP('不管逛到哪個頁面','點選左上角的「街仔路」','就能回到主頁面')},
+ {s:'#setBtn',nav:1,act:1,auto:1,wait:()=>document.body.dataset.r==='settings',t:'打開設定',d:PP('點擊右上角的齒輪','進入「設定」頁面')},
+ {s:'#sy-box',nav:1,t:'綁定多台裝置',d:PP('在這裡可以綁定多台裝置','學習進度與收藏會在裝置之間','以不註冊帳號的方式自動同步','以保障隱私')},
+ {s:'.top .logo',nav:1,act:1,auto:1,wait:()=>document.body.dataset.r==='home',t:'回到主頁面',d:PP('點選左上角的「街仔路」','回到主頁面，完成導覽')},
  {t:'歡迎來到「街仔路」，祝你逛得開心！',d:PP('如果之後想再觀看一次導覽','可以到「關於」頁面的最下方點選複習')}
 ];
 let i=0,on=false,steps=[],raf=0,tmr=0;
@@ -3961,7 +3962,7 @@ let pt=0;
 let fwd=true;
 function go(n){n=Math.max(0,Math.min(steps.length-1,n));fwd=n>=i;const o=steps[i];if(o&&o.exit)o.exit();i=n;show()}
 const lockScroll=e=>{if(!on)return;const t=e.target;if(t&&t.closest&&t.closest('#mini,#tgt .tc'))return;e.preventDefault()};
-function close(m){if(!on)return;on=false;try{const o=steps[i];if(o&&o.exit)o.exit()}catch(_){}['touchmove','wheel'].forEach(k=>document.removeEventListener(k,lockScroll,{capture:true,passive:false}));clearInterval(pt);if(miniOpen()){const c=$('#mclose');if(c)c.click()}root.classList.remove('on');removeEventListener('resize',sched);removeEventListener('scroll',sched,true);removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',sched);document.removeEventListener('webkitfullscreenchange',sched);if(m)mark()}
+function close(m){if(!on)return;on=false;if(m&&document.body.dataset.r==='settings'){location.hash='#home'}try{const o=steps[i];if(o&&o.exit)o.exit()}catch(_){}['touchmove','wheel'].forEach(k=>document.removeEventListener(k,lockScroll,{capture:true,passive:false}));clearInterval(pt);if(miniOpen()){const c=$('#mclose');if(c)c.click()}root.classList.remove('on');removeEventListener('resize',sched);removeEventListener('scroll',sched,true);removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',sched);document.removeEventListener('webkitfullscreenchange',sched);if(m)mark()}
 function key(e){if(!on)return;const s=steps[i];if(e.key==='Escape'){if(s&&s.gate)return;e.preventDefault();close(1)}else if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}}
 function next(){if(gated())return;if(i>=steps.length-1)close(1);else go(i+1)}
 root.querySelector('.bg').addEventListener('click',e=>{const s=steps[i];if(!on||!s||!s.gate)return;const b=$('#fsBtn');if(!b)return;const r=b.getBoundingClientRect();if(e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8){b.click();setTimeout(()=>{if(!isFs())s.tried=1;sync()},700)}});
@@ -3973,7 +3974,7 @@ tc.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a||a.di
   else next()});
 function start(){
   if(on||document.body.dataset.r!=='home')return;
-  const st=SETUP(),mid=BASE.filter(s=>!s.s||(s.act&&/^#m/.test(s.s))||tgt(s));if(mid.length<3)return;
+  const st=SETUP(),mid=BASE.filter(s=>!s.s||s.nav||(s.act&&/^#m/.test(s.s))||tgt(s));if(mid.length<3)return;
   const open=st&&st.k==='and'?[{k:'open',t:'以 App 模式開啟「街仔路」',d:PP('安裝完成後，回到手機桌面','點「街仔路」圖示開啟','沒有網址列的全螢幕畫面，就是 App 模式','導覽會在 App 裡接續進行')}]:st&&st.k==='ios'?[{k:'open',t:'從主畫面開啟「街仔路」',d:PP('加入完成後，回到手機桌面','點選「街仔路」圖示開啟','導覽會在 App 裡接續進行')}]:[];
   steps=(standalone()?[]:[{t:'歡迎來到「街仔路」',d:PP('接下來將用半分鐘的時間','帶你熟悉最重要的幾項操作方式')}]).concat(st?[st]:[],open,mid);
   ['touchmove','wheel'].forEach(k=>document.addEventListener(k,lockScroll,{capture:true,passive:false}));
@@ -3985,7 +3986,7 @@ function when(){
     if(ready){clearInterval(t);setTimeout(()=>{if(!seen())start()},900)}else if(n>40)clearInterval(t)},250);
 }
 if(!seen())when();
-addEventListener('hashchange',()=>{if(on&&document.body.dataset.r!=='home')close(0)});
+addEventListener('hashchange',()=>{const s=steps[i];if(on&&document.body.dataset.r!=='home'&&!(s&&s.nav))close(0)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-tour]');if(!a)return;e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}
   if(location.hash!=='#home'&&location.hash!==''){location.hash='#home'}
   let n=0;const t=setInterval(()=>{n++;if(document.body.dataset.r==='home'&&$('.hsec.g3')){clearInterval(t);setTimeout(start,500)}else if(n>30)clearInterval(t)},150)});
