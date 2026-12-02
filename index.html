@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12020930">
+<meta name="build" content="lm12020949">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1486,7 +1486,7 @@ setTimeout(fin,4500)})()</script>
  <label>問題類型<select name="類型"><option>資料錯誤（字詞、拼音、音檔）</option><option>功能異常</option><option>功能建議</option><option>其他</option></select></label>
  <label>問題說明<textarea name="內容" rows="5" required placeholder="請描述問題發生的頁面與情形"></textarea></label>
  <label>班級與姓名（選填）<input name="稱呼" type="text" maxlength="40" placeholder="供回覆時使用"></label>
- <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+ <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
  <div class="rp-a"><span class="rp-m" id="rpMsg" role="status"></span><button type="submit" class="btn pri" id="rpGo">送出</button></div></div>
  <div class="rp-ok" hidden><h3>已送出</h3><p>感謝你的回報，老師將盡快處理</p><button type="button" class="btn" data-act="rpclose">關閉</button></div>
 </form></div>
@@ -2915,7 +2915,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rp').hidden)rp
 document.addEventListener('submit',async e=>{if(e.target.id!=='rpForm')return;e.preventDefault();
  const f=e.target,m=$('#rpMsg'),b=$('#rpGo'),v=f.elements['內容'].value.trim();
  if(!v){m.textContent='請填寫問題說明';f.elements['內容'].focus();return}
- if(f.elements['_honey'].value)return;
+ if(f.elements['botcheck'].checked)return;
  b.disabled=true;m.textContent='送出中';
  const body={access_key:RP_KEY,subject:'【街仔路】問題回報：'+f.elements['類型'].value,from_name:'街仔路',name:f.elements['稱呼'].value.trim()||'（沒填）',類型:f.elements['類型'].value,內容:v,頁面:location.href,裝置:navigator.userAgent};
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
