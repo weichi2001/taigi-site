@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021650">
+<meta name="build" content="lm12021700">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -1470,6 +1470,7 @@ body.mini-on #svw .svx{display:none}
 </style>
 <style>
 .tk{display:inline-block;max-width:100%}
+.bk-cont b{text-wrap:balance}
 .bkf-t b,.bk-c b{text-wrap:balance}
 @media(max-width:700px){.bkf-t b{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:clamp(23px,6.6vw,31px);line-height:1.4}.bkf-t{gap:7px}}
 </style>
@@ -2389,7 +2390,7 @@ const libView=id=>{const b=LIBB.find(x=>x.id===id)||{id,t:'圖書館電子書',s
    <p class="lib-msg" id="lib-msg"></p>
    <ol class="lib-st"><li>先到「借閱頁」，用自己的臺中市立圖書館帳號借閱這本書。</li><li>借到之後按「開閱讀器」，書會開在新分頁。</li><li>再按「開辭典」，辭典會開在另一個分頁。</li>${/iPhone|iPod/.test(navigator.userAgent)?'<li>iPhone 沒辦法分割畫面，建議改用 iPad 或電腦版隨時查詢；要繼續用手機的話，到「推薦工具」下載芋圓字典 Oo Inn 輔助查詢。</li>':'<li>想左右並排：在 Chrome 分頁列對辭典那個分頁按右鍵，選「新增分割畫面」（Add tab to new split view），把兩個分頁併成一個畫面，中間的線可以拖曳調寬度。需要較新版的 Chrome。</li>'}</ol>
    <p class="lib-why">為什麼不直接嵌在這個頁面裡？我試過，udn 的閱讀器放進別的網站就讀不到你登入後的書，畫面會是空白，所以只能開在它自己的分頁。</p></div></div></div>`};
-const bkCont=sv=>sv.eb?`<a class="bk-cont eb" href="${ebsUrl(sv.eb)}" data-id="${esc(sv.eb)}" data-t="${esc(sv.t||'')}" target="_blank" rel="noopener"><span>繼續閱讀・台灣雲端書庫</span><b>${esc(sv.t||'')}</b></a>`:sv.n?`<a class="bk-cont" href="#books/${sv.n}/${sv.i}"><span>繼續閱讀</span><b>${bkSvL(sv)}</b></a>`:'';
+const bkCont=sv=>sv.eb?`<a class="bk-cont eb" href="${ebsUrl(sv.eb)}" data-id="${esc(sv.eb)}" data-t="${esc(sv.t||'')}" target="_blank" rel="noopener"><span>繼續閱讀・台灣雲端書庫</span><b>${ebsT(sv.t||'')}</b></a>`:sv.n?`<a class="bk-cont" href="#books/${sv.n}/${sv.i}"><span>繼續閱讀</span><b>${bkSvL(sv)}</b></a>`:'';
 const bkSvL=sv=>LB[sv.n]?esc(LB[sv.n].t)+(sv.t?'・'+esc(sv.t):''):`第 ${sv.n} 期${sv.t?'・'+esc(sv.t):''}`;
 function lbIssue(id){
   const B=LB[id];if(B._is)return B._is;
