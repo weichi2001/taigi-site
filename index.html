@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12021004">
+<meta name="build" content="lm12021108">
 <script src="sync.js?v=3"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -296,10 +296,16 @@ body.anime .top .tool:hover{background:rgba(255,255,255,.12)}
 .sheet ol{padding-left:20px;margin:6px 0 14px;color:#d8cdbd;font-size:14px}.sheet ol a{color:#ffb28f}
 .sheet .acts{display:flex;gap:8px;flex-wrap:wrap}.sheet .tip{font-size:13px;color:#b9ab9b;margin:8px 0 0}
 .sheet .x{float:right;background:0;border:0;color:#b9ab9b;font-size:22px;cursor:pointer}
-.vw{z-index:30;align-items:center}.vbox{background:#1f1a17;width:min(1000px,96vw);border-radius:14px;overflow:hidden;color:#f1e9dd}
-.vh{display:flex;align-items:center;gap:10px;padding:10px 14px}.vh b{margin-right:auto}.vh span{font-size:12px;color:#b9ab9b}.vh .x{float:none}
-.vbox iframe,.vbox video{width:100%;height:72vh;border:0;background:#000;display:block}
-.mvbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 14px 10px}.mvnav{margin-left:auto;display:flex;gap:6px}.mvbar .ach[disabled]{opacity:.35;pointer-events:none}.mvload{height:40vh;display:grid;place-items:center;color:#b9ab9b;background:#000}.vbox .tip{padding:8px 14px 12px;margin:0;font-size:13px;color:#b9ab9b}
+.vw{z-index:30;align-items:center}.vbox{background:#181310;width:min(1000px,96vw);border-radius:18px;overflow:hidden;color:#f1e9dd;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.vh{display:flex;align-items:flex-start;gap:10px;padding:14px 14px 12px 20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0))}
+.vt{flex:1;min-width:0;padding-top:1px}.vt span{display:block;font-size:11.5px;letter-spacing:.14em;color:#d9a07f;font-weight:600;margin-bottom:3px}
+.vt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.45;font-weight:700;color:#f6efe4;word-break:break-word}
+.vi{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.09);color:#e9dfd1;display:grid;place-items:center;cursor:pointer;text-decoration:none;transition:background .15s,color .15s;padding:0}
+.vi:hover{background:rgba(255,255,255,.18);color:#fff}.vi:focus-visible{outline:2px solid #ffb28f;outline-offset:2px}.vsv{width:18px;height:18px;display:block}
+.vbox iframe,.vbox video{width:100%;aspect-ratio:16/9;height:auto;max-height:72vh;border:0;background:#000;display:block}
+.vbox iframe.tall{aspect-ratio:auto;height:72vh}
+@media(max-width:600px){.vh{padding:12px 10px 10px 16px;gap:8px}.vt b{font-size:15px;line-height:1.4}.vi{width:36px;height:36px}.vbox{border-radius:16px}}
+.mvbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 14px 12px 20px}.mvnav{margin-left:auto;display:flex;gap:6px}.mvbar .ach[disabled]{opacity:.35;pointer-events:none}.mvload{height:40vh;display:grid;place-items:center;color:#b9ab9b;background:#000}.vbox .tip,html[data-theme] .vbox .tip{padding:10px 20px 14px;margin:0;font-size:12.5px;line-height:1.65;color:#a39484;background:none!important;border-top:1px solid rgba(255,255,255,.06)}
 
 .pt{width:220px!important;aspect-ratio:16/10!important}
 @media(min-width:700px){.pt{width:260px!important}}
@@ -2074,13 +2080,14 @@ function aniMoeEps(a){
    ${li?`<button class="abtn cont" ${bt(li)}>${SI.play}接著看：${esc(li.contentTitle)}</button>`:`<button class="abtn cont" ${bt(L[0])}>${SI.play}從頭開始看</button>`}
    <div class="epg">${L.map((e,i)=>`<button ${bt(e)} class="${li&&li===e?'last':(rec.w||[]).includes(e.contentId)?'seen':''}" title="${esc(e.contentTitle)}">${i+1}</button>`).join('')}</div></div>`;
 }
+const VI_EXT='<svg class="vsv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',VI_X='<svg class="vsv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function mvView(m){
   const a=ANI.find(x=>x.mid===m.a),L=MOEEP[m.a]||[],i=L.findIndex(e=>e.contentId===m.e),e=L[i]||{};
   const v=m.v,tabs=v?MV.filter(([k])=>v[k]&&v[k].url):[];
   return `<div class="sheetbg vw" data-act="aclose"><div class="vbox">
-   <div class="vh"><b>${esc((a?a.t:'')+'・'+(e.contentTitle||''))}</b><span>教育部臺灣台語動畫網</span><a class="abtn gh" href="${a?moeUrl(a):MOE}" target="_blank" rel="noopener">在教育部網站開</a><button class="x" data-act="mvclose" aria-label="關閉">×</button></div>
+   <div class="vh"><div class="vt"><span>教育部臺灣台語動畫網</span><b title="${esc((a?a.t:'')+'・'+(e.contentTitle||''))}">${esc((a?a.t:'')+'・'+(e.contentTitle||''))}</b></div><a class="vi" href="${a?moeUrl(a):MOE}" target="_blank" rel="noopener" aria-label="在教育部網站開啟" title="在教育部網站開啟">${VI_EXT}</a><button class="vi" data-act="mvclose" aria-label="關閉" title="關閉">${VI_X}</button></div>
    <div class="mvbar">${tabs.map(([k,n])=>`<button class="ach ${k===m.k?'on':''}" data-act="mvver" data-k="${k}">${n}</button>`).join('')}<span class="mvnav"><button class="ach" data-act="mvgo" data-d="-1" ${i<=0?'disabled':''}>‹ 上一集</button><button class="ach" data-act="mvgo" data-d="1" ${i<0||i>=L.length-1?'disabled':''}>下一集 ›</button></span></div>
-   ${v?`<video id="mvv" controls autoplay playsinline preload="auto" src="${m.k&&v[m.k]?v[m.k].url:''}"></video>`:`<div class="mvload">${m.err?'影片資料讀不到，請按右上「在教育部網站開」。':'載入影片中…'}</div>`}
+   ${v?`<video id="mvv" controls autoplay playsinline preload="auto" src="${m.k&&v[m.k]?v[m.k].url:''}"></video>`:`<div class="mvload">${m.err?'影片資料讀不到，請按右上角的外開圖示，到教育部網站觀看。':'載入影片中…'}</div>`}
    <p class="tip">${m.v?'字幕直接做在畫面裡，不能點字；看到不懂的詞，用右下角放大鏡手動查。':''}${a&&!a.free?'這部限臺澎金馬及離島地區觀看。':''}影片版權屬教育部，僅供瀏覽學習。</p>
   </div></div>`;
 }
@@ -2137,9 +2144,9 @@ function pAnime(){
 function aniView(v){
   const sb=window.origin==='null'||window.top!==window;
   return `<div class="sheetbg vw" data-act="aclose"><div class="vbox">
-   <div class="vh"><b>${esc(v.t)}</b><span>${v.l||'公視+'}</span><a class="abtn gh" href="${v.o||v.u}" target="_blank" rel="noopener">新分頁開</a><button class="x" data-act="avclose" aria-label="關閉">×</button></div>
-   <iframe src="${v.u}" title="${esc(v.t)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen referrerpolicy="${v.l?'strict-origin-when-cross-origin':'no-referrer'}"></iframe>
-   <p class="tip">${v.l?'YouTube 內嵌播放，不用登入。如果這裡沒有畫面，請按「新分頁開」。':sb?'目前是 claude.ai 預覽頁，瀏覽器會擋內嵌；放到獨立網頁（例如 GitHub Pages）才會顯示。':'公視+ 要登入才能播放。有「版本」選單的片請選「台語版」；如果這裡沒有畫面，請按「新分頁開」。'}</p></div></div>`;
+   <div class="vh"><div class="vt"><span>${v.l||'公視+'}</span><b title="${esc(v.t)}">${esc(v.t)}</b></div><a class="vi" href="${v.o||v.u}" target="_blank" rel="noopener" aria-label="在新分頁開啟" title="在新分頁開啟">${VI_EXT}</a><button class="vi" data-act="avclose" aria-label="關閉" title="關閉">${VI_X}</button></div>
+   <iframe${v.l?'':' class="tall"'} src="${v.u}" title="${esc(v.t)}" allow="fullscreen; autoplay; encrypted-media" allowfullscreen referrerpolicy="${v.l?'strict-origin-when-cross-origin':'no-referrer'}"></iframe>
+   <p class="tip">${v.l?'YouTube 內嵌播放，不用登入。如果這裡沒有畫面，請按右上角的外開圖示，改到新分頁觀看。':sb?'目前是 claude.ai 預覽頁，瀏覽器會擋內嵌；放到獨立網頁（例如 GitHub Pages）才會顯示。':'公視+ 要登入才能播放。有「版本」選單的片請選「台語版」；如果這裡沒有畫面，請按右上角的外開圖示，改到新分頁觀看。'}</p></div></div>`;
 }
 // 節目逐集清單：由 GitHub Actions 抓 YouTube 播放清單產生 yt.json（影片編號、標題、片長）
 let YTE={};
