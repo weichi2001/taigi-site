@@ -17,7 +17,7 @@
   // 同步哪些資料（主題、字級、音量這類個人外觀設定不同步）
   var KEYS = {
     'tg700': 'map', 'tgani': 'map', 'tgep': 'map', 'tgbk': 'one', 'tg700last': 'one',
-    'taigi-ktv-fav': 'set', 'taigi-ktv-pl': 'list', 'taigi-ktv-recent': 'one', 'tgnote': 'set'
+    'taigi-ktv-fav': 'set', 'taigi-ktv-pl': 'list', 'taigi-ktv-recent': 'one', 'tgnote': 'set', 'tgnotest': 'map'
   };
   var ST = 'tgsy', MT = 'tgsy-m', SNAPDAY = 'tgsy-snap';
   var CH = 'abcdefghjkmnpqrstuvwxyz23456789';
