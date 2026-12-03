@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12040010">
+<meta name="build" content="lm12040110">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -71,7 +71,7 @@ button,input,select,textarea{font-family:inherit}
 .top #fsBtn{width:40px;padding:0;border-radius:50%}
 .top #fsBtn .si{width:19px;height:19px;margin:0;vertical-align:baseline;display:block}
 @media(max-width:600px){#fsBtn{display:none!important}}
-#themeBtn .si,#setBtn .si{width:17px;height:17px;margin:0;vertical-align:middle}#setBtn{flex:none}
+#themeBtn .si,#setBtn .si,#nbBtn .si{width:17px;height:17px;margin:0;vertical-align:middle}#setBtn{flex:none}
 .row .st .si,.tile .st .si{width:13px;height:13px}
 .agebox b .si{width:16px;height:16px;color:#ff9a5a}
 .tool{font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--card);border-radius:99px;text-decoration:none;white-space:nowrap;flex:none}
@@ -1147,7 +1147,7 @@ html[data-theme=dark] body .top .in{background:rgba(255,255,255,.10)}
  body[data-r^=seg] .wrap{max-width:900px}
  body[data-r=start] .wrap{max-width:980px}
  .logo,.logo.hd{font-size:28px}
- .top .tool{height:40px;font-size:15px}.top #themeBtn,.top #setBtn{width:40px}
+ .top .tool{height:40px;font-size:15px}.top #themeBtn,.top #setBtn,.top #nbBtn{width:40px}
  .ent.zone{padding:30px 28px}.ent .ic .si{width:38px;height:38px}.ent h3{font-size:24px}.ent p{font-size:16px}.ent .li span{font-size:14px;padding:4px 12px}
  .card{padding:20px 24px}
  .g3,.grid{gap:18px}
@@ -1175,8 +1175,8 @@ html[data-theme=dark] .mr .macts{border-top-color:rgba(255,255,255,.14)}
 html[data-theme=dark] .mr .r{color:#ff9a6b}
 .top .tools{align-items:center;gap:8px}
 .top .tool{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;font-size:15px;line-height:1;box-sizing:border-box}
-.top #themeBtn,.top #setBtn{width:40px;padding:0;border-radius:50%}
-.top #themeBtn .si,.top #setBtn .si{width:20px;height:20px;margin:0;vertical-align:baseline;display:block}
+.top #themeBtn,.top #setBtn,.top #nbBtn{width:40px;padding:0;border-radius:50%}
+.top #themeBtn .si,.top #setBtn .si,.top #nbBtn .si{width:20px;height:20px;margin:0;vertical-align:baseline;display:block}
 body.anime #themeBtn{display:none}
 
 /* v5 fonts + poster previews */
@@ -1425,7 +1425,21 @@ html[data-theme=dark] .mr .ex .au{background:none;box-shadow:none;color:#ff9a78}
 /* 本月新 標籤 */
 .newtag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--accent,#e24403);color:#fff;font:700 10px/1.6 system-ui,sans-serif;letter-spacing:.08em;font-style:normal;vertical-align:middle}
 
-/* 台語短影音（戲台）：另一顆圓鈕 + 直式播放器；放大鏡開啟時沿用影片視窗的位置語彙 */
+/* ---- 筆記本（收藏的詞）---- */
+.nbk{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;line-height:0;background:#e8c872;color:#241a07;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:transform .15s}
+.nbk:active{transform:scale(.92)}.nbk .si{width:22px;height:22px;margin:0;fill:none}.nbk.on .si{fill:currentColor}.nbk.pop .si{animation:mheart .4s}
+.mr .mbt{display:flex;align-items:center;gap:8px;flex:none}
+.mr .nbk.sm,.nbr .nbk{width:38px;height:38px;box-shadow:none}.nbr .nbk .si{width:18px;height:18px}
+.nbsum{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 6px}.nbsum b{font-size:22px}.nbsum span{color:var(--ink2);font-size:14px}
+.nbg{margin:18px 0;border:1px solid var(--line);border-radius:20px;background:var(--card,#fff);overflow:hidden}.nbg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;font-size:17px}.nbg>summary::-webkit-details-marker{display:none}
+.nbg>summary em{font-style:normal;font-weight:400;font-size:13px;color:var(--ink2);margin-left:auto}
+.nbs{padding:6px 18px 14px;border-top:1px solid var(--line)}.nbsh{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.nbsh b{font-size:15px}.nbsh span{font-size:13px;color:var(--ink2)}.nbsh .w7b{margin-left:auto;padding:6px 14px;font-size:13px}
+.nbr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}.nbr:first-of-type{border-top:0}
+.nbw{flex:1;min-width:0}.nbw .hd{font-size:20px;margin-right:8px}.nbw .tl{font-size:14px}.nbw p{margin:3px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.nbr .au{flex:none;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:var(--accent);display:grid;place-items:center;padding:0;line-height:0}
+.nbem{padding:40px 10px;text-align:center;color:var(--ink2);line-height:1.9}
+/* 台語短影音（戲台）：另一顆圓鈕
+ + 直式播放器；放大鏡開啟時沿用影片視窗的位置語彙 */
 #svBtn{position:fixed;right:82px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--gd);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;place-items:center;padding:0;line-height:0;font-size:22px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,box-shadow .2s}
 html[data-theme=dark] #svBtn{color:#241a07}
 #svBtn{position:fixed}#svBtn .si{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;display:block}
@@ -1517,6 +1531,7 @@ setTimeout(fin,4500)})()</script>
   <div class="tools">
     <a class="tool" href="#about">關於</a>
   </div>
+    <a class="tool" id="nbBtn" href="#notes" aria-label="我的筆記本" title="我的筆記本"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15.5H6.5A1.5 1.5 0 005 20z"/><path d="M5 20a1.5 1.5 0 001.5 1.5H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg></a>
     <a class="tool" id="setBtn" href="#settings" aria-label="設定" title="設定"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
     <button class="tool" id="fsBtn" type="button" aria-label="全螢幕" title="全螢幕（F）" hidden style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
     <button class="tool" id="themeBtn" type="button" aria-label="切換深色模式" title="切換深色／淺色" style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
@@ -2913,6 +2928,7 @@ function pSettings(){
 function view(r){
   if(r==='dictwin')return '';
   if(r==='books'||r.startsWith('books/'))return pBooks(r);
+  if(r==='notes')return pNotes();
   if(r==='about')return pAbout();
   if(r==='settings')return pSettings();
   if(r==='start')return pStart();
@@ -3042,6 +3058,86 @@ $('#app').addEventListener('click',e=>{
   else if(a==='quizagain'){
     const s=segNow();S.qz=buildQuiz(s?segItems(s):D,10);render(true)}
 });
+// ---- 筆記本：查辭典時按愛心收藏的詞（存 tgnote，會跟著綁定的裝置同步；歌廳裡的放大鏡也是寫同一份）----
+const NBK='tgnote',NBH='<svg class="si" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.5-9.2C1.2 8.1 3 5 6.2 5c1.9 0 3.4 1 4.3 2.4h3C14.4 6 15.9 5 17.8 5c3.2 0 5 3.1 3.7 6.3C19.5 15.9 12 20.5 12 20.5z"/></svg>';
+const nbIds=()=>{try{const a=JSON.parse(localStorage.getItem(NBK)||'[]');return Array.isArray(a)?a.map(String):[]}catch(e){return[]}};
+const nbHas=id=>nbIds().indexOf(String(id))>=0;
+const nbBtn=id=>{const on=nbHas(id);return `<button class="nbk${on?' on':''}" data-nb="${id}" aria-pressed="${on}" aria-label="${on?'已收藏，點一下取消':'收藏到筆記本'}" title="${on?'已收藏，點一下取消':'收藏到筆記本'}">${NBH}</button>`};
+function nbSet(id,on){id=String(id);let a=nbIds().filter(x=>x!==id);if(on)a.push(id);try{localStorage.setItem(NBK,JSON.stringify(a))}catch(e){}}
+function nbPaint(){const set=new Set(nbIds());document.querySelectorAll('.nbk[data-nb]').forEach(b=>{const on=set.has(b.dataset.nb);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const t=on?'已收藏，點一下取消':'收藏到筆記本';b.title=t;b.setAttribute('aria-label',t)})}
+document.addEventListener('click',e=>{const b=e.target.closest('.nbk[data-nb]');if(!b)return;e.preventDefault();e.stopPropagation();
+  const on=!nbHas(b.dataset.nb);nbSet(b.dataset.nb,on);nbPaint();b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop');toast(on?'已收藏到筆記本':'已從筆記本移除')},true);
+window.addEventListener('storage',e=>{if(e.key===NBK)nbPaint()});
+const NBS={fl:null,hl:null,map:null};
+function nbReady(){NBS.map=null;if(cur()==='notes')render(true)}
+window.addEventListener('hashchange',()=>{if(cur()!=='notes')NBS.fl=null});
+function nbLoad(){
+  if(DXS==='idle')dxLoad();
+  if(!NBS.hl){NBS.hl='load';fetch('hunlui.json').then(r=>r.json()).then(j=>{NBS.hl=j;if(cur()==='notes')render(true)}).catch(()=>{NBS.hl={o:[],m:{}};if(cur()==='notes')render(true)})}
+}
+function nbEnts(){
+  if(!NBS.map&&DXS==='ok'){NBS.map=new Map(DX.map(e=>[String(e.id),e]))}
+  return nbIds().map(id=>NBS.map&&NBS.map.get(id)).filter(Boolean);
+}
+// 依教育部辭典的「大類——小類」分組；同一個詞有好幾個分類就各放一份
+function nbGroups(ents){
+  const H=NBS.hl,m=H.m||{},O=H.o||[],big={};
+  const put=(b,sn,e)=>{const B=big[b]||(big[b]={name:b,subs:{}});(B.subs[sn]||(B.subs[sn]={name:sn,id:(m[sn]||[])[1]||0,list:[]})).list.push(e)};
+  ents.forEach(e=>{
+    const cs=String(e.c||'').split(',').map(x=>x.trim()).filter(Boolean);let hit=0;
+    cs.forEach(c=>{if(m[c]){put(m[c][0],c,e);hit=1}else if(c&&c!=='全部'&&!/畫$/.test(c)){put('其他',c,e);hit=1}});
+    if(!hit)put('未分類','未分類',e);
+  });
+  const rank=n=>{const i=O.indexOf(n);return i<0?(n==='其他'?900:n==='未分類'?901:800):i};
+  return Object.values(big).sort((a,b)=>rank(a.name)-rank(b.name)).map(B=>({name:B.name,subs:Object.values(B.subs).sort((a,b)=>(a.id||9999)-(b.id||9999)||a.name.localeCompare(b.name,'zh-Hant'))}));
+}
+const nbMean=e=>{const d=(e.s&&e.s[0]&&e.s[0][1])||'';return d.length>46?d.slice(0,46)+'…':d};
+const nbAu=e=>e.a?`<button class="au" data-nbact="say" data-id="${e.id}" aria-label="聽發音"><svg viewBox="1.5 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:'';
+function nbFlipHtml(){
+  const f=NBS.fl;
+  if(f.i>=f.q.length)return `<div class="w7res"><small>這一輪完成</small><div class="sc"><div><b>${f.ok}</b><span>會了</span></div><div><b class="bd">${f.bad}</b><span>還不熟</span></div></div>
+    <div class="w7ac c">${f.bad?`<button class="w7b pri" data-nbact="again" data-bad="1">只練不熟的　${f.bad}</button>`:''}<button class="w7b${f.bad?' gh':' pri'}" data-nbact="again">再來一輪</button><button class="w7b gh" data-nbact="exit">回筆記本</button></div></div>`;
+  const o=f.q[f.i],h2w=f.dir==='h2w',mean=nbMean(o),rr=String(o.r).replace(/\/.*$/,'');
+  const front=h2w?`<small class="k">華語</small><div class="big2">${esc(mean)}</div><p class="hint">用台語怎麼說？</p>`:`<small class="k">漢字</small><div class="big">${esc(o.hc||o.h)}</div><p class="hint">怎麼唸？是什麼意思？</p>`;
+  const back=h2w?`<small class="k">台語</small><div class="big">${esc(o.hc||o.h)}</div><div class="rr tl">${esc(o.r)}</div>`:`<small class="k">台羅</small><div class="rr tl big2">${esc(o.r)}</div><div class="mean">${esc(mean)}</div>`;
+  const fxc=f.fx;f.fx=0;
+  return `<div class="w7fh"><div class="w7pg"><i style="width:${f.i/f.q.length*100}%"></i></div><span>${f.i+1} / ${f.q.length}</span></div>
+   <div class="w7tb sm"><button class="w7t ${h2w?'on':''}" data-nbact="dir" data-d="h2w">華語 → 台語</button><button class="w7t ${h2w?'':'on'}" data-nbact="dir" data-d="w2h">漢字 → 台羅</button></div>
+   <div class="w7fc${f.side?' bk':''}${fxc?' fi':''}" data-nbact="flip">${f.side?back:front}</div>
+   ${f.side?`<div class="w7ac c"><button class="w7b bad" data-nbact="mark" data-v="0">還不熟</button><button class="w7b pri" data-nbact="mark" data-v="1">會了</button></div>${o.a?`<p class="w7sp2"><button class="w7lk" data-nbact="say" data-id="${o.id}">${SI.spk}<span>聽發音</span></button></p>`:''}`:`<p class="w7tap">點擊卡片即可翻面</p>`}
+   <p class="w7sp2"><button class="w7lk" data-nbact="exit">結束複習，回筆記本</button></p>`;
+}
+function pNotes(){
+  nbLoad();
+  const top=w7top('#home','首頁','筆記本','我的筆記本','查辭典時按愛心收藏的詞，會依教育部辭典的分類整理在這裡。');
+  if(NBS.fl)return `<div class="w7 w7s cmp"><a class="w7bk" href="#notes" data-nbact="exit">← 筆記本</a><header class="w7sh"><div><small>翻卡複習</small><h2 class="hd">${esc(NBS.fl.label)}</h2><i class="ln"></i></div></header>${nbFlipHtml()}</div>`;
+  const ids=nbIds();
+  if(!ids.length)return `<div class="w7 w7s">${top}<div class="nbem">還沒有收藏的詞。<br>在放大鏡查到喜歡的詞，按右邊的愛心，就會收進來。<br>歌廳裡的放大鏡收藏的詞也會在這裡。</div></div>`;
+  if(DXS!=='ok'||!NBS.hl||NBS.hl==='load')return `<div class="w7 w7s">${top}<div class="nbem">${DXS==='err'?'辭典載入失敗，請稍後再試。':'載入辭典中…'}</div></div>`;
+  const ents=nbEnts(),G=nbGroups(ents),gone=ids.length-ents.length;
+  return `<div class="w7 w7s">${top}
+   <div class="nbsum"><b>${ents.length} 個詞</b><button class="w7b pri" data-nbact="fl" data-g="">全部翻卡複習</button></div>
+   ${G.map((B,bi)=>`<details class="nbg"${G.length<=3||bi===0?' open':''}><summary>${esc(B.name)}<em>${B.subs.reduce((n,x)=>n+x.list.length,0)} 個</em></summary>
+     ${B.subs.map(sb=>`<section class="nbs"><div class="nbsh"><b>${esc(sb.name)}</b><span>${sb.list.length} 個</span><button class="w7b gh" data-nbact="fl" data-g="${esc(B.name)}|${esc(sb.name)}">翻卡複習</button></div>
+       ${sb.list.map(e=>`<div class="nbr"><div class="nbw"><span class="hd">${esc(e.hc||e.h)}</span><span class="tl">${esc(e.r)}</span><p>${esc(nbMean(e))}</p></div>${nbAu(e)}${nbBtn(e.id)}</div>`).join('')}</section>`).join('')}</details>`).join('')}
+   ${gone?`<p class="nbem" style="padding:6px">另有 ${gone} 個詞在目前的辭典裡找不到（可能被教育部改版移除）。</p>`:''}</div>`;
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-nbact]');if(!el)return;const a=el.dataset.nbact;
+  if(a==='say'){e.preventDefault();const x=NBS.map&&NBS.map.get(String(el.dataset.id));if(x)playAu(x.id,x.ap);return}
+  if(a==='exit'){e.preventDefault();NBS.fl=null;render(true);return}
+  if(a==='fl'){
+    const g=el.dataset.g;let list=nbEnts(),label='全部';
+    if(g){const [bn,sn]=g.split('|');const B=nbGroups(list).find(x=>x.name===bn);const S2=B&&B.subs.find(x=>x.name===sn);list=S2?S2.list:[];label=bn+'——'+sn}
+    if(!list.length)return;
+    NBS.fl={q:shuffle(list),i:0,side:0,dir:'w2h',ok:0,bad:0,src:list,label,miss:[]};render(false);return}
+  const f=NBS.fl;if(!f)return;
+  if(a==='flip'){let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(x){}
+    const go=()=>{f.busy=0;f.side=f.side?0:1;f.fx=!rm;render(true)};if(f.busy)return;const c=document.querySelector('.w7fc');if(!c||rm){go();return}f.busy=1;c.classList.add('fo');setTimeout(go,160);return}
+  if(a==='dir'){f.dir=el.dataset.d;f.side=0;render(true);return}
+  if(a==='mark'){const o=f.q[f.i];if(+el.dataset.v)f.ok++;else{f.bad++;f.miss.push(o)}f.i++;f.side=0;render(true);return}
+  if(a==='again'){const src=el.dataset.bad?f.miss:f.src;NBS.fl={q:shuffle(src),i:0,side:0,dir:f.dir,ok:0,bad:0,src:el.dataset.bad?f.miss:f.src,label:f.label,miss:[]};render(true)}
+});
 // ---- 全站：辭典連結（桌機開小視窗，手機／被擋時照常開新分頁）----
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act="dict"]');
@@ -3073,7 +3169,7 @@ function dxLoad(){
   if(DXS==='load'||DXS==='ok')return;DXS='load';
   const get=(u,n)=>{const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),30000):0;
     return fetch(n?u+'?r='+Date.now():u,{cache:n?'reload':'no-cache',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():Promise.reject(new Error('http')),e=>Promise.reject(e)).finally(()=>clearTimeout(tm))};
-  const build=a=>{DX=a.map(e=>({id:e[0],h:e[1],hc:clean(e[1]),r:e[2],c:e[3],a:e[4],ap:e[7]||'',s:e[5],v:e[6],k:norm(e[2]+' '+e[6].map(x=>x[1]).join(' ')),ks:[norm(e[2])].concat(e[6].map(x=>norm(x[1]))),d:e[5].map(x=>x[1]).join('')}));DXS='ok';miniDraw()};
+  const build=a=>{DX=a.map(e=>({id:e[0],h:e[1],hc:clean(e[1]),r:e[2],c:e[3],a:e[4],ap:e[7]||'',s:e[5],v:e[6],k:norm(e[2]+' '+e[6].map(x=>x[1]).join(' ')),ks:[norm(e[2])].concat(e[6].map(x=>norm(x[1]))),d:e[5].map(x=>x[1]).join('')}));DXS='ok';miniDraw();if(typeof nbReady==='function')nbReady()};
   const go=n=>get('dict.json',n).then(a=>{if(!Array.isArray(a)||!a.length)throw new Error('bad');return (a[0]&&a[0][5]&&a[0][5][0]&&a[0][5][0][2]===undefined&&n<1)?get('dict.json',1):a}).then(build).catch(()=>{if(n<3)setTimeout(()=>go(n+1),700*(n+1));else{DXS='err';miniDraw()}});
   go(0);
 }
@@ -3130,7 +3226,7 @@ function dxRow(e){
   const w7=inW700.has(e.hc)||inW700.has(e.h);
   return `<article class="mr" data-id="${e.id}">
     <div class="mt"><div class="mw"><div class="w hd">${esc(e.hc||e.h)}${w7?'<span class="tag7">700 字</span>':''}</div><div class="r tl">${esc(e.r)}${PJM?` <span class="pjt">${esc(tl2poj(e.r))}</span>`:''}</div></div>
-    ${e.a?`<button class="au" data-au="${e.id}" data-ap="${e.ap}" aria-label="聽發音"><svg viewBox="1.5 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</div>
+    <div class="mbt">${nbBtn(e.id)}${e.a?`<button class="au" data-au="${e.id}" data-ap="${e.ap}" aria-label="聽發音"><svg viewBox="1.5 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</div></div>
     ${e.v.length?`<div class="alt">又唸作　${e.v.map(x=>esc(x[0])+' <span class="tl">'+esc(x[1])+'</span>').join('、')}</div>`:''}
     <ol class="sns">${sn.join('')}</ol>
     <div class="sx oth"><div class="sxi"></div></div>
