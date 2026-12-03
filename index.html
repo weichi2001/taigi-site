@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12040110">
+<meta name="build" content="lm12040115">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -1531,7 +1531,7 @@ setTimeout(fin,4500)})()</script>
   <div class="tools">
     <a class="tool" href="#about">關於</a>
   </div>
-    <a class="tool" id="nbBtn" href="#notes" aria-label="我的筆記本" title="我的筆記本"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15.5H6.5A1.5 1.5 0 005 20z"/><path d="M5 20a1.5 1.5 0 001.5 1.5H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg></a>
+    <a class="tool" id="nbBtn" href="#notes" aria-label="我的生詞筆記" title="我的生詞筆記"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15.5H6.5A1.5 1.5 0 005 20z"/><path d="M5 20a1.5 1.5 0 001.5 1.5H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg></a>
     <a class="tool" id="setBtn" href="#settings" aria-label="設定" title="設定"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
     <button class="tool" id="fsBtn" type="button" aria-label="全螢幕" title="全螢幕（F）" hidden style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
     <button class="tool" id="themeBtn" type="button" aria-label="切換深色模式" title="切換深色／淺色" style="font:inherit;font-size:15px;cursor:pointer;flex:none"></button>
@@ -1802,6 +1802,7 @@ function pLearn(){
   return `<div class="w7">
    <header class="w7sh"><div><h2 class="hd w8ti">練習資源</h2></div></header>
    <div class="w8"><div class="w8rows w8l">
+    ${w8row('我的生詞筆記','放大鏡查到的詞，收藏後依分類整理、翻卡複習','#notes')}
     ${w8row(tailo.t,'聽音檔練拼寫、標聲調、打台羅，連變調也能練',tailo.href,{ext:1,kick:'設計者　Tân Kiàn-tiong'})}
     ${w8row('700 字複習','把標成「不熟」的字再翻一次','#review')}
     ${w8row('挑錯字挑戰','哪一個才是推薦用字？避開檢定不能用的寫法','#quiz')}
@@ -3109,7 +3110,7 @@ function nbFlipHtml(){
 }
 function pNotes(){
   nbLoad();
-  const top='<header class="w7sh"><div><small>收藏的詞</small><h2 class="hd">我的筆記本</h2><i class="ln"></i></div></header>';
+  const top='<header class="w7sh"><div><small>收藏的詞</small><h2 class="hd">我的生詞筆記</h2><i class="ln"></i></div></header>';
   if(NBS.fl)return `<div class="w7 w7s cmp"><a class="w7bk" href="#notes" data-nbact="exit">← 筆記本</a><header class="w7sh"><div><small>翻卡複習</small><h2 class="hd">${esc(NBS.fl.label)}</h2><i class="ln"></i></div></header>${nbFlipHtml()}</div>`;
   const ids=nbIds();
   if(!ids.length)return `<div class="w7 w7s">${top}<div class="nbem">還沒有收藏的詞。<br>在放大鏡查到喜歡的詞，按右邊的愛心，就會收進來。<br>歌廳裡的放大鏡收藏的詞也會在這裡。</div></div>`;
