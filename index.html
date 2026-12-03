@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12040200">
+<meta name="build" content="lm12040145">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -3776,6 +3776,8 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.clos
 #tgt{position:fixed;inset:0;z-index:3000;display:none;pointer-events:none}
 #tgt .bg,#tgt .bk,#tgt .tc{pointer-events:auto}
 #tgt.on{display:block}
+#tgt .rg{position:absolute;display:none;border-radius:50%;pointer-events:none;z-index:2;background:rgba(232,200,114,.28);box-shadow:0 0 0 2px #e8c872,0 0 20px 5px rgba(232,200,114,.8);animation:tgrg 1.3s ease-in-out infinite}#tgt.rgon .rg{display:block}
+@keyframes tgrg{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.55}}@media(prefers-reduced-motion:reduce){#tgt .rg{animation:none}}
 #tgt .bg{position:absolute;inset:0}
 #tgt .bk{position:absolute;display:none}
 #tgt .hole{position:absolute;border-radius:20px;box-shadow:0 0 0 9999px rgba(24,17,12,.58),0 0 0 2px rgba(255,255,255,.55) inset;pointer-events:none;transition:top .38s cubic-bezier(.4,.1,.2,1),left .38s cubic-bezier(.4,.1,.2,1),width .38s cubic-bezier(.4,.1,.2,1),height .38s cubic-bezier(.4,.1,.2,1),border-radius .38s,opacity .3s}
@@ -4044,7 +4046,7 @@ html[data-theme=dark] #tgt .pi{--bz:#5a4d42;--sb:#2a2a2c;--rw:#3a3a3c;--tx:#fff;
 #tgt.trk .hole,#tgt.trk .tc{transition:top .14s linear,left .14s linear,width .14s linear,height .14s linear,opacity .25s}
 @media(prefers-reduced-motion:reduce){#tgt .hole,#tgt .tc{transition:none}}
 </style>
-<div id="tgt" role="dialog" aria-modal="true" aria-label="網站導覽"><div class="bg"></div><div class="bk"></div><div class="bk"></div><div class="bk"></div><div class="bk"></div><div class="hole none"></div><div class="tc"></div></div>
+<div id="tgt" role="dialog" aria-modal="true" aria-label="網站導覽"><div class="bg"></div><div class="bk"></div><div class="bk"></div><div class="bk"></div><div class="bk"></div><div class="hole none"></div><i class="rg"></i><div class="tc"></div></div>
 <script>
 (function(){
 const KEY='tgtour',$=s=>document.querySelector(s);
@@ -4091,6 +4093,7 @@ const BASE=[
  {s:'#fab',act:1,auto:1,wait:()=>miniOpen(),t:'試試看「放大鏡」',d:PP('若看見不懂的字詞或是想確認發音','記得使用右下角的放大鏡')},
  {s:'#mini .msb',act:1,auto:1,init:()=>{const q=$('#mq');if(!q)return;q.readOnly=true;try{q.blur()}catch(_){}q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));clearInterval(simT);simOk=0;let k=0;const tx='街仔路';setTimeout(()=>{simT=setInterval(()=>{k++;q.value=tx.slice(0,k);q.dispatchEvent(new Event('input',{bubbles:true}));if(k>=tx.length){clearInterval(simT);setTimeout(()=>{simOk=1},1100)}},420)},900)},exit:()=>{clearInterval(simT);const q=$('#mq');if(q)q.readOnly=false},wait:()=>{const q=$('#mq');return !!(simOk&&q&&q.value.indexOf('街仔路')>-1&&$('#mini .mr .au'))},t:'查詢練習',d:PP('接下來示範輸入「街仔路」','看看辭典怎麼說')},
  {s:'#mini .mr .au',act:1,auto:1,init:()=>{auHit=false;lastAu=null},wait:()=>auHit&&(Date.now()-auT>5000||(!!lastAu&&lastAu.ended&&Date.now()-auT>800)),t:'聽聽看發音',d:'點選喇叭，聽「街仔路」怎麼唸'},
+ {s:'#mini .mr .nbk',act:1,ring:'#nbBtn',wait:()=>!!$('#mini .mr .nbk.on'),t:'收藏喜歡的詞',d:PP('點一下愛心','把「街仔路」收藏起來'),okd:PP('收藏好了！','收藏的詞可以在工具列的「筆記」按鈕找到','按下一步繼續')},
  {s:'#mclose',act:1,auto:1,wait:()=>!miniOpen(),t:'收起放大鏡',d:PP('漂亮！接下來點擊右上角的 X','將放大鏡收起後繼續完成導覽')},
  {s:'.hsec.g3',t:'各類資源任你選',d:PP('初學建議從系統性學習開始','學習台羅拼音、認識基礎 700 字','可以善用各類「練習資源」','及老師精選的「推薦工具」')},
  {s:'a.pst.a',up:1,t:'看戲、聽歌、讀冊',d:PP('有時不妨試試看沉浸式學習功能','可以依照自己感興趣的內容學習','不要忘記可以隨時使用放大鏡工具！')},
@@ -4125,15 +4128,19 @@ function place(){
       if(m&&m.width>0){if(m.left-cw-g>=16){x=m.left-cw-g;y=Math.min(Math.max(16,r.top+r.height/2-ch/2),vh-ch-16)}else{y=TOP}}
       else y=vh-ch-16}
     else if(vh-r.bottom-p-g>=ch)y=r.bottom+p+g;else if(r.top-p-g-TOP>=ch)y=r.top-p-g-ch;else y=vh-ch-16;
-    y=Math.max(TOP,y);tc.style.left=x+'px';tc.style.top=y+'px';
+    y=Math.max(TOP,y);
+    if(s.ring&&root.classList.contains('rgon')){const rg=$(s.ring);if(rg){const q=rg.getBoundingClientRect();if(y<q.bottom+14&&y+ch>q.top-14)y=Math.min(vh-ch-16,q.bottom+16)}}
+    tc.style.left=x+'px';tc.style.top=y+'px';
   }else{
     hole.classList.add('none');hole.style.cssText='';
     tc.style.left=Math.max(16,(vw-tc.offsetWidth)/2)+'px';tc.style.top=Math.max(de.classList.contains('ios-sa')?100:16,(vh-tc.offsetHeight)/2)+'px';
   }
 }
 const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{place();sync()})};
-function sync(){const b=tc.querySelector('.pr');if(!b)return;const s=steps[i];if(s&&s.wait){const ok=s.done||s.skip;b.disabled=!ok;b.classList.toggle('dis',!ok);const p=tc.querySelector('.dd');if(p&&s.okd&&ok&&!p.dataset.ok){p.dataset.ok=1;p.innerHTML='<p>'+s.okd+'</p>'}}if(s&&s.gate){const ok=isFs();b.disabled=!ok&&!s.tried;b.classList.toggle('dis',b.disabled);const a=tc.querySelector('.fsgo');if(a)a.hidden=ok}}
+function ring(on_){const was=root.classList.contains('rgon');const g=root.querySelector('.rg');if(!g)return;const s=steps[i],e=s&&s.ring&&$(s.ring);if(on_&&e){const r=e.getBoundingClientRect(),p=4;g.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${r.height+p*2}px`;root.classList.add('rgon')}else root.classList.remove('rgon');if(was!==root.classList.contains('rgon'))sched()}
+function sync(){const b=tc.querySelector('.pr');if(!b)return;const s=steps[i];if(s&&s.ring)ring(!!(s.done||s.skip));if(s&&s.wait){const ok=s.done||s.skip;b.disabled=!ok;b.classList.toggle('dis',!ok);const p=tc.querySelector('.dd');if(p&&s.okd&&ok&&!p.dataset.ok){p.dataset.ok=1;p.innerHTML='<p>'+s.okd+'</p>'}}if(s&&s.gate){const ok=isFs();b.disabled=!ok&&!s.tried;b.classList.toggle('dis',b.disabled);const a=tc.querySelector('.fsgo');if(a)a.hidden=ok}}
 function show(){
+  root.classList.remove('rgon');
   const s=steps[i],last=i===steps.length-1,first=i===0,gate=s.gate;
   const extra=s.fill?'<button class="fsgo" data-a="fill">幫我輸入</button>':gate&&!tgt(s)?'<button class="fsgo" data-a="fs">開啟全螢幕</button>':s.k==='and'&&dip?'<button class="fsgo" data-a="inst">安裝到主畫面</button>':'';
   tc.innerHTML=`<small>${i+1} / ${steps.length}</small><h3>${s.t}</h3><div class="dd">${s.d.charAt(0)==='<'?s.d:'<p>'+s.d+'</p>'}</div>${extra}<div class="tr">${s.k==='open'?'<button class="sk" data-a="n">先在網頁繼續</button>':last||gate?'':'<button class="sk" data-a="x">略過導覽</button>'}<span class="sp"></span>${first?'':'<button data-a="p">上一步</button>'}<button class="pr" data-a="${s.k==='open'?'app':'n'}"${s.wait&&s.auto?' hidden':''}>${s.k==='open'?'我去開啟':last?'完成':first?'開始導覽':'下一步'}</button></div>`;
