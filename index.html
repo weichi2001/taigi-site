@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12040135">
+<meta name="build" content="lm12040145">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -1432,13 +1432,20 @@ html[data-theme=dark] .mr .ex .au{background:none;box-shadow:none;color:#ff9a78}
 .mr .nbk.sm,.nbr .nbk{width:38px;height:38px;box-shadow:none}.nbr .nbk .si{width:18px;height:18px}
 .nbsum{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 6px}.nbsum b{font-size:22px}.nbsum span{color:var(--ink2);font-size:14px}
 .nbg{margin:18px 0;border:1px solid var(--line);border-radius:20px;background:var(--card,#fff);overflow:hidden}.nbg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;font-size:17px}.nbg>summary::-webkit-details-marker{display:none}
-.nbg>summary em{font-style:normal;font-weight:400;font-size:13px;color:var(--ink2);margin-left:auto}
+
 .nbs{padding:6px 18px 14px;border-top:1px solid var(--line)}.nbsh{display:flex;align-items:center;gap:10px;padding:10px 0 4px}.nbsh b{font-size:15px}.nbsh span{font-size:13px;color:var(--ink2)}
 .nbr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}.nbr:first-of-type{border-top:0}
 .nbw{flex:1;min-width:0}.nbw .hd{font-size:20px;margin-right:8px}.nbw .tl{font-size:14px}.nbw p{margin:3px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
 .nbr .au{flex:none;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:var(--accent);display:grid;place-items:center;padding:0;line-height:0}
-.nbfl{--nbfc:var(--card,#fff);flex:none;border:0;background:none;padding:6px;margin:-6px;cursor:pointer;color:var(--accent);display:inline-flex;align-items:center;gap:8px;line-height:0;font:inherit;transition:transform .15s}.nbfl svg{width:26px;height:26px;display:block}.nbfl:active{transform:scale(.9)}.nbfl.lg{--nbfc:var(--bg,#f4f2ee);line-height:1.2;font-size:15px;font-weight:700}.nbfl.lg svg{width:24px;height:24px}.nbfl.lg span{font-size:15px;text-decoration:none;color:var(--ink)}.nbfl.lg{text-decoration:none;border-bottom:0}
-.nbg>summary em{margin-left:auto;margin-right:2px}.nbsh .nbfl{margin-left:auto}.nbg>summary .nbfl{margin-left:6px}
+.nbfl{--nbfc:var(--card,#fff);flex:none;border:0;background:none;padding:7px;margin:-7px -7px -7px 2px;border-radius:50%;cursor:pointer;color:var(--accent);display:inline-flex;line-height:0;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s}
+.nbfl svg{width:27px;height:27px;display:block;overflow:visible}
+.nbfl .cb,.nbfl .cf{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:12px 21px}
+.nbfl:hover .cb,.nbfl:focus-visible .cb{transform:rotate(12deg) translate(1.5px,-.5px)}.nbfl:hover .cf,.nbfl:focus-visible .cf{transform:rotate(-7deg)}
+.nbfl:active{transform:scale(.88);background:rgba(214,64,42,.1)}.nbfl:active .cb{transform:rotate(18deg) translate(2.5px,-1px)}.nbfl:active .cf{transform:rotate(-12deg)}
+.nbfl.go .cb{animation:nbfan .5s cubic-bezier(.3,1.4,.5,1)}.nbfl.go .cf{animation:nbfanf .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes nbfan{40%{transform:rotate(26deg) translate(4px,-2px)}}@keyframes nbfanf{40%{transform:rotate(-16deg)}}
+.nbg>summary .nbfl{margin-left:0}.nbsh .nbfl{margin-left:0}
+.w7b.nbtop svg{width:20px;height:20px;vertical-align:-5px;margin-right:6px;overflow:visible;--nbfc:#1c1a18}
 .nbem{padding:40px 10px;text-align:center;color:var(--ink2);line-height:1.9}
 /* 台語短影音（戲台）：另一顆圓鈕
  + 直式播放器；放大鏡開啟時沿用影片視窗的位置語彙 */
@@ -3094,7 +3101,7 @@ function nbGroups(ents){
   const rank=n=>{const i=O.indexOf(n);return i<0?(n==='其他'?900:n==='未分類'?901:800):i};
   return Object.values(big).sort((a,b)=>rank(a.name)-rank(b.name)).map(B=>({name:B.name,subs:Object.values(B.subs).sort((a,b)=>(a.id||9999)-(b.id||9999)||a.name.localeCompare(b.name,'zh-Hant'))}));
 }
-const NBFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.2" y="3.2" width="12" height="15.6" rx="2.4" transform="rotate(9 14.2 11)"/><rect x="3.8" y="5.2" width="12" height="15.6" rx="2.4" fill="var(--nbfc,#fff)"/><path d="M7.6 11.4h5M7.6 14.6h3"/></svg>';
+const NBFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cb"><rect x="9.2" y="3" width="11.4" height="15.4" rx="2.6" transform="rotate(10 14.9 10.7)" fill="currentColor" fill-opacity=".16"/></g><g class="cf"><rect x="3.6" y="5.4" width="11.6" height="15.6" rx="2.6" fill="var(--nbfc,#fff)"/><path d="M7 10.8h4.8M7 14h3.2"/><circle cx="12.6" cy="17.6" r=".9" fill="currentColor" stroke="none"/></g></svg>';
 const nbFl=(g,t)=>`<button type="button" class="nbfl" data-nbact="fl" data-g="${esc(g)}" aria-label="${t}" title="${t}">${NBFI}</button>`;
 // 練習紀錄 tgnotest：id -> [練習次數, 連續答對, 最後練習時間]；會跟著綁定的裝置同步
 const NBT='tgnotest';
@@ -3134,15 +3141,16 @@ function pNotes(){
   if(DXS!=='ok'||!NBS.hl||NBS.hl==='load')return `<div class="w7 w7s">${top}<div class="nbem">${DXS==='err'?'辭典載入失敗，請稍後再試。':'載入辭典中…'}</div></div>`;
   const ents=nbEnts(),G=nbGroups(ents),gone=ids.length-ents.length;
   return `<div class="w7 w7s">${top}
-   <div class="nbsum"><b>${ents.length} 個詞</b><button type="button" class="nbfl lg" data-nbact="fl" data-g="">${NBFI}<span>全部翻卡複習</span></button></div>
-   ${G.map((B,bi)=>`<details class="nbg"${G.length<=3||bi===0?' open':''}><summary>${esc(B.name)}<em>${new Set(B.subs.flatMap(x=>x.list.map(e=>e.id))).size} 個</em>${nbFl(B.name,"複習「"+B.name+"」")}</summary>
-     ${B.subs.map(sb=>`<section class="nbs"><div class="nbsh"><b>${esc(sb.name)}</b><span>${sb.list.length} 個</span>${nbFl(B.name+"|"+sb.name,"複習「"+sb.name+"」")}</div>
+   <div class="nbsum"><b>${ents.length} 個詞</b><button class="w7b pri nbtop" data-nbact="fl" data-g="">${NBFI}全部翻卡複習</button></div>
+   ${G.map((B,bi)=>`<details class="nbg"${G.length<=3||bi===0?' open':''}><summary>${esc(B.name)}${nbFl(B.name,"複習「"+B.name+"」")}</summary>
+     ${B.subs.map(sb=>`<section class="nbs"><div class="nbsh"><b>${esc(sb.name)}</b>${nbFl(B.name+"|"+sb.name,"複習「"+sb.name+"」")}</div>
        ${sb.list.map(e=>`<div class="nbr"><div class="nbw"><span class="hd">${esc(e.hc||e.h)}</span><span class="tl">${esc(e.r)}</span><p>${esc(nbMean(e))}</p></div>${nbAu(e)}${nbBtn(e.id)}</div>`).join('')}</section>`).join('')}</details>`).join('')}
    ${gone?`<p class="nbem" style="padding:6px">另有 ${gone} 個詞在目前的辭典裡找不到（可能被教育部改版移除）。</p>`:''}</div>`;
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-nbact]');if(!el)return;const a=el.dataset.nbact;
   if(a==='fl'||a==='say'){e.preventDefault();e.stopPropagation()}
+  if(a==='fl'&&el.classList.contains('nbfl')){if(el._pass)el._pass=0;else{if(el._busy)return;el._busy=1;el.classList.add('go');setTimeout(()=>{el._busy=0;el._pass=1;el.classList.remove('go');el.click()},230);return}}
   if(a==='say'){const x=NBS.map&&NBS.map.get(String(el.dataset.id));if(x)playAu(x.id,x.ap);return}
   if(a==='exit'){e.preventDefault();NBS.fl=null;render(true);return}
   if(a==='fl'){
