@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12040145">
+<meta name="build" content="lm12040150">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -3138,7 +3138,7 @@ function pNotes(){
   const top='<header class="w7sh"><div><small>一支草，一點露。</small><h2 class="hd">我的生詞筆記</h2><i class="ln"></i></div></header>';
   if(NBS.fl)return `<div class="w7 w7s cmp"><a class="w7bk" href="#notes" data-nbact="exit">← 筆記本</a><header class="w7sh"><div><small>翻卡複習</small><h2 class="hd">${esc(NBS.fl.label)}</h2><i class="ln"></i></div></header>${nbFlipHtml()}</div>`;
   const ids=nbIds();
-  if(!ids.length)return `<div class="w7 w7s">${top}<div class="nbem">還沒有收藏的詞。<br>在放大鏡查到喜歡的詞，按右邊的愛心，就會收進來。<br>歌廳裡的放大鏡收藏的詞也會在這裡。</div></div>`;
+  if(!ids.length)return `<div class="w7 w7s">${top}<div class="nbem">還沒有收藏的詞。</div></div>`;
   if(DXS!=='ok'||!NBS.hl||NBS.hl==='load')return `<div class="w7 w7s">${top}<div class="nbem">${DXS==='err'?'辭典載入失敗，請稍後再試。':'載入辭典中…'}</div></div>`;
   const ents=nbEnts(),G=nbGroups(ents),gone=ids.length-ents.length;
   return `<div class="w7 w7s">${top}
