@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12041430">
+<meta name="build" content="lm12041725">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -4045,6 +4045,7 @@ html[data-theme=dark] #tgt .pi{--bz:#5a4d42;--sb:#2a2a2c;--rw:#3a3a3c;--tx:#fff;
 #tgt.nt .hole,#tgt.nt .tc{transition:none!important}
 #tgt.trk .hole,#tgt.trk .tc{transition:top .14s linear,left .14s linear,width .14s linear,height .14s linear,opacity .25s}
 @media(prefers-reduced-motion:reduce){#tgt .hole,#tgt .tc{transition:none}}
+#iab{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3100;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#2a2118;color:#fff3d6;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13.5px;line-height:1.55}#iab p{margin:0;flex:1}#iab b{display:block;font-size:14px;color:#e8c872;margin-bottom:2px}#iab button{flex:none;border:0;border-radius:99px;background:#e8c872;color:#241a07;font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
 </style>
 <div id="tgt" role="dialog" aria-modal="true" aria-label="網站導覽"><div class="bg"></div><div class="bk"></div><div class="bk"></div><div class="bk"></div><div class="bk"></div><div class="hole none"></div><i class="rg"></i><div class="tc"></div></div>
 <script>
@@ -4053,6 +4054,9 @@ const KEY='tgtour',$=s=>document.querySelector(s);
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
 const inApp=/Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|; wv\)/i.test(ua);
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+if(inApp&&!standalone()){try{if(!sessionStorage.getItem('tgiab')){const b=document.createElement('div');b.id='iab';
+ b.innerHTML='<p><b>你現在在 App 內建的瀏覽器</b>學習進度可能不會保留，也沒辦法加到主畫面。建議改用 '+(isIOS?'Safari':'Chrome')+' 開啟：'+(isIOS?'點右下角的「指南針」圖示，或右上角「⋯」→「在 Safari 開啟」。':'點右上角「⋮」→「用 Chrome 開啟」（或「在瀏覽器開啟」）。')+'</p><button type="button" aria-label="關閉">知道了</button>';
+ b.querySelector('button').onclick=()=>{b.remove();try{sessionStorage.setItem('tgiab','1')}catch(e){}};document.body.appendChild(b)}}catch(e){}}
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
 const de=document.documentElement,fsOK=!!(de.requestFullscreen||de.webkitRequestFullscreen);
 const miniOpen=()=>{const m=$('#mini');return !!(m&&m.classList.contains('show'))};let simT=0,simOk=0,auHit=false,auT=0,lastAu=null,th0='';{const op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){lastAu=this;return op.apply(this,arguments)}}document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mini .au')){auHit=true;auT=Date.now()}},true);
