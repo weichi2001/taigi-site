@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12041730">
+<meta name="build" content="lm12041735">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -4055,7 +4055,7 @@ const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platf
 const inApp=/Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|; wv\)/i.test(ua);
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 if(inApp&&!standalone()){try{if(!sessionStorage.getItem('tgiab')){const b=document.createElement('div');b.id='iab';
- b.innerHTML='<p><b>你現在在 App 內建的瀏覽器</b>學習進度可能不會保留，也沒辦法加到主畫面。建議改用 '+(isIOS?'Safari':'Chrome')+' 開啟：'+(isIOS?'點右下角的「指南針」圖示，或右上角「⋯」→「在 Safari 開啟」。':'點右上角「⋮」→「用 Chrome 開啟」（或「在瀏覽器開啟」）。')+'</p><button type="button" aria-label="關閉">知道了</button>';
+ b.innerHTML='<p><b>你現在在 App 內建的瀏覽器</b>學習進度可能不會保留，也沒辦法加到主畫面。建議改用 '+(isIOS?'Safari':'Chrome')+' 開啟：'+(isIOS?'點右上角「⋯」→「使用外部瀏覽器開啟」。':'點右上角「⋮」→ 選「在外部瀏覽器開啟」（或「在 Chrome 開啟」）。')+'</p><button type="button" aria-label="關閉">知道了</button>';
  b.querySelector('button').onclick=()=>{b.remove();try{sessionStorage.setItem('tgiab','1')}catch(e){}};document.body.appendChild(b)}}catch(e){}}
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
 const de=document.documentElement,fsOK=!!(de.requestFullscreen||de.webkitRequestFullscreen);
