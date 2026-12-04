@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12041725">
+<meta name="build" content="lm12041730">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -4089,7 +4089,7 @@ const ol=a=>'<ol class="tl">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
 const SETUP=()=>{
   if(!isIOS&&!isAnd){ if(!fsOK||isFs())return null; return {k:'fs',s:'#fsBtn',t:'開啟全螢幕',d:PP('強力推薦使用全螢幕模式','該模式可以擁有最完整、最沉浸的學習體驗'),gate:1}; }
   if(standalone())return null;
-  if(inApp)return {k:'in',t:'將「街仔路」加入到主畫面',d:ol(['點選單，選「用瀏覽器開啟」','在 Safari 或 Chrome 裡即可將「街仔路」加入主畫面'])};
+  if(inApp)return {k:'in',t:'將「街仔路」加入到主畫面',d:ol(/Instagram/i.test(ua)?['點選右上角「⋯」','選「使用外部瀏覽器開啟」','在 Safari 或 Chrome 裡即可將「街仔路」加入主畫面']:['點選單，選「用瀏覽器開啟」','在 Safari 或 Chrome 裡即可將「街仔路」加入主畫面'])};
   if(isIOS)return {k:'ios',t:'將「街仔路」加入到主畫面',d:MOCK('ios')+ol(['點擊分享按鈕 <i class="ic">'+IC.share+'</i>','在<span class="nw">「檢視較多」</span>中找到<span class="nw">「加入主畫面」<i class="ic">'+IC.add+'</i></span>並點擊','點選「加入」，之後即可從桌面圖示開啟軟體，享受全螢幕操作'])};
   return {k:'and',t:'將「街仔路」加入到主畫面',d:MOCK('and')+ol(['點擊下方的<span class="nw">「安裝到主畫面」</span>','在彈出的視窗點選<span class="nw">「安裝」</span>','回到手機桌面，即可看到<span class="nw">「街仔路」</span>圖示，往後請以 App 模式開啟來使用全螢幕介面'])+(dip?'':'<p style="font-size:12px;opacity:.7;margin-top:8px">沒看到安裝按鈕？點瀏覽器右上角選單 <i class="ic">'+IC.dots+'</i>，選「安裝應用程式」。</p>')};
 };
