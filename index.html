@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12051412">
+<meta name="build" content="lm12051413">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -3210,17 +3210,15 @@ const mixScore=(units,q)=>{if(!units||!q.length||q.length>units.length)return 9;
       if(a.c?a.c!==b.c:!(a.s===b.s||(i===q.length-1&&b.s.startsWith(a.s)))){ok=false;break}}
     if(ok)return st===0&&q.length===units.length?0:st===0?1:2}
   return 9};
-// 教育部辭典尚未收錄、由老師自行補充的詞（id 從 900001 起，第 9 欄是註記）
-const CUSTOM=[
-  [900001,'浪溜嗹','lōng-liú-lian','',0,[['動詞','流浪遊蕩、遊手好閒地四處閒晃。',0]],[],'','教育部字典尚未收錄該詞，漢字寫法僅供參考。']
-];
+// 教育部辭典尚未收錄、老師自行補充的詞放在 custom.json（街仔路與台語歌廳共用）
+let CUSTOM=[];
 function dxLoad(){
   if(DXS==='load'||DXS==='ok')return;DXS='load';
   const get=(u,n)=>{const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),30000):0;
     return fetch(n?u+'?r='+Date.now():u,{cache:n?'reload':'no-cache',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():Promise.reject(new Error('http')),e=>Promise.reject(e)).finally(()=>clearTimeout(tm))};
   const build=a=>{DX=a.concat(CUSTOM).map(e=>({cu:e[8]||'',id:e[0],h:e[1],hc:clean(e[1]),r:e[2],c:e[3],a:e[4],ap:e[7]||'',s:e[5],v:e[6],k:norm(e[2]+' '+e[6].map(x=>x[1]).join(' ')),ks:[norm(e[2])].concat(e[6].map(x=>norm(x[1]))),d:e[5].map(x=>x[1]).join('')}));DXS='ok';miniDraw();if(typeof nbReady==='function')nbReady()};
   const go=n=>get('dict.json',n).then(a=>{if(!Array.isArray(a)||!a.length)throw new Error('bad');return (a[0]&&a[0][5]&&a[0][5][0]&&a[0][5][0][2]===undefined&&n<1)?get('dict.json',1):a}).then(build).catch(()=>{if(n<3)setTimeout(()=>go(n+1),700*(n+1));else{DXS='err';miniDraw()}});
-  go(0);
+  fetch('custom.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(c=>{CUSTOM=Array.isArray(c)?c:[];go(0)});
 }
 function exLoad(cb){
   if(EXD){cb();return}
