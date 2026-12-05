@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12051036">
+<meta name="build" content="lm12051412">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -492,6 +492,7 @@ body[data-r=home] .wrap{padding:0 12px 60px;margin-top:-70px;max-width:1160px}
 .dwc{font-family:GenRyu,"Cactus Classical Serif","Noto Serif TC",Huninn,serif;font-weight:600;font-synthesis:none;font-size:var(--ds,52px);line-height:1;flex:none;white-space:nowrap}
 .dwt{display:flex;flex-direction:column;flex:1;min-width:0}.dwt small{font-size:12px;letter-spacing:.2em;opacity:.7;white-space:nowrap}.dwt b{font-size:22px;font-weight:500;letter-spacing:.03em}.dwt span{font-size:15px;opacity:.85}
 .dw.long{flex-wrap:wrap;row-gap:10px}.dw.mid{flex-wrap:wrap;row-gap:12px}.dw.mid .dwb{margin-left:auto}.dw.long .dwc{flex:1 1 100%;font-size:30px;line-height:1.3;white-space:normal}.dwt{min-width:90px}.dw.mid .dwt,.dw.long .dwt{min-width:130px}.dwt b{overflow-wrap:break-word}.dwc{word-break:keep-all}
+.mr .cunote{margin:10px 0 2px;padding:8px 12px;border-radius:10px;background:rgba(229,160,60,.14);font-size:13px;line-height:1.6;color:#8a6a2c}html[data-theme=dark] .mr .cunote{color:#d9b46a;background:rgba(229,160,60,.12)}
 .dw[data-act=dwq]{cursor:pointer;-webkit-tap-highlight-color:transparent}.dw[data-act=dwq]:active{transform:scale(.985)}.dwb{font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:99px;padding:10px 18px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
 .pst{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:170px;border-radius:26px;padding:22px;color:#f6efe6;text-decoration:none;border:1px solid rgba(255,255,255,.08);transition:transform .25s}
 .pst:hover{transform:translateY(-2px)}
@@ -3209,11 +3210,15 @@ const mixScore=(units,q)=>{if(!units||!q.length||q.length>units.length)return 9;
       if(a.c?a.c!==b.c:!(a.s===b.s||(i===q.length-1&&b.s.startsWith(a.s)))){ok=false;break}}
     if(ok)return st===0&&q.length===units.length?0:st===0?1:2}
   return 9};
+// 教育部辭典尚未收錄、由老師自行補充的詞（id 從 900001 起，第 9 欄是註記）
+const CUSTOM=[
+  [900001,'浪溜嗹','lōng-liú-lian','',0,[['動詞','流浪遊蕩、遊手好閒地四處閒晃。',0]],[],'','教育部字典尚未收錄該詞，漢字寫法僅供參考。']
+];
 function dxLoad(){
   if(DXS==='load'||DXS==='ok')return;DXS='load';
   const get=(u,n)=>{const ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),30000):0;
     return fetch(n?u+'?r='+Date.now():u,{cache:n?'reload':'no-cache',signal:ac?ac.signal:undefined}).then(r=>r.ok?r.json():Promise.reject(new Error('http')),e=>Promise.reject(e)).finally(()=>clearTimeout(tm))};
-  const build=a=>{DX=a.map(e=>({id:e[0],h:e[1],hc:clean(e[1]),r:e[2],c:e[3],a:e[4],ap:e[7]||'',s:e[5],v:e[6],k:norm(e[2]+' '+e[6].map(x=>x[1]).join(' ')),ks:[norm(e[2])].concat(e[6].map(x=>norm(x[1]))),d:e[5].map(x=>x[1]).join('')}));DXS='ok';miniDraw();if(typeof nbReady==='function')nbReady()};
+  const build=a=>{DX=a.concat(CUSTOM).map(e=>({cu:e[8]||'',id:e[0],h:e[1],hc:clean(e[1]),r:e[2],c:e[3],a:e[4],ap:e[7]||'',s:e[5],v:e[6],k:norm(e[2]+' '+e[6].map(x=>x[1]).join(' ')),ks:[norm(e[2])].concat(e[6].map(x=>norm(x[1]))),d:e[5].map(x=>x[1]).join('')}));DXS='ok';miniDraw();if(typeof nbReady==='function')nbReady()};
   const go=n=>get('dict.json',n).then(a=>{if(!Array.isArray(a)||!a.length)throw new Error('bad');return (a[0]&&a[0][5]&&a[0][5][0]&&a[0][5][0][2]===undefined&&n<1)?get('dict.json',1):a}).then(build).catch(()=>{if(n<3)setTimeout(()=>go(n+1),700*(n+1));else{DXS='err';miniDraw()}});
   go(0);
 }
@@ -3273,8 +3278,8 @@ function dxRow(e){
     <div class="mbt">${nbBtn(e.id)}${e.a?`<button class="au" data-au="${e.id}" data-ap="${e.ap}" aria-label="聽發音"><svg viewBox="1.5 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</div></div>
     ${e.v.length?`<div class="alt">又唸作　${e.v.map(x=>esc(x[0])+' <span class="tl">'+esc(x[1])+'</span>').join('、')}</div>`:''}
     <ol class="sns">${sn.join('')}</ol>
-    <div class="sx oth"><div class="sxi"></div></div>
-    <div class="macts"><button class="ml tg" data-tg="${e.id}">看例句 ▾</button><a class="ml" href="${SU}zh-hant/su/${e.id}/" target="_blank" rel="noopener" data-act="dict">教育部原頁 ↗</a></div></article>`;
+    ${e.cu?`<p class="cunote">${esc(e.cu)}</p>`:`<div class="sx oth"><div class="sxi"></div></div>
+    <div class="macts"><button class="ml tg" data-tg="${e.id}">看例句 ▾</button><a class="ml" href="${SU}zh-hant/su/${e.id}/" target="_blank" rel="noopener" data-act="dict">教育部原頁 ↗</a></div>`}</article>`;
 }
 function miniDraw(){
   const raw=mq.value.trim();
