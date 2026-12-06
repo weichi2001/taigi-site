@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12051413">
+<meta name="build" content="lm12062020">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -3776,7 +3776,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.clos
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);
   fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store',signal:ac.signal}).then(r=>r.ok?r.text():'').then(h=>{
     clearTimeout(to);
-    const m=/<meta name="build" content="([^"]+)"/.exec(h);if(!m||m[1]===mine)return;
+    const m=/<meta name="build" content="lm12062020"]+)"/.exec(h);if(!m||m[1]===mine)return;
     let tried='';try{tried=sessionStorage.getItem('tg-reloaded')||''}catch(e){}
     if(tried===m[1])return;                       // 同一版只重新載入一次，避免卡在快取時一直重載
     try{sessionStorage.setItem('tg-reloaded',m[1])}catch(e){}
