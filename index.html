@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="街仔路">
-<meta name="build" content="lm12090956">
+<meta name="build" content="lm12090957">
 <script src="sync.js?v=3"></script>
 <script id="motion-js">(function(){var d=document.documentElement,K='tg-anim';function ap(){var o=false;try{o=localStorage.getItem(K)==='0'}catch(e){}d.classList.toggle('noanim',o)}ap();addEventListener('storage',function(e){if(!e.key||e.key===K)ap()});window.TGANIM={on:function(){try{return localStorage.getItem(K)!=='0'}catch(e){return true}},set:function(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap();try{var f=document.getElementById('ktvF');if(f&&f.contentWindow&&f.contentWindow.document)f.contentWindow.document.documentElement.classList.toggle('noanim',!v)}catch(e){}}}})();</script>
 
@@ -771,6 +771,7 @@ html:has(body[data-r=home]){touch-action:pan-x pan-y}body[data-r=home],body[data
 .abx .abx-src ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:2;color:var(--ink2)}
 .abx .abx-src li{display:grid;grid-template-columns:11.5em 1fr;gap:0 .5em}
 .abx .abx-src li span{display:block;margin:0;color:var(--ink);opacity:.62}
+.abx .abx-tb{display:inline-flex;align-items:center;gap:9px;margin:26px 0 0;padding:12px 26px 12px 20px;border-radius:99px;border:1.5px solid var(--accent);color:var(--accent);font-size:15.5px;font-weight:700;letter-spacing:.12em;text-decoration:none;background:transparent;transition:background .2s,color .2s,transform .15s}.abx .abx-tb svg{width:15px;height:15px;fill:currentColor}.abx .abx-tb:hover{background:var(--accent);color:#fff}.abx .abx-tb:active{transform:scale(.97)}.abx .abx-tb+.abx-pv{margin-top:16px}
 .abx .abx-pv{margin:22px 0 0;font-size:12.5px;color:var(--ink2);opacity:.8}
 @media(max-width:900px){.abx .abx-h{gap:48px}}
 @media(max-width:760px){.abx .abx-src li{display:block;margin-bottom:8px;line-height:1.7}.abx .abx-src li span{display:block;min-width:0;margin:0 0 1px;font-size:12px}.abx .abx-h{grid-template-columns:1fr;gap:30px;margin-top:32px}.abx .abx-l{display:contents}.abx .abx-ph{order:1;max-width:300px}.abx .abx-tx{order:2}.abx .abx-l .w8rows{order:3;margin-top:0}.abx .abx-tx>p.abx-lead{margin-top:36px;padding-top:28px}.abx .abx-tx>p:not(.abx-role):not(.abx-edu):not(.abx-lead){font-size:15.5px;line-height:2.1}.abx .abx-src{margin-top:56px}}
@@ -1764,7 +1765,7 @@ function pAbout(){
    <header class="w7sh"><div><h2 class="hd w8ti">關於</h2></div></header>
    <section class="abx-h">
     <div class="abx-l"><figure class="abx-ph"><img src="about-me.jpg" alt="陳威錡老師" draggable="false" oncontextmenu="return false"></figure>
-    <div class="w8rows">${w8row('@taigi_lausu','教學記錄跟科普台語知識，目前只開放給任教班學生追蹤','https://www.instagram.com/taigi_lausu/',{ext:1,kick:'Instagram'})}${w8row('網站導覽','帶你重新認識一遍街仔路的每個功能','#home').replace('<a class="w8r"','<a class="w8r" data-tour')}</div></div>
+    <div class="w8rows">${w8row('@taigi_lausu','教學記錄跟科普台語知識，目前只開放給任教班學生追蹤','https://www.instagram.com/taigi_lausu/',{ext:1,kick:'Instagram'})}</div></div>
     <div class="abx-tx">
      <small class="abx-k">設計者</small><h3>陳威錡</h3>
      <p class="abx-role">台中市立光明國中 台語老師</p>
@@ -1783,7 +1784,7 @@ function pAbout(){
     <li><span>台語檢定範例試題練習</span>教育部臺灣台語能力認證範例試題、音檔與參考答案（ttg.moe.edu.tw）</li>
     <li><span>推薦工具</span>教育部臺灣台語輸入法、揣台語 ChhoeTaigi、iTaigi 愛台語、芋圓字典 Oo Inn、台語嘛會通</li>
     <li><span>字體</span>源流明體 GenRyu Serif、粉圓體 Huninn（皆為 Open Font License）</li>
-   </ul><p class="abx-pv">進度只存在你自己的瀏覽器裡，不用註冊，也不會被收集</p></section></div>`;
+   </ul><a href="#home" class="abx-tb" data-tour><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5l6 4.5-6 4.5z"/></svg>網站導覽</a><p class="abx-pv">進度只存在你自己的瀏覽器裡，不用註冊，也不會被收集</p></section></div>`;
 }
 const w8row=(t,d,href,o)=>{o=o||{};const ext=o.ext;return `<a class="w8r" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}><span class="w8t"><span class="tx">${o.kick?`<em class="kk">${esc(o.kick)}</em>`:''}<b>${esc(t)}</b></span><i class="ar${ext?' ex':''}">${ext?'<svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>':'<svg viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg>'}</i></span><small>${esc(d)}</small>${o.by?`<span class="w8by">設計者　${esc(o.by)}</span>`:''}${o.bar!=null?`<span class="w8p"><i><u style="width:${o.bar*100}%"></u></i><em>${esc(o.mt||'')}</em></span>`:''}</a>`};
 function pStart(){
